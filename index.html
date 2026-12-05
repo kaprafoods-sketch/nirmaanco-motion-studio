@@ -322,7 +322,7 @@
               <input type="url" id="imp-url-input" placeholder="https://yourbrand.com — or a direct link to brand-kit.md" />
               <button class="btn ink" type="button" id="imp-fetch">Fetch kit</button>
             </div>
-            <p class="hint">Works best with a direct link to a markdown or text brand file. GitHub file links are converted to their raw link automatically. Google Docs and Notion pages block browser reads — for those, download the file or paste the text. Many other websites block other pages from reading them — if a fetch fails, the .md file or paste option will still work.</p>
+            <p class="hint">Works best with a direct link to a markdown or text brand file. GitHub file links are converted to their raw link automatically, and Google Docs to a text export. A page the browser can't read directly is retried through the app's own reader. Notion pages still need a download or paste.</p>
           </div>
           <div class="imp-pane" id="imp-file" style="display:none">
             <input type="file" id="imp-file-input" accept=".md,.markdown,.txt,text/markdown,text/plain" />
@@ -1158,6 +1158,10 @@ Claude made it.</textarea></div>
     if (m) return { url: "https://raw.githubusercontent.com/" + m[1] + "/" + m[2] + "/" + m[3] + "/" + m[4], rewrote: "GitHub page link" };
     m = u.match(/^https?:\/\/gist\.github\.com\/([^\/]+)\/([a-f0-9]+)(?:\/.*)?$/i);
     if (m) return { url: "https://gist.githubusercontent.com/" + m[1] + "/" + m[2] + "/raw", rewrote: "Gist page link" };
+    /* Google Doc -> plain-text export. The browser still can't read it
+       (no CORS headers), but the app reader below fetches it server-side. */
+    m = u.match(/^https?:\/\/docs\.google\.com\/document\/d\/([A-Za-z0-9_-]+)(?:\/.*)?$/i);
+    if (m) return { url: "https://docs.google.com/document/d/" + m[1] + "/export?format=txt", rewrote: "Google Doc" };
     return { url: u, rewrote: null };
   }
   $("#imp-fetch").addEventListener("click", function(){
@@ -1168,12 +1172,24 @@ Claude made it.</textarea></div>
     setImpStatus("Fetching " + f.url + " …" + (f.rewrote ? " (" + f.rewrote + " converted to its raw file link.)" : ""), "ok");
     fetch(f.url).then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.text(); })
       .then(function(t){ parseBrandText(t, "the URL"); })
+      .catch(function(){
+        /* The site blocks browser reads (the usual case for a company
+           homepage like uhire.tech). Retry through the app's own server-side
+           reader, /api/fetch-url — it fetches the page from Vercel, where
+           there is no browser CORS wall, and hands the text back. */
+        setImpStatus("That site blocks browser reads — trying the app's own reader …", "ok");
+        return fetch("/api/fetch-url?url=" + encodeURIComponent(f.url))
+          .then(function(r){ if (!r.ok) throw new Error("reader " + r.status); return r.text(); })
+          .then(function(t){ parseBrandText(t, "the URL (via the app reader)"); });
+      })
       .catch(function(e){
         var msg = String((e && e.message) || "");
         if (msg.indexOf("http 404") === 0){
           msg = "Nothing at that link (404) — check the file path, or the repo may be private. If the file exists, download it and use \".md file\", or copy the text and use \"Paste text\".";
-        } else if (/docs\.google\.com|notion\.site|notion\.so/i.test(input)){
-          msg = "Google Docs and Notion pages block browser reads, so this link can't be fetched — download the file (Docs: File → Download) and use \".md file\", or copy the text and use \"Paste text\".";
+        } else if (/docs\.google\.com/i.test(input)){
+          msg = "That Google Doc couldn't be read even through the app reader — it may not be shared publicly. Open sharing (Anyone with the link can view), then try again — or download it and use \".md file\".";
+        } else if (/notion\.site|notion\.so/i.test(input)){
+          msg = "Notion pages block reads, so this link can't be fetched — download the page (or export it) and use \".md file\", or copy the text and use \"Paste text\".";
         } else if (/github\.com/i.test(input)){
           msg = "That GitHub link couldn't be read — the repo may be private, or the file moved. Download the file from GitHub and use \".md file\", or copy the text and use \"Paste text\".";
         } else {
