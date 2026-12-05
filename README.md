@@ -108,5 +108,17 @@ real demo says so. The rule for adding one:
    tool, note }` on the template in `index.html`. The `note` says how it
    was made and anything that was missing (for example, no product photos).
 
+5. Re-make the demo whenever a change to the app changes that template's
+   default pack. `assets/demos/<id>.pack.md` must match what the app
+   produces today, byte for byte.
+
+The four video demos (Launch Film, Explainer Reel, Product Demo Video,
+Faceless Reel) were made this way on 5 Dec 2026: Claude Code with
+HyperFrames 0.10.15, a fresh `hyperframes init` project per film, an empty
+assets/ folder, the HyperFrames agent skills not installed (Claude used
+`npx hyperframes docs` instead), rendered at 1080×1920 and stored here as
+720×1280 web copies. The Hinglish captions are Claude's and have not yet
+been checked by a native speaker.
+
 Website and creative packs are written for Claude Design and Lovable, so
 their demos have to be made in those tools.
