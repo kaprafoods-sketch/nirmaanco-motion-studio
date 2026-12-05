@@ -1612,7 +1612,7 @@ Claude made it.</textarea></div>
   }
   /* Where on-screen text may sit. Vertical video is covered by the platform's own buttons at the bottom and right. */
   function frameLine(){
-    if (state.format.indexOf("9:16")===0) return "Frame: use the whole canvas and size type to be read on a phone (headlines at least 100px tall). Keep text and key visuals out of the bottom 20% and the right-hand 12%, where Reels, Shorts and TikTok put their buttons and captions; the rest of the frame is yours.";
+    if (state.format.indexOf("9:16")===0) return "Frame: keep every word and the key visual inside the safe zone that `npx hyperframes check` warns about (the band Reels, Shorts and TikTok all leave clear), and fill that zone: type as large as it fits, read easily on a phone, not a small block in one corner. Outside the zone, carry the scene's brand colour, shapes or texture to the frame edges so the film never looks half empty.";
     return "Frame: use the whole canvas and size type to be read on a phone; keep a 5% margin on all sides.";
   }
   function mainPrompts(){
