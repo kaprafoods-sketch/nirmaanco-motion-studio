@@ -59,9 +59,13 @@ def call(method, path, body=None, headers=None, content_type=None):
         raise
 
 
+EXCLUDE_DIRS = {".git", "supabase", "deploy"}
+
+
 def collect_files():
     out = []
-    for root, _dirs, fns in os.walk(SITE):
+    for root, dirs, fns in os.walk(SITE):
+        dirs[:] = [d for d in dirs if d not in EXCLUDE_DIRS]
         for fn in sorted(fns):
             full = os.path.join(root, fn)
             rel = os.path.relpath(full, SITE)
