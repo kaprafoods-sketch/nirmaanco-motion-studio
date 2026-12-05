@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Nirmaanco Motion Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ember:#FF3300; --ember-dark:#D92B00; --amber:#FFB020; --ink:#111111; --paper:#FFFFFF;
+    --bg:#F4F2EE; --surface:#FFFFFF; --surface2:#EFECE6; --line:#E2DDD3; --text:#141311; --muted:#6B675E; --muted2:#8A857A;
+    --chip:#111111; --chip-text:#fff; --code-bg:#111111; --code-text:#F5F1E8; --good:#0E7A3E; --good-bg:#E6F4EB;
+    --warn-bg:#FFF4E0; --warn:#8A5A00;
+    --radius:18px; --shadow:0 10px 30px rgba(17,17,17,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0E0E0E; --surface:#171716; --surface2:#1F1F1E; --line:#2B2B29; --text:#F4F1EA; --muted:#A8A39A; --muted2:#7E7A71; --chip:#F4F1EA; --chip-text:#111; --shadow:0 10px 30px rgba(0,0,0,.35); --good-bg:#12291B; --warn-bg:#2E230C; --warn:#FFB020; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+  button,[role="button"],select,input,textarea{font:inherit}
+  button,select,input:not([type="checkbox"]):not([type="color"]){min-height:44px}
+  a{color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 18px 120px}
+
+  /* HERO */
+  .hero{padding:28px 0 8px}
+  .topline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 5px color-mix(in srgb,var(--ember) 18%, transparent)}
+  .topline span{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--muted)}
+  h1{font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:-.03em;line-height:.95;font-size:clamp(36px,6vw,68px);margin:14px 0 12px}
+  h1 em{font-style:normal;color:var(--ember)}
+  .hero p.lede{font-size:clamp(16px,2vw,19px);line-height:1.55;color:var(--muted);max-width:760px;margin:0;font-weight:600}
+  .plain{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ember);border-radius:12px;padding:14px 16px;max-width:860px;font-size:14.5px;line-height:1.6;font-weight:600}
+  .plain b{font-family:"Archivo",sans-serif}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:128px;flex:1}
+  .stat b{font-family:"Archivo",sans-serif;font-size:22px;display:block;line-height:1}
+  .stat span{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .stat b i{font-style:normal;color:var(--ember)}
+
+  /* LAYOUT */
+  .layout{display:grid;grid-template-columns:1fr 380px;gap:20px;margin-top:26px;align-items:start}
+  @media(max-width:960px){.layout{grid-template-columns:1fr}}
+  .stack{display:flex;flex-direction:column;gap:20px;min-width:0}
+
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+  .panel-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+  .stepnum{flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:"Archivo",sans-serif;font-weight:800;font-size:15px}
+  @media(prefers-color-scheme:dark){.stepnum{background:var(--ember)}}
+  .panel-head h2{font-family:"Archivo",sans-serif;font-size:21px;letter-spacing:-.02em;margin:2px 0 3px;line-height:1.1}
+  .panel-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.5;font-weight:600}
+  .panel-head .done{margin-left:auto;flex:0 0 auto;font-size:12px;font-weight:800;padding:7px 10px;border-radius:999px;background:var(--good-bg);color:var(--good);display:none;max-width:46%;text-align:right}
+  .panel-head .done.show{display:block}
+
+  .btn{border:0;border-radius:11px;padding:0 18px;font-weight:800;cursor:pointer;background:var(--ember);color:#fff;min-height:44px}
+  .btn:hover{background:var(--ember-dark)}
+  .btn.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
+  .btn.ink{background:var(--ink);color:#fff}
+  @media(prefers-color-scheme:dark){.btn.ink{background:#F4F1EA;color:#111}}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+
+  /* FORMS */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  @media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+  .field label{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px}
+  .field input[type="text"],.field textarea,.field select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:11px;padding:11px 13px;font-weight:600}
+  .field textarea{min-height:64px;resize:vertical}
+  .field.full{grid-column:1/-1}
+  .field .hint{font-size:12px;color:var(--muted);font-weight:600;margin-top:5px;line-height:1.45}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:10px;padding:0 14px;min-height:40px;font-weight:800;font-size:13.5px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--chip);color:var(--chip-text);border-color:var(--chip)}
+  .seg button:disabled{opacity:.4;cursor:not-allowed}
+  .seg-note{font-size:12.5px;color:var(--warn);font-weight:700;margin-top:7px;display:none}
+  .seg-note.show{display:block}
+
+  /* BRAND KIT */
+  .colour-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:640px){.colour-row{grid-template-columns:1fr 1fr}}
+  .colour{border:1px solid var(--line);border-radius:13px;padding:10px;background:var(--surface2)}
+  .colour label{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px}
+  .colour .cwrap{display:flex;gap:7px;align-items:center}
+  .colour input[type="color"]{width:42px;height:38px;border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:2px;cursor:pointer;flex:0 0 auto}
+  .colour input[type="text"]{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:9px;padding:8px 9px;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600}
+  .logo-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .logo-preview{width:64px;height:64px;border-radius:12px;border:1px dashed var(--muted2);display:grid;place-items:center;overflow:hidden;background:var(--surface2);font-size:11px;font-weight:800;color:var(--muted);text-align:center;padding:4px}
+  .logo-preview img{width:100%;height:100%;object-fit:contain}
+  .kit-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+  .kit-note{font-size:12.5px;color:var(--muted);font-weight:600}
+
+  /* BRAND KIT IMPORT */
+  .import-box{border:1px dashed var(--muted2);border-radius:14px;padding:14px;background:var(--surface2);margin-top:16px}
+  .import-box .imp-title{font-family:"Archivo",sans-serif;font-size:14.5px;display:block;margin-bottom:2px}
+  .import-box .imp-sub{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.45;margin:0 0 10px}
+  .import-box .hint{font-size:12px;color:var(--muted);font-weight:600;margin-top:6px;line-height:1.45}
+  .imp-pane{margin-top:10px}
+  .imp-pane .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .imp-pane input[type="url"]{flex:1;min-width:200px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:11px;padding:11px 13px;font-weight:600;min-height:44px}
+  .imp-pane textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:11px;padding:11px 13px;font-weight:600;min-height:90px;resize:vertical}
+  .import-status{font-size:13px;font-weight:700;line-height:1.5;margin:10px 0 0;display:none}
+  .import-status.show{display:block}
+  .import-status.ok{color:var(--good)}
+  .import-status.err{color:var(--ember-dark)}
+  @media(prefers-color-scheme:dark){.import-status.err{color:#FF7A5C}}
+  .field textarea.tall{min-height:120px}
+
+  /* OUTPUT CARDS */
+  .out-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  @media(max-width:640px){.out-grid{grid-template-columns:1fr}}
+  .outcard{border:2px solid var(--line);background:var(--surface2);border-radius:16px;padding:16px;text-align:left;cursor:pointer;width:100%;color:var(--text)}
+  .outcard:hover{border-color:var(--muted2)}
+  .outcard[aria-pressed="true"]{border-color:var(--ember);background:var(--surface)}
+  .outcard .mark{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-family:"Archivo",sans-serif;font-weight:900;color:#fff;font-size:16px;margin-bottom:10px}
+  .outcard b{display:block;font-size:16px;font-family:"Archivo",sans-serif}
+  .outcard small{color:var(--muted);font-weight:600;line-height:1.45;display:block;margin-top:3px}
+
+  /* TEMPLATE + BLOCK CARDS */
+  .card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+  @media(max-width:560px){.card-grid{grid-template-columns:1fr}}
+  .tcard{border:2px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface);cursor:pointer;text-align:left;padding:0;width:100%;color:var(--text)}
+  .tcard:hover{border-color:var(--muted2)}
+  .tcard[aria-pressed="true"]{border-color:var(--ember)}
+  .stage{height:132px;position:relative;overflow:hidden;background:#111;display:flex;align-items:center;justify-content:center}
+  .phone{width:68px;height:116px;border-radius:12px;border:2px solid rgba(255,255,255,.28);position:relative;overflow:hidden;background:#1B1B1B;flex:0 0 auto}
+  .card-body{padding:13px 15px 14px}
+  .card-body h3{margin:0 0 4px;font-family:"Archivo",sans-serif;font-size:16px;letter-spacing:-.01em}
+  .card-body p{margin:0;color:var(--muted);font-size:13px;line-height:1.5;font-weight:600}
+  .card-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center}
+  .tag{font-size:11px;font-weight:800;padding:5px 8px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
+  .tag.hot{background:#FFF1E6;color:#9A3B00;border-color:#FFD9B8}
+  @media(prefers-color-scheme:dark){.tag.hot{background:#2E1D0E;color:var(--amber);border-color:#4A3413}}
+  .pick{font-size:11px;font-weight:900;letter-spacing:.06em;color:var(--ember);text-transform:uppercase;margin-left:auto}
+  .tcard[aria-pressed="true"] .pick::after{content:" · Selected"}
+
+  .block-group{margin-top:20px}
+  .block-group:first-of-type{margin-top:14px}
+  .block-group h3{font-family:"Archivo",sans-serif;font-size:15.5px;margin:0 0 2px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .block-group h3 .fit{font-family:"Manrope",sans-serif;font-size:12px;font-weight:700;color:var(--muted)}
+  .block-group h3 .fit.no{color:var(--warn)}
+  .block-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:10px}
+  @media(max-width:560px){.block-grid{grid-template-columns:1fr}}
+  .block{border:2px solid var(--line);border-radius:13px;padding:12px 13px;background:var(--surface);cursor:pointer;text-align:left;width:100%;color:var(--text)}
+  .block:hover{border-color:var(--muted2)}
+  .block[aria-pressed="true"]{border-color:var(--ember);background:color-mix(in srgb,var(--ember) 5%, var(--surface))}
+  .block b{display:block;font-size:14.5px;font-family:"Archivo",sans-serif}
+  .block small{color:var(--muted);font-weight:600;line-height:1.45;display:block;margin-top:2px;font-size:12.5px}
+  .block:disabled{opacity:.42;cursor:not-allowed}
+  .block:disabled:hover{border-color:var(--line)}
+  .swatch{height:52px;border-radius:9px;margin-bottom:9px;display:flex;align-items:flex-end;padding:7px 9px;position:relative;overflow:hidden}
+  .swatch b{font-family:"Archivo",sans-serif;font-size:12px;position:relative;z-index:2}
+  .sw-stageshow{background:#8F0F00;color:#FFE9D6}.sw-stageshow::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 12px,transparent 12px 24px)}
+  .sw-dimensional{background:#EAF1F7;color:#173A52}.sw-dimensional::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(23,58,82,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(23,58,82,.16) 1px,transparent 1px);background-size:14px 14px}
+  .sw-oil{background:linear-gradient(120deg,#F6C453,#E4572E 55%,#7A2E0E);color:#FFF7E8}
+  .sw-awwwards{background:#0A0A0A;color:#D8FF3E}.sw-awwwards::before{content:"✳ ✳ ✳";position:absolute;top:6px;right:9px;color:#FF3300;letter-spacing:.3em;font-size:11px}
+
+  /* mini stage animations */
+  .orb{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#FFB020,#FF3300 68%);position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);animation:orb 2.6s ease-in-out infinite}
+  @keyframes orb{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-58%) scale(1.12)}}
+  .stage-txt{position:absolute;bottom:13px;left:0;right:0;text-align:center;color:#fff;font-family:"Archivo",sans-serif;font-weight:800;font-size:9.5px;letter-spacing:.18em;animation:fadeUp 2.6s ease-in-out infinite}
+  @keyframes fadeUp{0%,15%{opacity:0;transform:translateY(6px)}35%,85%{opacity:1;transform:none}100%{opacity:0}}
+  .reel-panel{position:absolute;inset:9px;border-radius:8px;background:linear-gradient(135deg,#FF3300,#FFB020);animation:reelSlide 3s ease-in-out infinite}
+  .reel-panel::after{content:"DEMO";position:absolute;inset:auto 0 9px;text-align:center;color:#fff;font-weight:900;font-size:9px;letter-spacing:.14em;font-family:"Archivo",sans-serif}
+  @keyframes reelSlide{0%{transform:translateX(-70%);opacity:0}25%,75%{transform:none;opacity:1}100%{transform:translateX(70%);opacity:0}}
+  .kin{color:#fff;font-family:"Archivo",sans-serif;font-weight:900;font-size:10.5px;line-height:1.15;text-align:center;padding:6px}
+  .kin span{display:block;animation:kinJump 1.8s ease-in-out infinite}
+  .kin span:nth-child(2){animation-delay:.25s;color:var(--amber)} .kin span:nth-child(3){animation-delay:.5s;color:#FF6B4A}
+  @keyframes kinJump{0%,100%{transform:translateY(0)}30%{transform:translateY(-5px) scale(1.06)}}
+  .bars{position:absolute;left:9px;right:9px;bottom:12px;display:flex;flex-direction:column;gap:5px}
+  .bar{height:8px;border-radius:99px;background:#FF3300;animation:barGrow 2.4s ease-in-out infinite}
+  .bar:nth-child(2){background:#FFB020;width:80%;animation-delay:.2s}.bar:nth-child(3){background:#fff;width:60%;animation-delay:.4s}
+  @keyframes barGrow{0%{transform:scaleX(.25);transform-origin:left}55%,100%{transform:scaleX(1);transform-origin:left}}
+  .bar-lbl{position:absolute;top:9px;left:0;right:0;text-align:center;color:#fff;font-size:8.5px;font-weight:800;letter-spacing:.12em}
+  .nodes{position:absolute;inset:0}
+  .node{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--amber);animation:pulseN 2s infinite}
+  @keyframes pulseN{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+  .cap{position:absolute;left:6px;right:6px;bottom:10px;background:rgba(0,0,0,.65);border-radius:7px;padding:6px;color:#fff;font-size:9px;font-weight:800;text-align:center;line-height:1.4}
+  .cap b{color:var(--amber)}
+  .cube{width:32px;height:32px;position:relative;transform-style:preserve-3d;animation:spinCube 5s linear infinite;margin-top:32px}
+  @keyframes spinCube{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+  .cube i{position:absolute;inset:0;background:rgba(255,51,0,.5);border:1.5px solid #FFB020}
+  .cube i:nth-child(1){transform:translateZ(16px)} .cube i:nth-child(2){transform:rotateY(90deg) translateZ(16px)} .cube i:nth-child(3){transform:rotateY(180deg) translateZ(16px)} .cube i:nth-child(4){transform:rotateY(-90deg) translateZ(16px)}
+  .morph{position:absolute;inset:14px 9px;background:linear-gradient(140deg,#fff,#FFD9CC);animation:morphy 3s ease-in-out infinite}
+  @keyframes morphy{0%,100%{border-radius:10px;transform:scale(1)}50%{border-radius:24px 8px 24px 8px;transform:scale(.92)}}
+  .scene-strip{display:flex;gap:6px;padding:0 14px;width:100%}
+  .scene-strip i{flex:1;height:76px;border-radius:9px;background:#232323;border:1px solid #333;display:block;position:relative;overflow:hidden}
+  .scene-strip i::after{content:"";position:absolute;left:7px;right:7px;bottom:7px;height:5px;border-radius:99px;background:#FF3300;animation:barGrow 2.2s infinite}
+  .scene-strip i:nth-child(2)::after{background:#FFB020;animation-delay:.3s}.scene-strip i:nth-child(3)::after{background:#fff;animation-delay:.6s}
+  .price-cols{display:flex;gap:6px;align-items:flex-end;height:84px}
+  .price-cols i{display:block;width:30px;border-radius:7px 7px 0 0;background:#2A2A2A;border:1px solid #3A3A3A;border-bottom:0;position:relative}
+  .price-cols i::after{content:"";position:absolute;left:6px;right:6px;top:8px;height:5px;border-radius:99px;background:#FF3300}
+  .price-cols i:nth-child(1){height:52px}.price-cols i:nth-child(2){height:84px;background:#3A1508;border-color:#FF3300}.price-cols i:nth-child(3){height:64px}
+  .price-cols i:nth-child(2)::after{background:#FFB020}.price-cols i:nth-child(3)::after{background:#fff}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* STYLE LIBRARY */
+  .lib-head{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+  .lib-head h3{font-family:"Archivo",sans-serif;font-size:17px;margin:0 0 3px}
+  .lib-head p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55;font-weight:600}
+  .lib-controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:9px;margin-top:14px}
+  @media(max-width:760px){.lib-controls{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.lib-controls{grid-template-columns:1fr}}
+  .lib-controls input[type="search"],.lib-controls select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:11px;padding:11px 13px;font-weight:600;min-height:44px}
+  .lib-count{font-size:12.5px;color:var(--muted);font-weight:700;margin:12px 0 0}
+  .lib-count b{color:var(--ember)}
+  .lib-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px;max-height:620px;overflow:auto;padding:2px}
+  @media(max-width:560px){.lib-grid{grid-template-columns:1fr}}
+  .libcard{border:2px solid var(--line);border-radius:14px;padding:0;background:var(--surface);cursor:pointer;text-align:left;width:100%;color:var(--text);overflow:hidden;display:flex;flex-direction:column}
+  .libcard:hover{border-color:var(--muted2)}
+  .libcard[aria-pressed="true"]{border-color:var(--ember);background:color-mix(in srgb,var(--ember) 5%, var(--surface))}
+  .libcard:disabled{opacity:.45;cursor:not-allowed}
+  .libcard:disabled:hover{border-color:var(--line)}
+  .libcard img.lib-img{width:100%;height:118px;object-fit:cover;display:block;background:#111}
+  .lib-gif{height:52px;display:flex;align-items:center;padding:0 13px;background:var(--surface2);border-bottom:1px dashed var(--line);font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted);font-weight:600;word-break:break-all}
+  .lib-cap{padding:6px 13px;background:var(--surface2);border-bottom:1px dashed var(--line);font-size:11px;color:var(--muted);font-weight:700;line-height:1.4}
+  .lib-body{padding:11px 13px 12px}
+  .lib-body b{display:block;font-size:14.5px;font-family:"Archivo",sans-serif}
+  .lib-body small{color:var(--muted);font-weight:600;line-height:1.45;display:block;margin-top:2px;font-size:12.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .lib-picked{font-size:11px;font-weight:900;letter-spacing:.06em;color:var(--ember);text-transform:uppercase;margin-left:auto}
+  .libcard[aria-pressed="true"] .lib-picked::after{content:" · Picked"}
+  .lib-demo-text{padding:11px 13px;background:var(--surface2);border-bottom:1px dashed var(--line);font-size:12px;color:var(--muted);font-weight:600;line-height:1.5}
+  .lib-demo-text b{font-family:"Archivo",sans-serif;color:var(--text);font-size:11px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:3px}
+  .lib-correction{margin-top:8px;font-size:12px;line-height:1.5;font-weight:700;color:var(--warn);background:var(--warn-bg);border-radius:9px;padding:8px 10px}
+  .lib-status{margin-top:8px;font-size:11px;line-height:1.5;font-weight:600;color:var(--muted)}
+  .lib-slug{font-family:"JetBrains Mono",monospace;font-size:11px}
+
+  /* TOOL CARDS */
+  .tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  @media(max-width:640px){.tool-grid{grid-template-columns:1fr}}
+  .tool{border:2px solid var(--line);background:var(--surface2);border-radius:16px;padding:16px;text-align:left;cursor:pointer;width:100%;color:var(--text)}
+  .tool:hover{border-color:var(--muted2)}
+  .tool[aria-pressed="true"]{border-color:var(--ember);background:var(--surface)}
+  .tool:disabled{opacity:.45;cursor:not-allowed}
+  .tool:disabled:hover{border-color:var(--line)}
+  .tool .mark{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-family:"Archivo",sans-serif;font-weight:900;color:#fff;font-size:15px;margin-bottom:10px}
+  .tool b{display:block;font-size:15.5px;font-family:"Archivo",sans-serif}
+  .tool small{color:var(--muted);font-weight:600;line-height:1.45;display:block;margin-top:3px}
+  .tool .fitline{margin-top:9px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ember)}
+  .tool:disabled .fitline{color:var(--warn)}
+
+  /* SIDE PANEL */
+  .side{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px}
+  @media(max-width:960px){.side{position:static}}
+  .prod{background:var(--ink);color:#F5F1E8;border-radius:22px;padding:22px}
+  @media(prefers-color-scheme:dark){.prod{background:#1B1B1A;border:1px solid var(--line)}}
+  .prod h2{font-family:"Archivo",sans-serif;margin:0 0 4px;font-size:19px;letter-spacing:-.01em}
+  .prod .sub{color:#B9B3A7;font-size:13px;font-weight:600;margin:0 0 10px;line-height:1.5}
+  .prod-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.13);font-size:13.5px}
+  .prod-row span{color:#B9B3A7;font-weight:700;flex:0 0 auto}
+  .prod-row b{text-align:right;font-weight:800}
+  .prod-row b.empty{color:#777164;font-weight:600}
+  .gen-btn{width:100%;margin-top:16px;min-height:52px;font-size:16px;border-radius:13px}
+  .prod .micro{font-size:12px;color:#B9B3A7;font-weight:600;margin-top:10px;line-height:1.5;text-align:center}
+
+  /* PROMPT PACK */
+  .output{display:none}
+  .output.show{display:block}
+  .pack-sec{margin-top:18px}
+  .pack-sec h3{font-family:"Archivo",sans-serif;font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pack-sec h3 .mini{font-family:"Manrope",sans-serif;font-size:12px;font-weight:700;color:var(--muted)}
+  .pack-sec pre{background:var(--code-bg);color:var(--code-text);border-radius:14px;padding:16px;font-family:"JetBrains Mono",monospace;font-size:12.6px;line-height:1.65;white-space:pre-wrap;word-break:break-word;max-height:460px;overflow:auto;margin:0}
+  .pack-sec ul{margin:0;padding:0;list-style:none}
+  .pack-sec ul li{padding:9px 0;border-top:1px dashed var(--line);font-size:14px;font-weight:600;line-height:1.5;display:flex;gap:9px}
+  .pack-sec ul li::before{content:"☐";color:var(--ember);font-weight:900}
+  .fixlist{display:flex;flex-direction:column;gap:9px}
+  .fixitem{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:var(--surface2)}
+  .fixitem b{font-size:13.5px;display:block;margin-bottom:3px}
+  .fixitem p{margin:0;font-family:"JetBrains Mono",monospace;font-size:12.3px;line-height:1.55;color:var(--muted);font-weight:600}
+  .fixitem .btn{margin-top:9px;min-height:36px;font-size:13px;padding:0 13px}
+  .credits{font-size:12.5px;color:var(--muted);font-weight:700;border-top:1px solid var(--line);padding-top:12px;margin-top:16px;line-height:1.6}
+  .out-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .copycount{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:10px}
+
+  /* GALLERY + NEXT */
+  .gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  @media(max-width:760px){.gal-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.gal-grid{grid-template-columns:1fr}}
+  .gal{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+  .gal .stage{height:120px}
+  .gal-body{padding:11px 13px 13px}
+  .gal-body b{font-family:"Archivo",sans-serif;font-size:14px;display:block}
+  .gal-body span{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.45;display:block;margin-top:2px}
+  .next-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  @media(max-width:560px){.next-grid{grid-template-columns:1fr}}
+  .next{border:1px dashed var(--muted2);border-radius:14px;padding:15px;background:var(--surface2)}
+  .next b{font-family:"Archivo",sans-serif;font-size:15px;display:block;margin-bottom:3px}
+  .next p{margin:0;color:var(--muted);font-size:13px;line-height:1.5;font-weight:600}
+  .next .soon{font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--ember)}
+  footer{margin-top:26px;color:var(--muted);font-size:13px;font-weight:600;line-height:1.6;text-align:center}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:800;font-size:14px;z-index:50;transition:transform .3s ease;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+  @media(prefers-color-scheme:dark){.toast{background:#F4F1EA;color:#111}}
+  .toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="topline"><span class="dot"></span><span>Nirmaanco · Motion Studio</span></div>
+    <h1>One brand kit.<br><em>On-brand prompts</em> for your website, reels and ads.</h1>
+    <p class="lede">Save your brand kit once. Pick a template for a website section, a video or a creative, add a design style, animation, motion graphics or 3D — and get a prompt pack written for the AI tool you build in.</p>
+    <div class="plain"><b>How this works, plainly:</b> Nirmaanco Motion Studio is a prompt generator. It renders nothing and hosts no editor. There is no LLM connection and no API key anywhere in this app — prompts are assembled by code, and you paste them into your own AI tool. Your own AI subscription pays for the building.</div>
+    <div class="stats">
+      <div class="stat"><b>12</b><span>Templates · 4 per output</span></div>
+      <div class="stat"><b>4</b><span>Design styles</span></div>
+      <div class="stat"><b>6 <i>+</i> 6</b><span>Animation · Motion graphics</span></div>
+      <div class="stat"><b>4</b><span>3D components</span></div>
+      <div class="stat"><b>124</b><span>Library styles · TurboClip + Shaan + Lemo</span></div>
+      <div class="stat"><b>3</b><span>Tool adapters</span></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="stack">
+
+      <!-- STEP 1 : BRAND KIT -->
+      <section class="panel" id="step-brand">
+        <div class="panel-head">
+          <div class="stepnum">1</div>
+          <div><h2>Your brand kit</h2><p>Set it once — it is applied to every prompt you generate. Brand colours and fonts always override a design style's own palette. Import one from a URL, a .md file or pasted text below, or fill it in by hand.</p></div>
+          <span class="done" id="done-brand">Kit saved</span>
+        </div>
+        <div class="import-box">
+          <span class="imp-title">Start faster — import a brand kit</span>
+          <p class="imp-sub">Already have your brand written down somewhere — a brand-kit markdown file, a style guide, a page on your site? Pull it in and the fields below fill themselves. Nothing is uploaded: a file is read on this page only.</p>
+          <div class="seg" id="seg-import">
+            <button type="button" data-val="url" aria-pressed="true">From a URL</button>
+            <button type="button" data-val="file" aria-pressed="false">From a .md file</button>
+            <button type="button" data-val="paste" aria-pressed="false">Paste text</button>
+          </div>
+          <div class="imp-pane" id="imp-url">
+            <div class="row">
+              <input type="url" id="imp-url-input" placeholder="https://yourbrand.com — or a direct link to brand-kit.md" />
+              <button class="btn ink" type="button" id="imp-fetch">Fetch kit</button>
+            </div>
+            <p class="hint">Works best with a direct link to a markdown or text brand file. Many websites block other pages from reading them — if a fetch fails, the .md file or paste option will still work.</p>
+          </div>
+          <div class="imp-pane" id="imp-file" style="display:none">
+            <input type="file" id="imp-file-input" accept=".md,.markdown,.txt,text/markdown,text/plain" />
+            <p class="hint">A brand-kit .md, a README, a style-guide .txt — anything with your colours, fonts and voice written down in it.</p>
+          </div>
+          <div class="imp-pane" id="imp-paste" style="display:none">
+            <textarea id="imp-text" placeholder="Paste brand-kit markdown here — headings, hex colours, fonts, voice, words to avoid…"></textarea>
+            <div class="row" style="margin-top:8px"><button class="btn ink" type="button" id="imp-apply-paste">Read pasted kit</button></div>
+          </div>
+          <p class="import-status" id="import-status" role="status"></p>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="bk-name">Brand name</label><input type="text" id="bk-name" value="Nirmaanco" /></div>
+          <div class="field"><label for="bk-logo-name">Logo file name (for the checklist)</label><input type="text" id="bk-logo-name" placeholder="e.g. nirmaanco-logo.svg" /></div>
+          <div class="field full">
+            <label>Brand colours (hex)</label>
+            <div class="colour-row">
+              <div class="colour"><label for="c-primary">Primary</label><div class="cwrap"><input type="color" id="c-primary" value="#FF3300" /><input type="text" id="h-primary" value="#FF3300" maxlength="7" /></div></div>
+              <div class="colour"><label for="c-accent">Accent</label><div class="cwrap"><input type="color" id="c-accent" value="#FFB020" /><input type="text" id="h-accent" value="#FFB020" maxlength="7" /></div></div>
+              <div class="colour"><label for="c-bg">Background</label><div class="cwrap"><input type="color" id="c-bg" value="#FFFFFF" /><input type="text" id="h-bg" value="#FFFFFF" maxlength="7" /></div></div>
+              <div class="colour"><label for="c-text">Text</label><div class="cwrap"><input type="color" id="c-text" value="#111111" /><input type="text" id="h-text" value="#111111" maxlength="7" /></div></div>
+            </div>
+          </div>
+          <div class="field"><label for="bk-font-head">Heading font (Google Fonts)</label>
+            <select id="bk-font-head">
+              <option selected>Archivo</option><option>Manrope</option><option>Poppins</option><option>Montserrat</option><option>Playfair Display</option><option>Fraunces</option><option>Noto Sans Devanagari</option><option>Hind</option>
+            </select></div>
+          <div class="field"><label for="bk-font-body">Body font (Google Fonts)</label>
+            <select id="bk-font-body">
+              <option>Archivo</option><option selected>Manrope</option><option>Poppins</option><option>Montserrat</option><option>Inter</option><option>Noto Sans Devanagari</option><option>Hind</option>
+            </select></div>
+          <div class="field full"><label>Logo</label>
+            <div class="logo-row">
+              <div class="logo-preview" id="logo-preview">No logo</div>
+              <div>
+                <input type="file" id="bk-logo" accept="image/*,.svg" />
+                <p class="hint" style="margin-top:6px">The logo can't travel inside a text prompt — it goes on the pack's asset checklist as a file to attach before you paste.</p>
+              </div>
+            </div>
+          </div>
+          <div class="field full"><label for="bk-voice">Voice and tone</label><textarea id="bk-voice" placeholder="e.g. Confident, plain-spoken Hinglish energy. Short sentences. No hype words.">Confident and plain-spoken. Short sentences, real numbers, no hype. Hinglish warmth for Indian audiences.</textarea></div>
+          <div class="field"><label for="bk-avoid">Words to avoid</label><input type="text" id="bk-avoid" value="revolutionary, game-changer, unlock, supercharge" /></div>
+          <div class="field"><label for="bk-image">Image direction</label><input type="text" id="bk-image" value="Bold flat colour fields, real product shots over stock, no gradients" /></div>
+          <div class="field full"><label>Brand languages</label>
+            <div class="seg" id="seg-kitlang">
+              <button data-val="English" aria-pressed="false">English</button>
+              <button data-val="Hindi" aria-pressed="false">Hindi</button>
+              <button data-val="Hinglish" aria-pressed="true">Hinglish</button>
+            </div>
+            <p class="hint">Your default language — you can still change it per brief in step 5.</p>
+          </div>
+        </div>
+        <div class="kit-actions">
+          <button class="btn" id="save-kit" type="button">Save brand kit</button>
+          <span class="kit-note">Kept in this tab only, for this session.</span>
+        </div>
+      </section>
+
+      <!-- STEP 2 : OUTPUT -->
+      <section class="panel" id="step-output">
+        <div class="panel-head">
+          <div class="stepnum">2</div>
+          <div><h2>Pick an output</h2><p>What are you making? Templates and building blocks change to fit.</p></div>
+          <span class="done show" id="done-output">Video</span>
+        </div>
+        <div class="out-grid" role="group" aria-label="Choose output type">
+          <button class="outcard" data-output="website" aria-pressed="false">
+            <span class="mark" style="background:#111111">UI</span>
+            <b>Website UI</b><small>Page and section layouts — hero sections, pricing, feature showcases, full landing pages.</small>
+          </button>
+          <button class="outcard" data-output="video" aria-pressed="true">
+            <span class="mark" style="background:#FF3300">▶</span>
+            <b>Video</b><small>Reel and film formats — launch films, explainers, product demos, faceless reels.</small>
+          </button>
+          <button class="outcard" data-output="creative" aria-pressed="false">
+            <span class="mark" style="background:#FFB020;color:#111">AD</span>
+            <b>Creative</b><small>Static ads, posts and carousels — plus a motion ad format for animated creatives.</small>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 3 : TEMPLATE -->
+      <section class="panel" id="step-template">
+        <div class="panel-head">
+          <div class="stepnum">3</div>
+          <div><h2>Pick a template</h2><p id="tpl-sub">Four video templates. Each card's demo is made from that template's own prompt — the template's structure and timing never change, whatever blocks you add.</p></div>
+          <span class="done show" id="done-template">Launch Film</span>
+        </div>
+        <div class="card-grid" id="template-grid"></div>
+      </section>
+
+      <!-- STEP 4 : BUILDING BLOCKS -->
+      <section class="panel" id="step-blocks">
+        <div class="panel-head">
+          <div class="stepnum">4</div>
+          <div><h2>Add building blocks</h2><p>Only blocks that fit your output and template are available — anything greyed out can't be added, by design. Pick one design style, one animation preset, any motion graphics, one 3D component. Below the built-in blocks, the style library adds 124 more looks from TurboClip, Shaan Johari and Lemo-Opuscar — pick as many as you like, and each one's full prompt goes into your pack word for word.</p></div>
+          <span class="done" id="done-blocks"></span>
+        </div>
+        <div id="blocks-wrap"></div>
+        <div class="lib-head">
+          <h3>Style library — 124 styles from Nirmaanco Sources</h3>
+          <p>40 TurboClip style prompts (animation, art, pet and cartoon packs), Shaan Johari's 76 animation style cards for Claude / Codex, and 8 Lemo-Opuscar animation styles (library v2.0.0, 99 film styles total — <a href="https://github.com/lemomo-ai/lemo-opuscar" target="_blank" rel="noopener">github.com/lemomo-ai/lemo-opuscar</a>). TurboClip art styles sit under design styles; the animation, cartoon and pet styles under animations; Shaan's cards under animations and motion graphics, grouped by part; Lemo-Opuscar styles under animations. Lemo-Opuscar cards are description-only — no demo image or GIF exists for these 8. A picked style's full prompt text flows into the generated prompt pack verbatim.</p>
+        </div>
+        <div class="lib-controls">
+          <input type="search" id="lib-search" placeholder="Search styles — try &quot;clay&quot;, &quot;pixel&quot;, &quot;map&quot;…" aria-label="Search the style library" />
+          <select id="lib-pack" aria-label="Filter by pack or source"></select>
+          <select id="lib-cat" aria-label="Filter by category">
+            <option value="">All categories</option>
+            <option value="anim">Animation</option>
+            <option value="style">Design style</option>
+            <option value="motion">Motion graphics</option>
+          </select>
+          <select id="lib-compat" aria-label="Filter by output compatibility">
+            <option value="mine">Fits my output</option>
+            <option value="">All outputs</option>
+            <option value="video">Fits Video</option>
+            <option value="website">Fits Website UI</option>
+            <option value="creative">Fits Creative</option>
+          </select>
+        </div>
+        <p class="lib-count" id="lib-count" role="status"></p>
+        <div class="lib-grid" id="lib-grid"></div>
+      </section>
+
+      <!-- STEP 5 : BRIEF -->
+      <section class="panel" id="step-brief">
+        <div class="panel-head">
+          <div class="stepnum">5</div>
+          <div><h2>Fill the brief</h2><p>Numbers, claims and product names come only from here — the prompt never invents them. Bring your idea, a ready script and a reference too: a pasted script goes into the prompt word for word, and a reference lends its structure and pacing, never its words. Anything you leave empty stays in the prompt as a marked placeholder.</p></div>
+        </div>
+        <div class="form-grid">
+          <div class="field full"><label for="brief-topic">Topic / product</label><input type="text" id="brief-topic" value="Claude — the AI that builds its own launch videos" /></div>
+          <div class="field full"><label for="brief-idea">Idea / angle</label><textarea id="brief-idea" placeholder="The core idea in a line or two — the angle that makes this piece different from every other one on the topic">A launch film for an AI tool, made by the tool itself — the product is the proof, so the film never has to claim anything it can't show.</textarea></div>
+          <div class="field full"><label for="brief-script">Script (optional — pasted scripts are used word for word)</label><textarea class="tall" id="brief-script" placeholder="Your full voiceover / caption script, one line per beat. Leave empty and the prompt asks the tool to write the script from your idea, in your brand voice."></textarea></div>
+          <div class="field full"><label for="brief-reference">Reference (optional)</label><input type="text" id="brief-reference" placeholder="A link, or a few words — a reel, ad or page whose structure, pacing and feel to follow" /></div>
+          <div class="field full"><label for="brief-words">Exact on-screen words</label><textarea id="brief-words" placeholder="The precise lines that must appear, one per line">Nobody filmed this.
+Claude made it.</textarea></div>
+          <div class="field full"><label for="brief-data">Real data (numbers, claims, prices — only what's true)</label><textarea id="brief-data" placeholder="e.g. 1,647 free prompts in the library · renders 1080×1920 at 30fps">12 templates in the studio · 4 design styles · 1080×1920 at 30fps</textarea></div>
+          <div class="field"><label for="brief-cta">Call to action</label><input type="text" id="brief-cta" value="Follow @nirmaanco for one AI tool every day" /></div>
+          <div class="field"><label>Format</label><div class="seg" id="seg-format"></div><p class="seg-note" id="format-note"></p></div>
+          <div class="field"><label>Language</label><div class="seg" id="seg-lang">
+            <button data-val="English" aria-pressed="false">English</button>
+            <button data-val="Hindi" aria-pressed="false">Hindi</button>
+            <button data-val="Hinglish" aria-pressed="true">Hinglish</button>
+          </div></div>
+          <div class="field" id="dur-field"><label for="brief-duration">Duration (video)</label>
+            <select id="brief-duration"><option>15 seconds</option><option selected>30 seconds</option><option>45 seconds</option><option>60 seconds</option></select></div>
+        </div>
+      </section>
+
+      <!-- STEP 6 : TOOL -->
+      <section class="panel" id="step-tool">
+        <div class="panel-head">
+          <div class="stepnum">6</div>
+          <div><h2>Pick the tool you build in</h2><p>The prompt is rewritten in the format that tool handles best. A tool that doesn't fit your output can't be picked.</p></div>
+          <span class="done show" id="done-tool">Claude Code + HyperFrames</span>
+        </div>
+        <div class="tool-grid" id="tool-grid">
+          <button class="tool" data-tool="claudedesign" aria-pressed="false">
+            <span class="mark" style="background:#D9552C">CD</span>
+            <b>Claude Design</b><small>Website UI, creatives and animated designs. One structured prompt with design tokens up front.</small>
+            <span class="fitline" data-fitline></span>
+          </button>
+          <button class="tool" data-tool="hyperframes" aria-pressed="true">
+            <span class="mark" style="background:#111111">HF</span>
+            <b>Claude Code + HyperFrames</b><small>Videos built as code and rendered to MP4. Scene-by-scene timing, frame counts, render command included.</small>
+            <span class="fitline" data-fitline></span>
+          </button>
+          <button class="tool" data-tool="lovable" aria-pressed="false">
+            <span class="mark" style="background:#FF5C8A">L</span>
+            <b>Lovable</b><small>Full website builds. The prompt is split into one prompt per section, pasted in order.</small>
+            <span class="fitline" data-fitline></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 7 : PROMPT PACK -->
+      <section class="panel output" id="output-panel">
+        <div class="panel-head">
+          <div class="stepnum">7</div>
+          <div><h2>Your prompt pack</h2><p>Attach the checklist files in your tool first, then paste the main prompt. If the result misses, send one of the fix prompts — don't rewrite the main prompt.</p></div>
+        </div>
+        <div class="pack-sec">
+          <h3>Asset checklist <span class="mini">— attach these before pasting</span></h3>
+          <ul id="pack-checklist"></ul>
+        </div>
+        <div id="pack-prompts"></div>
+        <div class="pack-sec">
+          <h3>Fix prompts <span class="mini">— short follow-ups for common problems</span></h3>
+          <div class="fixlist" id="pack-fixes"></div>
+        </div>
+        <p class="credits" id="pack-credits"></p>
+        <div class="out-actions">
+          <button class="btn" id="copy-pack" type="button">Copy full pack</button>
+          <button class="btn secondary" id="download-pack" type="button">Download pack (.md)</button>
+          <button class="btn secondary" id="regen-pack" type="button">Rebuild pack</button>
+        </div>
+        <p class="copycount" id="copy-count"></p>
+      </section>
+
+      <!-- GALLERY -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="stepnum">≡</div>
+          <div><h2>Gallery of demos</h2><p>Every demo below is the output of its own template prompt — what the template produces before any building blocks are added.</p></div>
+        </div>
+        <div class="gal-grid" id="gallery-grid"></div>
+      </section>
+
+      <!-- COMING NEXT -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="stepnum">→</div>
+          <div><h2>Coming next</h2><p>On the roadmap, not in this build.</p></div>
+        </div>
+        <div class="next-grid">
+          <div class="next"><span class="soon">Next</span><b>Hook writing</b><p>Generate and test opening lines for reels and ads, in your brand voice, before you pick a template.</p></div>
+          <div class="next"><span class="soon">Next</span><b>Script writing</b><p>Full word-by-word scripts matched to template timing, ready to drop into the brief.</p></div>
+          <div class="next"><span class="soon">Later</span><b>Kits that save for good</b><p>Sign-in and saved kits, so the kit you imported today is waiting for you next visit instead of living in this tab.</p></div>
+          <div class="next"><span class="soon">Later</span><b>Campaign packs</b><p>One brief, a matched set of prompts: landing page, launch film and ad set in one download.</p></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDE -->
+    <aside class="side">
+      <div class="prod">
+        <h2>Your prompt pack</h2>
+        <p class="sub">Updates live as you pick. Generate when it reads right.</p>
+        <div class="prod-row"><span>Brand kit</span><b id="sum-brand" class="empty">Not saved yet</b></div>
+        <div class="prod-row"><span>Output</span><b id="sum-output">Video</b></div>
+        <div class="prod-row"><span>Template</span><b id="sum-template">Launch Film</b></div>
+        <div class="prod-row"><span>Design style</span><b id="sum-style" class="empty">None</b></div>
+        <div class="prod-row"><span>Animation</span><b id="sum-anim" class="empty">None</b></div>
+        <div class="prod-row"><span>Motion graphics</span><b id="sum-motion" class="empty">None</b></div>
+        <div class="prod-row"><span>3D component</span><b id="sum-3d" class="empty">None</b></div>
+        <div class="prod-row"><span>Library styles</span><b id="sum-lib" class="empty">None</b></div>
+        <div class="prod-row"><span>Format</span><b id="sum-format">9:16 · 30 seconds</b></div>
+        <div class="prod-row"><span>Language</span><b id="sum-lang">Hinglish</b></div>
+        <div class="prod-row"><span>Build in</span><b id="sum-tool">Claude Code + HyperFrames</b></div>
+        <button class="btn gen-btn" id="generate-btn" type="button">Generate prompt pack →</button>
+        <p class="micro">Assembled by code on this page. No AI call, no rendering — paste it into your own tool to build.</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>Nirmaanco Motion Studio — one brand kit, on-brand prompts for your website, reels and ads. Free plan: all templates, one brand kit, a daily prompt limit. Hook and script writing come next.</footer>
+</div>
+<div class="toast" id="toast">Copied ✓</div>
+
+<script src="assets/library-data.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ================= DATA ================= */
+  var STAGES = {
+    hero:'<div class="phone"><div class="orb"></div><div class="stage-txt">HERO</div></div>',
+    pricing:'<div class="price-cols"><i></i><i></i><i></i></div>',
+    features:'<div class="scene-strip"><i></i><i></i><i></i></div>',
+    landing:'<div class="phone"><div class="morph"></div></div>',
+    launch:'<div class="phone"><div class="orb"></div><div class="stage-txt">LAUNCH FILM</div></div>',
+    explainer:'<div class="phone"><div class="nodes"><span class="node" style="left:12px;top:18px"></span><span class="node" style="right:12px;top:40px;animation-delay:.4s"></span><span class="node" style="left:24px;bottom:20px;animation-delay:.8s;background:#FF3300"></span></div></div>',
+    demo:'<div class="phone"><div class="reel-panel"></div></div>',
+    faceless:'<div class="phone"><div class="cap">Nobody filmed this.<br><b>Claude</b> made it.</div></div>',
+    ad:'<div class="phone"><div class="kin"><span>ONE</span><span>STRONG</span><span>CLAIM</span></div></div>',
+    carousel:'<div class="scene-strip"><i></i><i></i><i></i></div>',
+    motionad:'<div class="phone"><div class="bar-lbl">MOTION AD</div><div class="bars"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div></div>',
+    post:'<div class="phone"><div class="morph"></div></div>',
+    cube:'<div style="display:flex;justify-content:center;width:100%"><div class="cube"><i></i><i></i><i></i><i></i></div></div>'
+  };
+
+  var TEMPLATES = [
+    /* Website UI */
+    { id:"hero-section", output:"website", name:"Hero Section", stage:"hero", formats:["Single section","Full page"],
+      desc:"The first screen of a landing page — headline, subline, one CTA and a product visual that earns the scroll.",
+      structure:"Structure: top nav (logo left, CTA right) → headline (max 8 words) → one-line subline → primary CTA + secondary link → product visual below the fold line. Nothing else above the fold.",
+      assets:["Attach screenshots of the product or current site, if the hero visual should match them."] },
+    { id:"pricing-section", output:"website", name:"Pricing Section", stage:"pricing", formats:["Single section","Full page"],
+      desc:"Three tiers, one highlighted, prices set large. Built to be compared at a glance, not read like a document.",
+      structure:"Structure: section heading → three tier cards (middle one highlighted as recommended) → price large, billing period small → 4–5 feature lines per tier → CTA per card → one-line note under the grid.",
+      assets:["Have your real prices and tier features ready — pricing is never invented by the prompt."] },
+    { id:"feature-showcase", output:"website", name:"Feature Showcase", stage:"features", formats:["Single section","Full page"],
+      desc:"A grid of features with icons and one-line proof points — the section that answers 'what does it actually do?'.",
+      structure:"Structure: section heading → grid of 4–6 feature cells (icon, feature name, one-line proof) → one wide cell for the flagship feature → closing link to the full product.",
+      assets:["Attach product screenshots if features should show real UI instead of abstract icons."] },
+    { id:"landing-page", output:"website", name:"Full Landing Page", stage:"landing", formats:["Full page"],
+      desc:"A complete one-product page: hero, proof, features, pricing, FAQ and final CTA, in that order.",
+      structure:"Structure, in order: hero → social proof strip → feature showcase → how it works (3 steps) → pricing → FAQ (4 questions) → final CTA → footer. Sections are generated one prompt at a time for Lovable.",
+      assets:["Attach screenshots of the product or current site, if sections should match them."] },
+    /* Video */
+    { id:"launch-film", output:"video", name:"Launch Film", stage:"launch", formats:["9:16 vertical","16:9 landscape"],
+      desc:"Premium cinematic tech launch film, Apple-style. Slow reveals, one hero moment, zero generic explainer energy.",
+      structure:"Timing: 0–3s darkness, a single light sweep reveals the product · 3–40s three evidence beats, one idea each · final 5s one hero frame, product name in large type, held. Slow, confident camera moves; no stock transitions. The template's timing is fixed.",
+      assets:["Attach product photos or renders — the film's hero frames must show your real product."] },
+    { id:"explainer-reel", output:"video", name:"Explainer Reel", stage:"explainer", formats:["9:16 vertical","1:1 square"],
+      desc:"One concept, assembled piece by piece — nodes, arrows and labels building a single clear mental model.",
+      structure:"Timing: 0–3s the question, stated as on-screen text · then one diagram element introduced per beat, only when the narration needs it · final 3s the complete diagram held still. One idea per scene.",
+      assets:[] },
+    { id:"product-demo", output:"video", name:"Product Demo Video", stage:"demo", formats:["9:16 vertical","16:9 landscape"],
+      desc:"The product working, on screen — screens morph between the three key flows instead of cutting.",
+      structure:"Timing: 0–3s the end result first · then the three key flows, morphing (not cutting) between screens · final 3s full dashboard / product view with the primary action pulsing once.",
+      assets:["Attach screenshots of your real product screens — the demo morphs between them."] },
+    { id:"faceless-reel", output:"video", name:"Faceless Reel", stage:"faceless", formats:["9:16 vertical"],
+      desc:"The Nirmaanco house format: hook under 10 words, three evidence claims, a demonstration, one CTA. Captions carry the narration.",
+      structure:"Timing: 0–3s hook (under 10 words, on screen + captions) · three evidence-backed claims, one per beat · one on-screen demonstration · final 3s a single CTA card. Word-by-word captions; audio track left empty for trending audio added in-app.",
+      assets:[] },
+    /* Creatives */
+    { id:"ad-45", output:"creative", name:"4:5 Ad", stage:"ad", formats:["4:5 portrait"], motion:false,
+      desc:"A static feed ad built on one claim, one visual, one CTA. Nothing on it that doesn't sell.",
+      structure:"Layout: product visual top two-thirds → one claim in large type (max 6 words) → one proof line → CTA button bottom right → logo bottom left. One claim only.",
+      assets:["Attach product photos — the ad is built around your real product shot."] },
+    { id:"carousel", output:"creative", name:"Carousel", stage:"carousel", formats:["4:5 portrait","1:1 square"], motion:false,
+      desc:"A swipe-through story in 5 slides: hook, three beats, payoff. Each slide earns the next swipe.",
+      structure:"Slides: 1 hook (the whole promise in 8 words) · 2–4 one beat each, same grid and type scale throughout · 5 payoff + CTA. A visual thread (colour band or numbering) runs across all five so the set reads as one piece.",
+      assets:["Attach product photos if slides should feature the real product."] },
+    { id:"motion-ad", output:"creative", name:"Motion Ad", stage:"motionad", formats:["9:16 vertical","4:5 portrait"], motion:true,
+      desc:"An animated ad for feeds and stories — the only creative format that takes animation and motion-graphics blocks.",
+      structure:"Timing: 0–1s product in motion immediately (no logo intro) · 1–4s the claim lands with the animation preset · final 1s CTA card held still. Loops cleanly back to frame one.",
+      assets:["Attach product photos or renders — motion is built around your real product."] },
+    { id:"social-post", output:"creative", name:"Social Post 1:1", stage:"post", formats:["1:1 square"], motion:false,
+      desc:"A square post graphic — quote, stat or announcement — designed to be saved and shared, not scrolled past.",
+      structure:"Layout: one statement set large in the centre third → one supporting line → brand mark and handle in the footer band. Designed at arm's length: if it can't be read in one second, it fails.",
+      assets:[] }
+  ];
+
+  var STYLES = [
+    { id:"stageshow", name:"Stageshow", sw:"sw-stageshow", desc:"Theatrical poster energy — curtain reds, marquee type, scenes that enter like acts.",
+      rules:"Marquee display type, curtain-red and warm cream palette, scenes enter like stage acts with hard light changes.", palette:"Palette: curtain red #8F0F00, warm cream #FFE9D6, ink black." },
+    { id:"dimensional", name:"Dimensional Drawing", sw:"sw-dimensional", desc:"Blueprint and technical-drawing look — measured lines, annotations, parts that draw themselves in.",
+      rules:"Blueprint grid, thin measured linework, annotation labels with leader lines, elements draw themselves in stroke by stroke.", palette:"Palette: blueprint blue #173A52 on paper #EAF1F7, red annotation marks." },
+    { id:"oil", name:"Oil UI", sw:"sw-oil", desc:"Painterly interfaces — thick colour, visible texture, UI that feels hand-made instead of rendered.",
+      rules:"Painterly colour fields with visible texture, warm impasto highlights, soft irregular edges on panels and type blocks.", palette:"Palette: ochre #F6C453, burnt orange #E4572E, deep umber #7A2E0E." },
+    { id:"awwwards", name:"Awwwards DNA", sw:"sw-awwwards", desc:"Experimental award-site energy — broken grids, oversized type, moves nobody expects.",
+      rules:"Broken grids, oversized cropped type, one unexpected move per scene, high contrast — experimental but still legible.", palette:"Palette: near-black #0A0A0A, acid #D8FF3E, signal red #FF3300." }
+  ];
+
+  var ANIMS = [
+    { id:"fade-rise", name:"Fade & Rise", desc:"Elements fade in while rising 24px. The calm default for sections and scenes." },
+    { id:"spring-slide", name:"Spring Slide", desc:"Panels slide in with spring physics — slight overshoot, settles soft." },
+    { id:"scale-pop", name:"Scale Pop", desc:"Key elements pop from 92% to 100% scale. For claims, prices and CTAs." },
+    { id:"stagger-reveal", name:"Stagger Reveal", desc:"Lists and grids reveal one item at a time, 90ms apart." },
+    { id:"parallax-scroll", name:"Parallax Scroll", desc:"Background and foreground move at different speeds on scroll or camera move." },
+    { id:"typewriter", name:"Typewriter Reveal", desc:"Headlines type on character by character, cursor blinking at the end." }
+  ];
+
+  var MOTIONS = [
+    { id:"kinetic-loop", name:"Kinetic Type Loop", desc:"A headline that cycles through 3–4 words in place, looping." },
+    { id:"counter", name:"Animated Counter", desc:"Numbers count up to their real value when they enter." },
+    { id:"lower-third", name:"Lower-Third Titles", desc:"Name / title bars that slide in from the lower left." },
+    { id:"logo-sting", name:"Logo Sting", desc:"A 1-second logo build at the open or close." },
+    { id:"progress-bar", name:"Progress / Timeline Bar", desc:"A thin bar that fills with progress — steps, time or completion." },
+    { id:"caption-highlight", name:"Caption Highlight", desc:"Word-by-word captions with the spoken word highlighted." }
+  ];
+
+  var THREEDS = [
+    { id:"product-render", name:"Floating Product Render", desc:"The product floats and slowly rotates on a clean stage." },
+    { id:"hero-bg", name:"3D Hero Background", desc:"An abstract 3D field behind the hero — depth without distraction." },
+    { id:"logo-mark", name:"Rotating Logo Mark", desc:"The logo mark as a 3D object, one slow rotation." },
+    { id:"isometric", name:"Isometric Scene", desc:"A small isometric world — rooms, desks, systems — built in code." }
+  ];
+
+  var OUTPUT_LABEL = { website:"Website UI", video:"Video", creative:"Creative" };
+  var TOOL_LABEL = { claudedesign:"Claude Design", hyperframes:"Claude Code + HyperFrames", lovable:"Lovable" };
+  var TOOL_FIT = { claudedesign:["website","creative"], hyperframes:["video"], lovable:["website"] };
+  var TOOL_DEFAULT = { website:"claudedesign", video:"hyperframes", creative:"claudedesign" };
+  var FORMATS_BY_OUTPUT = { website:["Single section","Full page"], video:["9:16 vertical","16:9 landscape","1:1 square"], creative:null };
+
+  /* ================= STATE ================= */
+  var state = {
+    kitSaved:false, logoFile:"",
+    output:"video",
+    template:TEMPLATES[4],
+    style:null, anim:null, motion:{}, threed:null, lib:{},
+    format:"9:16 vertical", lang:"Hinglish", kitLang:"Hinglish",
+    tool:"hyperframes",
+    copies:0
+  };
+
+  function kit(){
+    return {
+      name: $("#bk-name").value.trim(),
+      primary: $("#h-primary").value.trim() || "#FF3300",
+      accent: $("#h-accent").value.trim() || "#FFB020",
+      bg: $("#h-bg").value.trim() || "#FFFFFF",
+      text: $("#h-text").value.trim() || "#111111",
+      fontHead: $("#bk-font-head").value,
+      fontBody: $("#bk-font-body").value,
+      logoName: $("#bk-logo-name").value.trim() || state.logoFile,
+      voice: $("#bk-voice").value.trim(),
+      avoid: $("#bk-avoid").value.trim(),
+      image: $("#bk-image").value.trim()
+    };
+  }
+  function tpl(){ return state.template; }
+  function styleObj(){ return STYLES.filter(function(s){ return s.id===state.style; })[0] || null; }
+  function animObj(){ return ANIMS.filter(function(a){ return a.id===state.anim; })[0] || null; }
+  function threedObj(){ return THREEDS.filter(function(t){ return t.id===state.threed; })[0] || null; }
+  function motionList(){ return MOTIONS.filter(function(m){ return state.motion[m.id]; }); }
+
+  /* ================= STYLE LIBRARY (TurboClip + Shaan Johari) ================= */
+  var LIB = (typeof LIBRARY !== "undefined" && LIBRARY) ? LIBRARY : [];
+  var CAT_LABEL = { anim:"Animation", style:"Design style", motion:"Motion graphics" };
+  function libPicked(){ return LIB.filter(function(e){ return state.lib[e.id]; }); }
+  function libFits(e){
+    /* same compatibility rules as the built-in blocks */
+    if (e.cat==="style") return true;
+    if (e.cat==="anim") return state.output==="video" || (state.output==="creative" && !!tpl().motion);
+    return state.output!=="creative" || !!tpl().motion; /* motion graphics */
+  }
+  function libFitsFor(e, out){
+    if (out===state.output) return libFits(e); /* same template-motion check as picking */
+    if (e.cat==="style") return true;
+    if (e.cat==="anim") return out==="video" || out==="creative";
+    return true;
+  }
+  function pruneLib(){
+    LIB.forEach(function(e){ if (state.lib[e.id] && !libFits(e)) delete state.lib[e.id]; });
+  }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  var libSearch = "", libPack = "", libCat = "", libCompat = "mine";
+  function renderLibrary(){
+    var grid = $("#lib-grid"); if (!grid) return;
+    var shown = 0;
+    var html = "";
+    LIB.forEach(function(e){
+      if (libPack && e.pack!==libPack) return;
+      if (libCat && e.cat!==libCat) return;
+      if (libCompat){
+        var target = libCompat==="mine" ? state.output : libCompat;
+        if (!libFitsFor(e, target)) return;
+      }
+      if (libSearch){
+        var hay = (e.name + " " + e.desc + " " + (e.suits||"") + " " + e.packLabel + " " + (e.slug||"") + " " + (e.correction||"") + " " + (e.source||"")).toLowerCase();
+        if (hay.indexOf(libSearch)===-1) return;
+      }
+      shown++;
+      var fits = libFits(e);
+      var picked = !!state.lib[e.id];
+      html += '<button type="button" class="libcard" data-libid="' + e.id + '" aria-pressed="' + (picked ? "true" : "false") + '"' + (fits ? "" : " disabled") + '>';
+      if (e.source==="Lemo-Opuscar") html += '<div class="lib-demo-text"><b>Demo — description only</b>' + esc(e.desc) + '</div>';
+      else if (e.img && e.gif) html += '<img class="lib-img" loading="lazy" alt="AI-generated illustration of the ' + esc(e.name) + ' style" src="' + e.img + '"><div class="lib-cap">AI-generated illustration — not the original GIF. Original demo GIF: ' + esc(e.gif) + ' (filename only in the source)</div>';
+      else if (e.img) html += '<img class="lib-img" loading="lazy" alt="Demo still for the ' + esc(e.name) + ' style" src="' + e.img + '">';
+      else if (e.gif) html += '<div class="lib-gif">Demo GIF: ' + esc(e.gif) + ' — filename only in the source, no preview</div>';
+      html += '<div class="lib-body"><b>' + esc(e.name) + '</b><small>' + esc(e.desc) + '</small>';
+      if (e.correction) html += '<div class="lib-correction">' + esc(e.correction) + '</div>';
+      if (e.renderStatus) html += '<div class="lib-status">' + esc(e.renderStatus) + '</div>';
+      html += '<div class="card-meta"><span class="tag">' + esc(e.packLabel) + '</span><span class="tag">' + CAT_LABEL[e.cat] + '</span>';
+      if (e.slug) html += '<span class="tag lib-slug">' + esc(e.slug) + (e.match ? ' · ' + esc(e.match) : '') + '</span>';
+      if (e.tag) html += '<span class="tag hot">TurboClip ' + esc(e.tag) + '</span>';
+      else if (e.source==="TurboClip") html += '<span class="tag">Save as your own in TurboClip</span>';
+      if (!fits) html += '<span class="tag">Doesn\'t fit ' + OUTPUT_LABEL[state.output] + '</span>';
+      html += '<span class="lib-picked">Pick</span></div></div></button>';
+    });
+    grid.innerHTML = html || '<p class="lib-count">No styles match those filters — clear the search or widen a filter.</p>';
+    var pickedCount = libPicked().length;
+    $("#lib-count").innerHTML = "Showing <b>" + shown + "</b> of " + LIB.length + " styles · <b>" + pickedCount + "</b> picked — picked styles' full prompts go into the pack verbatim.";
+  }
+  function motionAllowed(){
+    if (state.output==="website" || state.output==="video") return true;
+    return !!tpl().motion;
+  }
+
+  /* library filter + pick wiring */
+  (function(){
+    var packSel = $("#lib-pack");
+    if (packSel){
+      var seen = {}, order = [];
+      LIB.forEach(function(e){ if (!seen[e.pack]){ seen[e.pack] = e.packLabel; order.push(e.pack); } });
+      var opts = '<option value="">All packs / sources</option>';
+      order.forEach(function(p){ opts += '<option value="' + p + '">' + esc(seen[p]) + "</option>"; });
+      packSel.innerHTML = opts;
+      packSel.addEventListener("change", function(){ libPack = packSel.value; renderLibrary(); });
+    }
+    var searchEl = $("#lib-search");
+    if (searchEl) searchEl.addEventListener("input", function(){ libSearch = searchEl.value.trim().toLowerCase(); renderLibrary(); });
+    var catSel = $("#lib-cat");
+    if (catSel) catSel.addEventListener("change", function(){ libCat = catSel.value; renderLibrary(); });
+    var compatSel = $("#lib-compat");
+    if (compatSel) compatSel.addEventListener("change", function(){ libCompat = compatSel.value; renderLibrary(); });
+    var grid = $("#lib-grid");
+    if (grid) grid.addEventListener("click", function(ev){
+      var card = ev.target.closest ? ev.target.closest("[data-libid]") : null;
+      if (!card || card.disabled) return;
+      var id = card.getAttribute("data-libid");
+      if (state.lib[id]) delete state.lib[id]; else state.lib[id] = true;
+      renderLibrary(); syncSummary();
+    });
+  })();
+
+  /* ================= BRAND KIT ================= */
+  [["primary"],["accent"],["bg"],["text"]].forEach(function(pair){
+    var k = pair[0];
+    $("#c-"+k).addEventListener("input", function(e){ $("#h-"+k).value = e.target.value.toUpperCase(); });
+    $("#h-"+k).addEventListener("input", function(e){
+      var v = e.target.value.trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(v)) $("#c-"+k).value = v;
+    });
+  });
+  $("#bk-logo").addEventListener("change", function(e){
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    state.logoFile = f.name;
+    if (!$("#bk-logo-name").value.trim()) $("#bk-logo-name").value = f.name;
+    if (f.type.indexOf("image/")===0){
+      var r = new FileReader();
+      r.onload = function(){ $("#logo-preview").innerHTML = '<img alt="Your uploaded logo" src="'+r.result+'">'; };
+      r.readAsDataURL(f);
+    } else { $("#logo-preview").textContent = f.name; }
+  });
+  $("#save-kit").addEventListener("click", function(){
+    state.kitSaved = true;
+    $("#done-brand").textContent = "Kit saved · " + (kit().name || "Unnamed brand");
+    $("#done-brand").classList.add("show");
+    syncSummary(); toast("Brand kit saved ✓ — applied to every prompt");
+  });
+  ["bk-name","bk-voice","bk-avoid","bk-image","bk-font-head","bk-font-body"].forEach(function(id){
+    $("#"+id).addEventListener("input", syncSummary);
+    $("#"+id).addEventListener("change", syncSummary);
+  });
+  $$("#seg-kitlang button").forEach(function(b){
+    b.addEventListener("click", function(){
+      $$("#seg-kitlang button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true"); state.kitLang = b.dataset.val;
+    });
+  });
+
+  /* ================= BRAND KIT IMPORT ================= */
+  $$("#seg-import button").forEach(function(b){
+    b.addEventListener("click", function(){
+      $$("#seg-import button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      ["url","file","paste"].forEach(function(m){ $("#imp-"+m).style.display = m===b.dataset.val ? "" : "none"; });
+      setImpStatus("", "");
+    });
+  });
+  function setImpStatus(msg, kind){
+    var el = $("#import-status");
+    el.textContent = msg;
+    el.className = "import-status" + (msg ? " show " + kind : "");
+  }
+  function cleanVal(v){ return v ? v.replace(/^[#>*`\s]+/, "").replace(/[*`]+$/, "").replace(/\s+/g, " ").trim() : ""; }
+  function lineVal(text, re){ var m = text.match(re); return m ? cleanVal(m[1]) : ""; }
+  function setColour(key, hex){
+    if (!/^#[0-9a-fA-F]{6}$/.test(hex || "")) return false;
+    $("#c-"+key).value = hex; $("#h-"+key).value = hex.toUpperCase(); return true;
+  }
+  function setFont(selId, name){
+    if (!name) return false;
+    name = name.split(/[,(]/)[0].trim();
+    if (!name) return false;
+    var sel = $("#"+selId), found = false;
+    Array.prototype.forEach.call(sel.options, function(o){ if (o.text.toLowerCase() === name.toLowerCase()){ sel.value = o.text; found = true; } });
+    if (!found){ var o = document.createElement("option"); o.textContent = name; sel.appendChild(o); sel.value = name; }
+    return true;
+  }
+  function parseBrandText(text, source){
+    var found = [], missing = [];
+    var work = text || "";
+    var titleName = "";
+    if (/<\s*(html|head|title|meta)[\s>]/i.test(work.slice(0, 3000))){
+      try {
+        var doc = new DOMParser().parseFromString(work, "text/html");
+        titleName = (doc.title || "").split(/[|–—·-]/)[0].trim();
+        var theme = doc.querySelector('meta[name="theme-color"]');
+        if (theme && /^#[0-9a-fA-F]{6}$/.test((theme.content || "").trim()) && !/primary/i.test(work.slice(0, 4000)))
+          work = "Primary: " + theme.content.trim() + "\n" + work;
+      } catch(e){ /* fall through with raw text */ }
+    }
+    /* name */
+    var name = lineVal(work, /(?:brand\s*name|brand)\s*[:\-–]\s*(.+)/i)
+            || lineVal(work, /^#\s+(.+)$/m)
+            || cleanVal(titleName);
+    if (name){ name = name.replace(/\s*[—–-]\s*(brand kit|brand guidelines|style guide).*$/i, "").replace(/\s+(brand kit|brand guidelines|style guide)$/i, "").trim(); }
+    if (name){ $("#bk-name").value = name; found.push("brand name"); } else missing.push("name");
+    /* colours — labelled first, then any hexes in order */
+    var assigned = {};
+    function grabColour(key, re, label){
+      var m = work.match(re);
+      if (m && setColour(key, m[1])){ assigned[m[1].toUpperCase()] = true; found.push(label); return true; }
+      return false;
+    }
+    grabColour("primary", /primary[^#\n]{0,30}(#[0-9a-fA-F]{6})/i, "primary colour");
+    grabColour("accent", /accent[^#\n]{0,30}(#[0-9a-fA-F]{6})/i, "accent colour");
+    grabColour("bg", /(?:background|bg)\s*(?:colou?r)?[^#\n]{0,30}(#[0-9a-fA-F]{6})/i, "background colour");
+    grabColour("text", /(?:text|foreground|ink)\s*(?:colou?r)?[^#\n]{0,30}(#[0-9a-fA-F]{6})/i, "text colour");
+    var hexes = [], seenH = {};
+    (work.match(/#[0-9a-fA-F]{6}\b/g) || []).forEach(function(h){ var u = h.toUpperCase(); if (!seenH[u]){ seenH[u] = true; hexes.push(u); } });
+    [["primary","primary colour"],["accent","accent colour"],["bg","background colour"],["text","text colour"]].forEach(function(pair){
+      if (found.indexOf(pair[1]) !== -1) return;
+      var next = hexes.filter(function(h){ return !assigned[h]; })[0];
+      if (next && setColour(pair[0], next)){ assigned[next] = true; found.push(pair[1] + " (first unused hex found)"); }
+      else missing.push(pair[1]);
+    });
+    /* fonts */
+    var fh = lineVal(work, /(?:heading|display|headline|title)\s*font\s*[:\-]\s*([A-Za-z][A-Za-z0-9 ]{1,40})/i);
+    var fb = lineVal(work, /(?:body|text|base|paragraph)\s*font\s*[:\-]\s*([A-Za-z][A-Za-z0-9 ]{1,40})/i);
+    if (!fh && !fb){
+      var fl = lineVal(work, /fonts?\s*[:\-]\s*(.+)/i);
+      if (fl){ var parts = fl.split(/\s*(?:,|\/|\+| and )\s*/); fh = parts[0] || ""; fb = parts[1] || ""; }
+    }
+    if (setFont("bk-font-head", fh)) found.push("heading font"); else missing.push("heading font");
+    if (setFont("bk-font-body", fb)) found.push("body font"); else missing.push("body font");
+    /* voice, avoid, image, logo, language */
+    var voice = lineVal(work, /(?:voice(?:\s*(?:and|&)\s*tone)?|tone(?:\s*of\s*voice)?)\s*[:\-]\s*(.+)/i);
+    if (voice){ $("#bk-voice").value = voice; found.push("voice and tone"); } else missing.push("voice");
+    var avoid = lineVal(work, /(?:words\s*to\s*avoid|avoid|never\s*(?:say|use)|banned\s*words?)\s*[:\-]\s*(.+)/i);
+    if (avoid){ $("#bk-avoid").value = avoid; found.push("words to avoid"); }
+    var image = lineVal(work, /(?:image\s*direction|imagery|visual\s*direction|image\s*style|photography(?:\s*style)?)\s*[:\-]\s*(.+)/i);
+    if (image){ $("#bk-image").value = image; found.push("image direction"); }
+    var logo = lineVal(work, /logo\s*[:\-]?\s*([\w.\-]+\.(?:svg|png|jpe?g|webp))/i);
+    if (logo){ $("#bk-logo-name").value = logo; found.push("logo file name"); }
+    var lang = /\bhinglish\b/i.test(work) ? "Hinglish" : /\bhindi\b/i.test(work) ? "Hindi" : /\benglish\b/i.test(work) ? "English" : "";
+    if (lang){
+      state.kitLang = lang;
+      $$("#seg-kitlang button").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.val === lang ? "true" : "false"); });
+      found.push("language (" + lang + ")");
+    }
+    state.kitSaved = false;
+    $("#done-brand").classList.remove("show");
+    syncSummary();
+    if (found.length){
+      setImpStatus("Imported from " + source + " — filled: " + found.join(", ") + "." + (missing.length ? " Not found, left as-is: " + missing.join(", ") + "." : "") + " Review the kit below, then tap Save brand kit.", "ok");
+      toast("Brand kit imported ✓ — review & save");
+      return true;
+    }
+    setImpStatus("No brand details could be read from " + source + ". It helps if the text has lines like \"Primary: #FF3300\", \"Heading font: Archivo\" or \"Voice: ...\" — or just fill the kit in by hand below.", "err");
+    return false;
+  }
+  $("#imp-fetch").addEventListener("click", function(){
+    var url = $("#imp-url-input").value.trim();
+    if (!url){ setImpStatus("Paste a URL first — your website address, or a direct link to a .md / .txt brand file.", "err"); return; }
+    if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+    setImpStatus("Fetching " + url + " …", "ok");
+    fetch(url).then(function(r){ if (!r.ok) throw new Error("fetch failed"); return r.text(); })
+      .then(function(t){ parseBrandText(t, "the URL"); })
+      .catch(function(){
+        setImpStatus("That URL couldn't be read from this browser — most websites block other pages from reading them. Two fixes: download the brand file and use \".md file\", or copy the brand text and use \"Paste text\".", "err");
+      });
+  });
+  $("#imp-file-input").addEventListener("change", function(e){
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function(){ parseBrandText(String(r.result || ""), "the file \"" + f.name + "\""); };
+    r.onerror = function(){ setImpStatus("That file couldn't be read — try a .md or .txt file.", "err"); };
+    r.readAsText(f);
+  });
+  $("#imp-apply-paste").addEventListener("click", function(){
+    var t = $("#imp-text").value;
+    if (!t.trim()){ setImpStatus("Paste your brand-kit text first — markdown from a doc, a README, a notes page, anywhere it's written down.", "err"); return; }
+    parseBrandText(t, "the pasted text");
+  });
+
+  /* ================= OUTPUT ================= */
+  $$(".outcard").forEach(function(card){
+    card.addEventListener("click", function(){
+      $$(".outcard").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      card.setAttribute("aria-pressed","true");
+      setOutput(card.dataset.output);
+    });
+  });
+  function setOutput(out){
+    state.output = out;
+    $("#done-output").textContent = OUTPUT_LABEL[out];
+    var first = TEMPLATES.filter(function(t){ return t.output===out; })[0];
+    state.template = first;
+    if (!motionAllowed()){ state.anim = null; state.motion = {}; }
+    pruneLib();
+    state.tool = TOOL_DEFAULT[out];
+    renderTemplates(); renderBlocks(); renderLibrary(); renderFormats(); renderTools(); syncSummary();
+  }
+
+  /* ================= TEMPLATES ================= */
+  function renderTemplates(){
+    var grid = $("#template-grid"); grid.innerHTML = "";
+    var list = TEMPLATES.filter(function(t){ return t.output===state.output; });
+    $("#tpl-sub").textContent = "Four " + OUTPUT_LABEL[state.output].toLowerCase() + " templates. Each card's demo is made from that template's own prompt — the template's structure and timing never change, whatever blocks you add.";
+    list.forEach(function(t){
+      var b = document.createElement("button");
+      b.className = "tcard"; b.dataset.id = t.id;
+      b.setAttribute("aria-pressed", t.id===tpl().id ? "true":"false");
+      b.innerHTML = '<div class="stage">'+STAGES[t.stage]+'</div><div class="card-body"><h3>'+t.name+'</h3><p>'+t.desc+'</p><div class="card-meta">'+(t.motion?'<span class="tag hot">Takes motion blocks</span>':'')+'<span class="tag">'+t.formats.join(" · ")+'</span><span class="pick">Use this</span></div></div>';
+      b.addEventListener("click", function(){
+        var wasMotion = !!tpl().motion;
+        state.template = t;
+        if (!motionAllowed() && !wasMotion){ /* stays cleared */ }
+        if (!motionAllowed()){ state.anim = null; state.motion = {}; }
+        pruneLib();
+        if (FORMATS_BY_OUTPUT[state.output]===null || state.output!=="video") { /* format from template */ }
+        state.format = t.formats[0];
+        $$(".tcard").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.id===t.id ? "true":"false"); });
+        $("#done-template").textContent = t.name;
+        renderBlocks(); renderLibrary(); renderFormats(); syncSummary();
+      });
+      grid.appendChild(b);
+    });
+    $("#done-template").textContent = tpl().name;
+  }
+
+  /* ================= BLOCKS ================= */
+  function fitNote(group){
+    if (group==="style") return "fits every output";
+    if (group==="threed"){
+      if (state.output==="website") return "as a hero background";
+      if (state.output==="video") return "as scenes and hooks";
+      return "as a rendered still";
+    }
+    /* anim + motion */
+    if (state.output==="website") return group==="anim" ? "scroll and interface motion" : "hero loops";
+    if (state.output==="video") return group==="anim" ? "scene transitions" : "full support";
+    return tpl().motion ? "this is a motion ad — supported" : "only for motion ads — pick the Motion Ad template";
+  }
+  function renderBlocks(){
+    var wrap = $("#blocks-wrap"); wrap.innerHTML = "";
+    var allowed = motionAllowed();
+
+    function group(title, key, items, mode, swatchFn){
+      var div = document.createElement("div"); div.className = "block-group";
+      var fits = (key==="anim"||key==="motion") ? allowed : true;
+      div.innerHTML = "<h3>"+title+' <span class="fit'+(fits?"":" no")+'">— '+fitNote(key)+"</span></h3>";
+      var grid = document.createElement("div"); grid.className = "block-grid";
+      if (mode==="single"){
+        var none = document.createElement("button");
+        none.className = "block"; none.type = "button";
+        var selNone = key==="style" ? !state.style : key==="anim" ? !state.anim : !state.threed;
+        none.setAttribute("aria-pressed", selNone ? "true":"false");
+        none.innerHTML = "<b>None</b><small>No "+title.toLowerCase()+" — the template runs as-is.</small>";
+        if (!fits) none.disabled = true;
+        none.addEventListener("click", function(){
+          if (key==="style") state.style = null; if (key==="anim") state.anim = null; if (key==="threed") state.threed = null;
+          renderBlocks(); syncSummary();
+        });
+        grid.appendChild(none);
+      }
+      items.forEach(function(it){
+        var b = document.createElement("button");
+        b.className = "block"; b.type = "button";
+        var sel = key==="style" ? state.style===it.id : key==="anim" ? state.anim===it.id : key==="threed" ? state.threed===it.id : !!state.motion[it.id];
+        b.setAttribute("aria-pressed", sel ? "true":"false");
+        if (!fits) b.disabled = true;
+        b.innerHTML = (swatchFn ? '<div class="swatch '+it.sw+'"><b>'+it.name+'</b></div>' : "<b>"+it.name+"</b>") + "<small>"+it.desc+"</small>";
+        b.addEventListener("click", function(){
+          if (key==="style") state.style = (state.style===it.id ? null : it.id);
+          else if (key==="anim") state.anim = (state.anim===it.id ? null : it.id);
+          else if (key==="threed") state.threed = (state.threed===it.id ? null : it.id);
+          else state.motion[it.id] = !state.motion[it.id];
+          renderBlocks(); syncSummary();
+        });
+        grid.appendChild(b);
+      });
+      div.appendChild(grid); wrap.appendChild(div);
+    }
+
+    group("Design style","style",STYLES,"single",true);
+    group("Animation preset","anim",ANIMS,"single",false);
+    group("Motion graphics","motion",MOTIONS,"multi",false);
+    group("3D component","threed",THREEDS,"single",false);
+    updateBlocksDone();
+  }
+  function updateBlocksDone(){
+    var parts = [];
+    if (styleObj()) parts.push(styleObj().name);
+    if (animObj()) parts.push(animObj().name);
+    if (motionList().length) parts.push(motionList().length + " motion");
+    if (threedObj()) parts.push(threedObj().name + " 3D");
+    if (libPicked().length) parts.push(libPicked().length + " library");
+    var d = $("#done-blocks");
+    if (parts.length){ d.textContent = parts.join(" · "); d.classList.add("show"); }
+    else d.classList.remove("show");
+  }
+
+  /* ================= BRIEF ================= */
+  function renderFormats(){
+    var seg = $("#seg-format"); seg.innerHTML = "";
+    var formats = state.output==="video" ? FORMATS_BY_OUTPUT.video : tpl().formats;
+    if (formats.indexOf(state.format)===-1) state.format = formats[0];
+    formats.forEach(function(f){
+      var b = document.createElement("button");
+      b.type = "button"; b.dataset.val = f;
+      b.textContent = f;
+      b.setAttribute("aria-pressed", f===state.format ? "true":"false");
+      b.addEventListener("click", function(){
+        state.format = f;
+        $$("#seg-format button").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.val===f ? "true":"false"); });
+        syncSummary();
+      });
+      seg.appendChild(b);
+    });
+    var note = $("#format-note");
+    if (state.output==="creative" && !tpl().motion){ note.textContent = "Static format — animation and motion-graphics blocks unlock on the Motion Ad template."; note.classList.add("show"); }
+    else note.classList.remove("show");
+    $("#dur-field").style.display = state.output==="video" ? "" : "none";
+  }
+  $$("#seg-lang button").forEach(function(b){
+    b.addEventListener("click", function(){
+      $$("#seg-lang button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true"); state.lang = b.dataset.val; syncSummary();
+    });
+  });
+  $("#brief-duration").addEventListener("change", syncSummary);
+  ["brief-topic","brief-cta"].forEach(function(id){ $("#"+id).addEventListener("input", syncSummary); });
+
+  /* ================= TOOLS ================= */
+  function renderTools(){
+    $$(".tool").forEach(function(card){
+      var t = card.dataset.tool;
+      var fits = TOOL_FIT[t].indexOf(state.output) !== -1;
+      card.disabled = !fits;
+      card.setAttribute("aria-pressed", state.tool===t ? "true":"false");
+      var fl = card.querySelector("[data-fitline]");
+      if (fl) fl.textContent = fits ? "Fits " + OUTPUT_LABEL[state.output] : "Doesn't build " + OUTPUT_LABEL[state.output].toLowerCase() + " — can't be picked";
+    });
+    $("#done-tool").textContent = TOOL_LABEL[state.tool];
+  }
+  $$(".tool").forEach(function(card){
+    card.addEventListener("click", function(){
+      state.tool = card.dataset.tool;
+      renderTools(); syncSummary();
+    });
+  });
+
+  /* ================= SUMMARY ================= */
+  function setRow(id, val){
+    var el = $("#"+id);
+    el.textContent = val || "None";
+    el.classList.toggle("empty", !val);
+  }
+  function syncSummary(){
+    var k = kit();
+    setRow("sum-brand", state.kitSaved ? (k.name || "Unnamed brand") : "");
+    if (!state.kitSaved) $("#sum-brand").textContent = "Not saved yet";
+    $("#sum-output").textContent = OUTPUT_LABEL[state.output];
+    $("#sum-template").textContent = tpl().name;
+    setRow("sum-style", styleObj() ? styleObj().name : "");
+    setRow("sum-anim", animObj() ? animObj().name : "");
+    setRow("sum-motion", motionList().length ? motionList().map(function(m){ return m.name; }).join(", ") : "");
+    setRow("sum-3d", threedObj() ? threedObj().name : "");
+    setRow("sum-lib", libPicked().length ? libPicked().map(function(e){ return e.name; }).join(", ") : "");
+    $("#sum-format").textContent = state.format + (state.output==="video" ? " · " + $("#brief-duration").value : "");
+    $("#sum-lang").textContent = state.lang;
+    $("#sum-tool").textContent = TOOL_LABEL[state.tool];
+    updateBlocksDone();
+  }
+
+  /* ================= PROMPT ASSEMBLY ================= */
+  function ph(val, label){ return val && val.trim() ? val.trim() : "[" + label + "]"; }
+  function brief(){
+    return {
+      topic: ph($("#brief-topic").value, "TOPIC — add yours"),
+      idea: ph($("#brief-idea").value, "IDEA — add the core idea or angle"),
+      script: $("#brief-script").value.trim(),
+      reference: $("#brief-reference").value.trim(),
+      words: ph($("#brief-words").value, "ON-SCREEN WORDS — add the exact lines"),
+      data: ph($("#brief-data").value, "REAL DATA — add your numbers and claims; never invent any"),
+      cta: ph($("#brief-cta").value, "CTA — add one call to action")
+    };
+  }
+  function langBlock(){
+    if (state.lang==="English") return "Language: English throughout.";
+    var lines = ["Language: " + state.lang + ".",
+      "Set every Hindi word in Noto Sans Devanagari — it is the Devanagari-safe font for this build; do not render Hindi in a Latin-only display font.",
+      state.lang==="Hinglish" ? "Hinglish rule: Hindi spoken phrases in Devanagari, English technical terms in Latin script, exactly as a Delhi creator would type them." : "Hindi rule: full Devanagari throughout, including numbers in captions.",
+      "Captions break at phrase boundaries only — never split a word across lines, maximum two lines and seven words per caption card."];
+    return lines.join("\n");
+  }
+  function brandBlock(){
+    var k = kit();
+    var lines = [];
+    lines.push("BRAND KIT — " + (k.name || "[BRAND NAME]") + " (this kit overrides everything below it)");
+    lines.push("Colours: primary " + k.primary + " · accent " + k.accent + " · background " + k.bg + " · text " + k.text);
+    lines.push("Fonts: headings in " + k.fontHead + ", body in " + k.fontBody + " (both Google Fonts).");
+    if (k.voice) lines.push("Voice and tone: " + k.voice);
+    if (k.avoid) lines.push("Words to avoid, never use them: " + k.avoid);
+    if (k.image) lines.push("Image direction: " + k.image);
+    if (k.logoName) lines.push("Logo: the file \"" + k.logoName + "\" is attached — place it as supplied, never redraw or retype it.");
+    return lines.join("\n");
+  }
+  function blocksBlock(){
+    var lines = [];
+    var s = styleObj();
+    if (s){
+      lines.push("DESIGN STYLE — " + s.name);
+      lines.push(s.rules);
+      lines.push(s.palette + " Use this palette ONLY where the brand kit is silent — brand kit colours and fonts override the style's palette, always.");
+    }
+    var a = animObj();
+    if (a) lines.push("ANIMATION — " + a.name + ": " + a.desc + " Apply it to entrances and transitions only; it does not change the template's structure or timing.");
+    motionList().forEach(function(m){ lines.push("MOTION GRAPHIC — " + m.name + ": " + m.desc); });
+    var t3 = threedObj();
+    if (t3){
+      var role = state.output==="website" ? "Use it as the hero background." : state.output==="video" ? "Use it in scenes and as a hook visual." : "Use it as a rendered still inside the layout.";
+      lines.push("3D COMPONENT — " + t3.name + ": " + t3.desc + " " + role);
+    }
+    libPicked().forEach(function(e){
+      lines.push("");
+      if (e.source==="Lemo-Opuscar"){
+        lines.push("LIBRARY STYLE — " + e.name + " (Lemo-Opuscar · Animation)");
+        lines.push("Library slug: " + (e.slug || "") + (e.match ? " (" + e.match + ")" : "") + " — Lemo-Opuscar library v2.0.0, 99 film styles total, https://github.com/lemomo-ai/lemo-opuscar");
+        if (e.correction) lines.push("Correction: " + e.correction);
+        lines.push("Description: " + e.desc);
+        if (e.colour) lines.push("Colour: " + e.colour);
+        if (e.lighting) lines.push("Lighting: " + e.lighting);
+        if (e.texture) lines.push("Texture: " + e.texture);
+        if (e.camera) lines.push("Camera: " + e.camera);
+        if (e.motionSpec) lines.push("Motion: " + e.motionSpec);
+        if (e.transitions) lines.push("Transitions: " + e.transitions);
+        if (e.sound) lines.push("Sound: " + e.sound);
+        if (e.renderStatus) lines.push(e.renderStatus);
+        lines.push("Brand kit colours and fonts override this style's palette, always.");
+        lines.push("Prompt (verbatim):", e.prompt);
+      } else if (e.source==="TurboClip"){
+        lines.push("LIBRARY STYLE — " + e.name + " (" + e.packLabel + " · " + CAT_LABEL[e.cat] + ")");
+        if (e.tag) lines.push("TurboClip tag: " + e.tag + " — built in to TurboClip; in TurboClip, pick this look by its tag.");
+        else lines.push("TurboClip status: not built in — save it as a style of your own in TurboClip using the Style paragraph below.");
+        var paras = e.prompt.split(/\n\s*\n/);
+        for (var i=0;i<paras.length;i++){
+          if (/^Style:/.test(paras[i].trim())){ lines.push("Style paragraph (keep word for word):", paras[i].trim()); break; }
+        }
+        lines.push("Full style prompt, verbatim from the TurboClip pack — use it as the look reference for this build; the brief below supplies the subject, replacing the prompt's demo scene:", e.prompt);
+      } else {
+        lines.push("LIBRARY STYLE — " + e.name + " (" + e.packLabel + " · " + CAT_LABEL[e.cat] + " · by Shaan Johari, for Remotion via Claude Code or Codex)");
+        if (e.suits) lines.push("Suits: " + e.suits);
+        if (e.look) lines.push("The look:", e.look);
+        if (e.moves) lines.push("How it moves:", e.moves);
+        if (e.never) lines.push("Never:", e.never);
+        lines.push("Full style prompt, verbatim from the card — paste-ready; swap its [YOUR …] placeholders for the brief below:", e.prompt);
+      }
+    });
+    return lines.length ? lines.join("\n") : "BUILDING BLOCKS: none — run the template exactly as structured.";
+  }
+  function briefBlock(){
+    var b = brief();
+    var lines = ["BRIEF",
+      "Topic / product: " + b.topic,
+      "Idea / angle: " + b.idea,
+      "Exact on-screen words (use verbatim, do not rewrite):",
+      b.words];
+    if (b.script) lines.push("Script (this is the narration / caption text — use it word for word; do not rewrite, shorten or paraphrase it):", b.script);
+    else lines.push("Script: none supplied — write it from the idea above, in the brand kit's voice, matched to the template's timing.");
+    if (b.reference) lines.push("Reference: " + b.reference + " — follow its structure, pacing and feel only. Do not copy its words, visuals, music or branding.");
+    lines.push(
+      "Real data (the only numbers and claims allowed anywhere in the output):",
+      b.data,
+      "Call to action: " + b.cta,
+      "Format: " + state.format + (state.output==="video" ? " · duration " + $("#brief-duration").value : ""),
+      langBlock(),
+      "No invented content: if a number, claim or product name is not in this brief, it does not appear. Missing items stay as [BRACKETED PLACEHOLDERS].");
+    return lines.join("\n");
+  }
+  function creditsLine(){
+    var parts = ["Template: " + tpl().name,
+      "Design style: " + (styleObj() ? styleObj().name : "none"),
+      "Animation: " + (animObj() ? animObj().name : "none"),
+      "Motion graphics: " + (motionList().length ? motionList().map(function(m){ return m.name; }).join(", ") : "none"),
+      "3D: " + (threedObj() ? threedObj().name : "none"),
+      "Library styles: " + (libPicked().length ? libPicked().map(function(e){ return e.name + " (" + e.packLabel + ")"; }).join(", ") : "none"),
+      "Built for: " + TOOL_LABEL[state.tool]];
+    return "Credits — " + parts.join(" · ") + " · Assembled by Nirmaanco Motion Studio (code-assembled prompt pack — no AI was called to write this prompt).";
+  }
+  function checklist(){
+    var k = kit(); var items = [];
+    if (k.logoName) items.push("Attach your logo file — \"" + k.logoName + "\" — in the tool before pasting. The prompt references it but cannot carry it.");
+    else items.push("No logo in the brand kit — add one in step 1, or the output ships without a logo.");
+    tpl().assets.forEach(function(a){ items.push(a); });
+    var scriptVal = $("#brief-script").value.trim();
+    if (scriptVal){
+      var wc = scriptVal.split(/\s+/).length;
+      if (state.output==="video") items.push("Script length check: your pasted script is about " + wc + " words ≈ " + Math.max(5, Math.round(wc / 2.5)) + " seconds spoken — check that against your chosen duration before building.");
+      else items.push("Your pasted script is in the prompt word for word — it will not be rewritten.");
+    }
+    if ($("#brief-reference").value.trim()) items.push("Reference noted in the brief — if it sits behind a login or is a private link, attach a screenshot of it too; your tool may not be able to open it.");
+    items.push("Fonts need no files: " + k.fontHead + " and " + k.fontBody + " are Google Fonts, named in the prompt.");
+    if (!$("#brief-data").value.trim()) items.push("Your brief has no real data yet — the prompt leaves [REAL DATA] placeholders. Have the true numbers ready to swap in.");
+    if (state.output==="website") items.push("If matching an existing site matters, attach a screenshot of it — layout prompts can't guess your current design.");
+    return items;
+  }
+  function fixes(){
+    var list = [];
+    list.push({ title:"Text overflows or gets cut off", text:"\"The on-screen text overflows its frame. Reduce the headline to the exact words in the brief, drop the font size one step, and keep a 5% safe margin on all sides. Do not change the layout or colours.\"" });
+    if (state.output==="video" || animObj() || motionList().length)
+      list.push({ title:"Motion feels too slow (or too fast)", text:"\"The motion pacing is off. Keep the same scenes and timing structure, but tighten every transition by 30%: entrances complete within 400ms and nothing eases for longer than 600ms. Do not add new effects.\"" });
+    list.push({ title:"Colours or fonts drifted off-brand", text:"\"You drifted from the brand kit. Reset all colours to primary " + kit().primary + ", accent " + kit().accent + ", background " + kit().bg + ", text " + kit().text + ", and all type to " + kit().fontHead + " / " + kit().fontBody + ". The brand kit overrides the design style — reapply it exactly.\"" });
+    if (state.lang!=="English")
+      list.push({ title:"Captions break mid-word", text:"\"Captions are breaking in the wrong places. Re-break them at phrase boundaries only, maximum two lines and seven words per card, and set every Hindi word in Noto Sans Devanagari.\"" });
+    return list.slice(0,3);
+  }
+
+  function mainPrompts(){
+    var t = tpl(), k = kit();
+    var head = "NIRMAANCO MOTION STUDIO — PROMPT FOR " + TOOL_LABEL[state.tool].toUpperCase();
+    var tplBlock = "TEMPLATE — " + t.name + " (" + OUTPUT_LABEL[state.output] + ")\n" + t.structure;
+    if (state.tool==="claudedesign"){
+      return [{ title:"Main prompt — paste into Claude Design", text:
+        [head, "", brandBlock(), "", tplBlock, "", blocksBlock(), "", briefBlock(), "",
+         "DELIVERABLE: one finished " + OUTPUT_LABEL[state.output].toLowerCase() + " design in the format above, production-ready. Follow the order of authority: brand kit first, template structure second, design style third. If anything conflicts, the higher item wins."].join("\n") }];
+    }
+    if (state.tool==="hyperframes"){
+      var dur = $("#brief-duration").value;
+      var secs = parseInt(dur,10) || 30;
+      return [{ title:"Main prompt — paste into Claude Code (HyperFrames project)", text:
+        [head, "", brandBlock(), "", tplBlock, "", blocksBlock(), "", briefBlock(), "",
+         "BUILD INSTRUCTIONS — HyperFrames:",
+         "1. Build this as a HyperFrames composition in HTML/CSS/JS, one scene per timing beat in the template.",
+         "2. Canvas: " + (state.format.indexOf("16:9")===0 ? "1920×1080" : state.format.indexOf("1:1")===0 ? "1080×1080" : "1080×1920") + " at 30fps. Total duration " + dur + " = " + (secs*30) + " frames.",
+         "3. Word-by-word captions synced to the scene timing; leave the audio track empty — trending audio is added in-app after render.",
+         "4. Render to MP4 (H.264) with the HyperFrames render command and report the output file path when done.",
+         "Order of authority: brand kit first, template timing second (never retime the template), design style third."].join("\n") }];
+    }
+    /* Lovable — split by section */
+    var sections;
+    if (tpl().id==="landing-page") sections = ["Hero section","Social proof strip","Feature showcase","How it works (3 steps)","Pricing","FAQ","Final CTA + footer"];
+    else if (tpl().id==="pricing-section") sections = ["Section heading + tier grid","Recommended tier highlight + note"];
+    else if (tpl().id==="feature-showcase") sections = ["Section heading + feature grid","Flagship feature wide cell + closing link"];
+    else sections = ["Hero section (complete, as structured)"];
+    var out = [{ title:"Lovable — setup prompt, paste this first", text:
+      [head, "", brandBlock(), "", briefBlock(), "",
+       "PROJECT SETUP: a " + OUTPUT_LABEL[state.output].toLowerCase() + " build for " + (k.name || "the brand") + ". Apply the brand kit as the project's design tokens before building anything. You will receive one prompt per section, in order — build each exactly as specified and do not redesign earlier sections. " + (styleObj() ? "Design style: " + styleObj().name + " — " + styleObj().rules : "")].join("\n") }];
+    sections.forEach(function(sec, i){
+      out.push({ title:"Lovable — section " + (i+1) + " of " + sections.length + ": " + sec, text:
+        ["SECTION PROMPT " + (i+1) + " — " + sec.toUpperCase(), "", tplBlock, "", blocksBlock(), "",
+         "Build only this section now: " + sec + ". Use the exact on-screen words and real data from the setup prompt's brief. Keep the brand kit's colours and fonts — they override the design style. Format: " + state.format + ". " + langBlock()].join("\n") });
+    });
+    return out;
+  }
+
+  function buildPack(){
+    return { checklist: checklist(), prompts: mainPrompts(), fixes: fixes(), credits: creditsLine() };
+  }
+  function packMarkdown(p){
+    var lines = ["# Nirmaanco Motion Studio — Prompt Pack", "", "## Asset checklist"];
+    p.checklist.forEach(function(c){ lines.push("- [ ] " + c); });
+    p.prompts.forEach(function(pr){ lines.push("", "## " + pr.title, "", pr.text); });
+    lines.push("", "## Fix prompts");
+    p.fixes.forEach(function(f){ lines.push("", "**" + f.title + "**", f.text); });
+    lines.push("", "---", p.credits);
+    return lines.join("\n");
+  }
+
+  var lastPack = null;
+  function renderPack(){
+    var p = buildPack(); lastPack = p;
+    var cl = $("#pack-checklist"); cl.innerHTML = "";
+    p.checklist.forEach(function(c){ var li = document.createElement("li"); li.textContent = c; cl.appendChild(li); });
+    var pw = $("#pack-prompts"); pw.innerHTML = "";
+    p.prompts.forEach(function(pr){
+      var sec = document.createElement("div"); sec.className = "pack-sec";
+      var h = document.createElement("h3"); h.textContent = pr.title;
+      var pre = document.createElement("pre"); pre.textContent = pr.text;
+      var btn = document.createElement("button"); btn.className = "btn secondary"; btn.type = "button"; btn.textContent = "Copy this prompt";
+      btn.style.marginTop = "10px";
+      btn.addEventListener("click", function(){ copyText(pr.text, "Prompt copied ✓ — paste it into " + TOOL_LABEL[state.tool]); });
+      sec.appendChild(h); sec.appendChild(pre); sec.appendChild(btn);
+      pw.appendChild(sec);
+    });
+    var fx = $("#pack-fixes"); fx.innerHTML = "";
+    p.fixes.forEach(function(f){
+      var d = document.createElement("div"); d.className = "fixitem";
+      var b = document.createElement("b"); b.textContent = f.title;
+      var para = document.createElement("p"); para.textContent = f.text;
+      var btn = document.createElement("button"); btn.className = "btn secondary"; btn.type = "button"; btn.textContent = "Copy fix prompt";
+      btn.addEventListener("click", function(){ copyText(f.text, "Fix prompt copied ✓"); });
+      d.appendChild(b); d.appendChild(para); d.appendChild(btn);
+      fx.appendChild(d);
+    });
+    $("#pack-credits").textContent = p.credits;
+    $("#output-panel").classList.add("show");
+  }
+
+  $("#generate-btn").addEventListener("click", function(){
+    renderPack();
+    $("#output-panel").scrollIntoView({ behavior:"smooth", block:"start" });
+    toast("Prompt pack ready ↓");
+  });
+  $("#regen-pack").addEventListener("click", function(){ renderPack(); toast("Pack rebuilt ✓"); });
+  $("#copy-pack").addEventListener("click", function(){
+    if (!lastPack) renderPack();
+    copyText(packMarkdown(lastPack), "Full pack copied ✓");
+  });
+  $("#download-pack").addEventListener("click", function(){
+    if (!lastPack) renderPack();
+    var blob = new Blob([packMarkdown(lastPack)], { type:"text/markdown" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "nirmaanco-prompt-pack-" + tpl().id + ".md";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    toast("Pack downloaded ✓");
+  });
+
+  function copyText(text, msg){
+    function done(){
+      state.copies++;
+      $("#copy-count").textContent = "Copies this session: " + state.copies + " — copy events are counted in-page, that's the launch analytics.";
+      toast(msg);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, function(){ fallback(); }); }
+    else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+      ta.select(); try { document.execCommand("copy"); done(); } catch(e){ toast("Select the text and copy manually"); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* ================= GALLERY ================= */
+  (function(){
+    var picks = ["hero-section","launch-film","ad-45","explainer-reel","landing-page","motion-ad"];
+    var g = $("#gallery-grid");
+    picks.forEach(function(id){
+      var t = TEMPLATES.filter(function(x){ return x.id===id; })[0];
+      var d = document.createElement("div"); d.className = "gal";
+      d.innerHTML = '<div class="stage">'+STAGES[t.stage]+'</div><div class="gal-body"><b>'+t.name+' · '+OUTPUT_LABEL[t.output]+'</b><span>'+t.desc+'</span></div>';
+      g.appendChild(d);
+    });
+  })();
+
+  var toastTimer;
+  function toast(msg){
+    var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+
+  /* ================= INIT ================= */
+  renderTemplates(); renderBlocks(); renderLibrary(); renderFormats(); renderTools(); syncSummary();
+})();
+</script>
+</body>
+</html>
