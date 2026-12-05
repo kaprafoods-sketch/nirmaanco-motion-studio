@@ -11,21 +11,39 @@ ready-to-paste production prompts for your favourite build tool.
 
 1. **Save a brand kit once** — name, colours, fonts, voice, words to avoid,
    image direction, languages. Import it from a URL, a `.md` / `.txt` file,
-   or paste it in.
+   or paste it in. The kit is saved in the browser (localStorage), so it is
+   there on the next visit on the same device.
 2. **Pick an output** — Website UI, video, or creative.
 3. **Pick 1 of 12 templates** (4 per output).
 4. **Add building blocks** — design styles, animations, motion graphics and
    3D components, compatibility-checked. Includes a library of **124 styles**:
    40 TurboClip styles, 76 Shaan Johari animation styles, and 8 Lemo-Opuscar
-   film styles, each with its full verbatim prompt.
+   film styles, each with its full verbatim prompt. One library style per
+   pack, so full style prompts never fight each other.
 5. **Fill the brief** — script, idea, reference, topic.
 6. **Pick a build tool** — Claude Design, Claude Code + HyperFrames, or
    Lovable.
 7. **Copy or download the prompt pack** — main prompt per tool adapter,
    asset checklist, 2–4 fix prompts, credits line.
+8. **Did it work?** — after copying, the app asks whether the prompt worked,
+   and asks again on the next visit if it wasn't answered.
 
-No LLM call, no API keys, no rendering. Your brand kit and any LLM key you
-connect stay in your browser tab.
+No LLM call, no API keys, no rendering. The brand kit never leaves the
+browser.
+
+## Usage events
+
+`EVENTS_ENDPOINT` near the top of the script in `index.html` is empty, so
+nothing is sent anywhere. Set it to a URL that accepts a POST with a JSON
+body (sent as `text/plain`, to avoid a CORS preflight) and the app sends
+anonymous events: `visit`, `kit_saved`, `kit_loaded`, `kit_forgotten`,
+`pack_generated`, `prompt_copied`, `pack_downloaded`, `fix_copied`,
+`did_it_work`. Each carries a random per-browser id, the visit number,
+template, tool, output and language. Never the brand kit, brief or prompt
+text. Once it is set, the page also tells users what is recorded.
+
+`kit_loaded` (with days since the kit was saved) is the return-visit
+signal. `did_it_work` and `fix_copied` show whether prompts hold up.
 
 ## Run it locally
 
@@ -58,9 +76,19 @@ Style prompts are reproduced verbatim from their sources; demo images in
 `assets/` are AI-generated illustrations of each look, not outputs of the
 prompts and not the originals. Every library card says so.
 
-Template card previews are schematic CSS sketches, not real outputs. To swap
-one for a real render, paste that template's default pack into its build
-tool, save the result (image or `.mp4`) under `assets/demos/`, and set
-`demo:{ src:"assets/demos/<id>.mp4", tool:"Claude Code + HyperFrames" }` on
-the template in `index.html`. The card then shows it, labelled as a real
-output.
+## Demos
+
+Template cards and the gallery show only real outputs. A template with no
+real demo says so. The rule for adding one:
+
+1. Open the app fresh (no saved kit), pick the template, leave the default
+   kit, sample brief, language and duration, and pick the tool the pack is
+   written for.
+2. Download the pack and save it as `assets/demos/<id>.pack.md`.
+3. Paste the main prompt, unedited, into that tool. No fix prompts.
+4. Save the result under `assets/demos/` and set `demo:{ src, poster, pack,
+   tool, note }` on the template in `index.html`. The `note` says how it
+   was made and anything that was missing (for example, no product photos).
+
+Website and creative packs are written for Claude Design and Lovable, so
+their demos have to be made in those tools.
