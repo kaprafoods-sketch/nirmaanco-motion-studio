@@ -455,8 +455,8 @@
         </div>
         <p class="seg-note" id="brief-note" role="status"></p>
         <div class="form-grid">
-          <div class="field full"><label for="brief-topic">Topic / product</label><input type="text" id="brief-topic" value="Claude — the AI that builds its own launch videos" /></div>
-          <div class="field full"><label for="brief-idea">Idea / angle</label><textarea id="brief-idea" placeholder="The core idea in a line or two — the angle that makes this piece different from every other one on the topic">A launch film for an AI tool, made by the tool itself — the product is the proof, so the film never has to claim anything it can't show.</textarea></div>
+          <div class="field full"><label for="brief-topic">Topic / product</label><input type="text" id="brief-topic" value="Nirmaanco Motion Studio — prompt packs that let Claude make your launch videos" /></div>
+          <div class="field full"><label for="brief-idea">Idea / angle</label><textarea id="brief-idea" placeholder="The core idea in a line or two — the angle that makes this piece different from every other one on the topic">A launch film for the studio, made by Claude from one of the studio's own prompt packs — the film is the proof, so it never has to claim anything it can't show.</textarea></div>
           <div class="field full"><label for="brief-script">Script (optional — pasted scripts are used word for word)</label><textarea class="tall" id="brief-script" placeholder="Your full voiceover / caption script, one line per beat. Leave empty and the prompt asks the tool to write the script from your idea, in your brand voice."></textarea></div>
           <div class="field full"><label for="brief-reference">Reference (optional)</label><input type="text" id="brief-reference" placeholder="A link, or a few words — a reel, ad or page whose structure, pacing and feel to follow" /></div>
           <div class="field full"><label for="brief-words">Exact on-screen words</label><textarea id="brief-words" placeholder="The precise lines that must appear, one per line">Nobody filmed this.
@@ -588,7 +588,7 @@ Claude made it.</textarea></div>
      event name, template, tool, output, language and answers to "Did it work?". Never the
      brand kit, the brief or any prompt text. Nothing is sent until EVENTS_ENDPOINT is set to a
      URL that accepts a POSTed JSON body (sent as text/plain to avoid a CORS preflight). */
-  var EVENTS_ENDPOINT = "";
+  var EVENTS_ENDPOINT = "https://wpbwmwvveprzkzwcawdd.supabase.co/functions/v1/events"; /* Supabase project nirmaanco-motion-studio, edge function "events" */
   var STORE = { kit:"nirmaanco.kit.v1", meta:"nirmaanco.meta.v1", pending:"nirmaanco.pending.v1" };
   function load(k){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
   function store(k, v){
@@ -725,8 +725,8 @@ Claude made it.</textarea></div>
      new output's sample; anything the user typed is kept and flagged. */
   var SAMPLE_BRIEFS = {
     video: {
-      topic:"Claude — the AI that builds its own launch videos",
-      idea:"A launch film for an AI tool, made by the tool itself — the product is the proof, so the film never has to claim anything it can't show.",
+      topic:"Nirmaanco Motion Studio — prompt packs that let Claude make your launch videos",
+      idea:"A launch film for the studio, made by Claude from one of the studio's own prompt packs — the film is the proof, so it never has to claim anything it can't show.",
       words:"Nobody filmed this.\nClaude made it.",
       data:"12 templates in the studio · 4 design styles · 1080×1920 at 30fps",
       cta:"Follow @nirmaanco for one AI tool every day" },
@@ -1414,7 +1414,7 @@ Claude made it.</textarea></div>
       lines.push("Set every Devanagari word in Noto Sans Devanagari; never render Hindi in a Latin-only display font.");
     }
     if (state.output==="video")
-      lines.push("Captions break at phrase boundaries only — never split a word across lines, maximum two lines and seven words per caption card.");
+      lines.push("Captions break at phrase boundaries only — never split a word across lines, maximum two lines and seven words per caption card. These limits are for caption cards only: the exact on-screen words and the call to action are shown in full, as written.");
     return lines.join("\n");
   }
   function brandBlock(){
@@ -1524,7 +1524,7 @@ Claude made it.</textarea></div>
     var lines = ["BRIEF",
       "Topic / product: " + b.topic,
       "Idea / angle: " + b.idea,
-      "Exact on-screen words (use verbatim, do not rewrite):",
+      "Exact on-screen words (use verbatim, do not rewrite or translate — they stay in the language they are written in, whatever the language rule below says):",
       b.words];
     var copyWord = state.output==="video" ? "narration / caption text" : "copy";
     if (b.script) lines.push("Script (this is the " + copyWord + " — use it word for word; do not rewrite, shorten or paraphrase it):", b.script);
@@ -1535,7 +1535,7 @@ Claude made it.</textarea></div>
     lines.push(
       "Real data (the only numbers and claims allowed anywhere in the output):",
       b.data,
-      "Call to action: " + b.cta,
+      "Call to action (use verbatim, do not rewrite, shorten or translate): " + b.cta,
       formatLine(),
       langBlock(),
       "No invented content: if a number, claim or product name is not in this brief, it does not appear. Missing items stay as [BRACKETED PLACEHOLDERS].");

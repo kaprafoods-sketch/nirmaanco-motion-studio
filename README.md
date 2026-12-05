@@ -33,17 +33,35 @@ browser.
 
 ## Usage events
 
-`EVENTS_ENDPOINT` near the top of the script in `index.html` is empty, so
-nothing is sent anywhere. Set it to a URL that accepts a POST with a JSON
-body (sent as `text/plain`, to avoid a CORS preflight) and the app sends
-anonymous events: `visit`, `kit_saved`, `kit_loaded`, `kit_forgotten`,
+The app sends anonymous events to a Supabase edge function:
+`https://wpbwmwvveprzkzwcawdd.supabase.co/functions/v1/events`
+(project `nirmaanco-motion-studio`, Mumbai region, free plan). The endpoint is
+set in `EVENTS_ENDPOINT` near the top of the script in `index.html`; empty it
+to switch events off.
+
+Events: `visit`, `kit_saved`, `kit_loaded`, `kit_forgotten`,
 `pack_generated`, `prompt_copied`, `pack_downloaded`, `fix_copied`,
 `did_it_work`. Each carries a random per-browser id, the visit number,
 template, tool, output and language. Never the brand kit, brief or prompt
-text. Once it is set, the page also tells users what is recorded.
+text. The function enforces that: it keeps only whitelisted fields, drops
+everything else, and caps sizes. The page tells users what is recorded.
 
-`kit_loaded` (with days since the kit was saved) is the return-visit
-signal. `did_it_work` and `fix_copied` show whether prompts hold up.
+Who can see the data: only the project owner. `public.events` has row level
+security on with no policies, so the public API key can neither read nor
+write it; the function writes with the service role. Source:
+`supabase/functions/events/index.ts` and `supabase/migrations/`.
+
+Read the results in the Supabase SQL editor:
+
+```sql
+select * from analytics.kit_returns;      -- kits saved vs kits loaded on a return visit
+select * from analytics.did_it_work;      -- worked / partly / no, per template and tool
+select * from analytics.failure_reasons;  -- why prompts failed
+select * from analytics.funnel;           -- generated -> copied -> fix copied -> answered
+```
+
+The `origin` column holds the host that sent each event. Filter out
+`localhost` and `null` (a local file) to drop test traffic.
 
 ## Run it locally
 
