@@ -127,7 +127,10 @@
   .tcard:hover{border-color:var(--muted2)}
   .tcard[aria-pressed="true"]{border-color:var(--ember)}
   .stage{height:132px;position:relative;overflow:hidden;background:#111;display:flex;align-items:center;justify-content:center}
-  .phone{width:68px;height:116px;border-radius:12px;border:2px solid rgba(255,255,255,.28);position:relative;overflow:hidden;background:#1B1B1B;flex:0 0 auto}
+  .stage.empty{flex-direction:column;gap:5px;padding:12px 16px;text-align:center;background:var(--surface2);border-bottom:1px dashed var(--line)}
+  .stage.empty b{font-family:"Archivo",sans-serif;font-size:13px;color:var(--text)}
+  .stage.empty small{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.45}
+  .stage.real{height:auto;aspect-ratio:9/16;max-height:300px;background:#000}
   .stage-label{position:absolute;top:7px;left:8px;font-size:9.5px;font-weight:800;letter-spacing:.05em;color:rgba(255,255,255,.62);text-transform:uppercase}
   .stage.real img,.stage.real video{width:100%;height:100%;object-fit:cover}
   .stage.real .stage-label{background:rgba(0,0,0,.55);padding:3px 6px;border-radius:6px;color:#fff}
@@ -163,43 +166,6 @@
   .sw-oil{background:linear-gradient(120deg,#F6C453,#E4572E 55%,#7A2E0E);color:#FFF7E8}
   .sw-awwwards{background:#0A0A0A;color:#D8FF3E}.sw-awwwards::before{content:"✳ ✳ ✳";position:absolute;top:6px;right:9px;color:#FF3300;letter-spacing:.3em;font-size:11px}
 
-  /* mini stage animations */
-  .orb{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#FFB020,#FF3300 68%);position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);animation:orb 2.6s ease-in-out infinite}
-  @keyframes orb{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-58%) scale(1.12)}}
-  .stage-txt{position:absolute;bottom:13px;left:0;right:0;text-align:center;color:#fff;font-family:"Archivo",sans-serif;font-weight:800;font-size:9.5px;letter-spacing:.18em;animation:fadeUp 2.6s ease-in-out infinite}
-  @keyframes fadeUp{0%,15%{opacity:0;transform:translateY(6px)}35%,85%{opacity:1;transform:none}100%{opacity:0}}
-  .reel-panel{position:absolute;inset:9px;border-radius:8px;background:linear-gradient(135deg,#FF3300,#FFB020);animation:reelSlide 3s ease-in-out infinite}
-  .reel-panel::after{content:"DEMO";position:absolute;inset:auto 0 9px;text-align:center;color:#fff;font-weight:900;font-size:9px;letter-spacing:.14em;font-family:"Archivo",sans-serif}
-  @keyframes reelSlide{0%{transform:translateX(-70%);opacity:0}25%,75%{transform:none;opacity:1}100%{transform:translateX(70%);opacity:0}}
-  .kin{color:#fff;font-family:"Archivo",sans-serif;font-weight:900;font-size:10.5px;line-height:1.15;text-align:center;padding:6px}
-  .kin span{display:block;animation:kinJump 1.8s ease-in-out infinite}
-  .kin span:nth-child(2){animation-delay:.25s;color:var(--amber)} .kin span:nth-child(3){animation-delay:.5s;color:#FF6B4A}
-  @keyframes kinJump{0%,100%{transform:translateY(0)}30%{transform:translateY(-5px) scale(1.06)}}
-  .bars{position:absolute;left:9px;right:9px;bottom:12px;display:flex;flex-direction:column;gap:5px}
-  .bar{height:8px;border-radius:99px;background:#FF3300;animation:barGrow 2.4s ease-in-out infinite}
-  .bar:nth-child(2){background:#FFB020;width:80%;animation-delay:.2s}.bar:nth-child(3){background:#fff;width:60%;animation-delay:.4s}
-  @keyframes barGrow{0%{transform:scaleX(.25);transform-origin:left}55%,100%{transform:scaleX(1);transform-origin:left}}
-  .bar-lbl{position:absolute;top:9px;left:0;right:0;text-align:center;color:#fff;font-size:8.5px;font-weight:800;letter-spacing:.12em}
-  .nodes{position:absolute;inset:0}
-  .node{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--amber);animation:pulseN 2s infinite}
-  @keyframes pulseN{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
-  .cap{position:absolute;left:6px;right:6px;bottom:10px;background:rgba(0,0,0,.65);border-radius:7px;padding:6px;color:#fff;font-size:9px;font-weight:800;text-align:center;line-height:1.4}
-  .cap b{color:var(--amber)}
-  .cube{width:32px;height:32px;position:relative;transform-style:preserve-3d;animation:spinCube 5s linear infinite;margin-top:32px}
-  @keyframes spinCube{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
-  .cube i{position:absolute;inset:0;background:rgba(255,51,0,.5);border:1.5px solid #FFB020}
-  .cube i:nth-child(1){transform:translateZ(16px)} .cube i:nth-child(2){transform:rotateY(90deg) translateZ(16px)} .cube i:nth-child(3){transform:rotateY(180deg) translateZ(16px)} .cube i:nth-child(4){transform:rotateY(-90deg) translateZ(16px)}
-  .morph{position:absolute;inset:14px 9px;background:linear-gradient(140deg,#fff,#FFD9CC);animation:morphy 3s ease-in-out infinite}
-  @keyframes morphy{0%,100%{border-radius:10px;transform:scale(1)}50%{border-radius:24px 8px 24px 8px;transform:scale(.92)}}
-  .scene-strip{display:flex;gap:6px;padding:0 14px;width:100%}
-  .scene-strip i{flex:1;height:76px;border-radius:9px;background:#232323;border:1px solid #333;display:block;position:relative;overflow:hidden}
-  .scene-strip i::after{content:"";position:absolute;left:7px;right:7px;bottom:7px;height:5px;border-radius:99px;background:#FF3300;animation:barGrow 2.2s infinite}
-  .scene-strip i:nth-child(2)::after{background:#FFB020;animation-delay:.3s}.scene-strip i:nth-child(3)::after{background:#fff;animation-delay:.6s}
-  .price-cols{display:flex;gap:6px;align-items:flex-end;height:84px}
-  .price-cols i{display:block;width:30px;border-radius:7px 7px 0 0;background:#2A2A2A;border:1px solid #3A3A3A;border-bottom:0;position:relative}
-  .price-cols i::after{content:"";position:absolute;left:6px;right:6px;top:8px;height:5px;border-radius:99px;background:#FF3300}
-  .price-cols i:nth-child(1){height:52px}.price-cols i:nth-child(2){height:84px;background:#3A1508;border-color:#FF3300}.price-cols i:nth-child(3){height:64px}
-  .price-cols i:nth-child(2)::after{background:#FFB020}.price-cols i:nth-child(3)::after{background:#fff}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
   /* STYLE LIBRARY */
@@ -278,6 +244,16 @@
   .fixitem .btn{margin-top:9px;min-height:36px;font-size:13px;padding:0 13px}
   .credits{font-size:12.5px;color:var(--muted);font-weight:700;border-top:1px solid var(--line);padding-top:12px;margin-top:16px;line-height:1.6}
   .out-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .feedback{margin-top:16px;border:2px solid var(--ember);border-radius:16px;padding:16px;background:var(--surface)}
+  .feedback.return{margin-top:18px}
+  .feedback b.fq{font-family:"Archivo",sans-serif;font-size:16px;display:block}
+  .feedback p{margin:4px 0 10px;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.5}
+  .feedback .row{display:flex;gap:8px;flex-wrap:wrap}
+  .feedback .row button{min-height:40px;font-size:13.5px;padding:0 14px}
+  .feedback .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
+  .feedback .chips button{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:999px;padding:0 12px;min-height:36px;font-weight:700;font-size:12.5px;cursor:pointer}
+  .feedback .chips button[aria-pressed="true"]{background:var(--chip);color:var(--chip-text);border-color:var(--chip)}
+  .fixitem.suggest{border-color:var(--ember);box-shadow:0 0 0 3px color-mix(in srgb,var(--ember) 20%, transparent)}
   .copycount{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:10px}
 
   /* GALLERY + NEXT */
@@ -286,6 +262,7 @@
   @media(max-width:480px){.gal-grid{grid-template-columns:1fr}}
   .gal{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
   .gal .stage{height:120px}
+  .gal .stage.real{height:auto;max-height:none}
   .gal-body{padding:11px 13px 13px}
   .gal-body b{font-family:"Archivo",sans-serif;font-size:14px;display:block}
   .gal-body span{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.45;display:block;margin-top:2px}
@@ -308,7 +285,7 @@
     <div class="topline"><span class="dot"></span><span>Nirmaanco · Motion Studio</span></div>
     <h1>One brand kit.<br><em>On-brand prompts</em> for your website, reels and ads.</h1>
     <p class="lede">Save your brand kit once. Pick a template for a website section, a video or a creative, add a design style, animation, motion graphics or 3D — and get a prompt pack written for the AI tool you build in.</p>
-    <div class="plain"><b>How this works, plainly:</b> Nirmaanco Motion Studio is a prompt generator. It renders nothing and hosts no editor. There is no LLM connection and no API key anywhere in this app — prompts are assembled by code, and you paste them into your own AI tool. Your own AI subscription pays for the building.</div>
+    <div class="plain"><b>How this works, plainly:</b> Nirmaanco Motion Studio is a prompt generator. It renders nothing and hosts no editor. There is no LLM connection and no API key anywhere in this app — prompts are assembled by code, and you paste them into your own AI tool. Your own AI subscription pays for the building.<span id="data-note"></span></div>
     <div class="stats">
       <div class="stat"><b>12</b><span>Templates · 4 per output</span></div>
       <div class="stat"><b>4</b><span>Design styles</span></div>
@@ -318,6 +295,8 @@
       <div class="stat"><b>3</b><span>Tool adapters</span></div>
     </div>
   </header>
+
+  <div class="feedback return" id="return-banner" hidden></div>
 
   <div class="layout">
     <div class="stack">
@@ -397,7 +376,8 @@
         </div>
         <div class="kit-actions">
           <button class="btn" id="save-kit" type="button">Save brand kit</button>
-          <span class="kit-note">Kept in this tab only, for this session.</span>
+          <button class="btn secondary" id="forget-kit" type="button" hidden>Forget saved kit</button>
+          <span class="kit-note" id="kit-note">Saved in this browser on this device, so it's here next time you visit. Nothing is uploaded. Clearing your browser data removes it.</span>
         </div>
       </section>
 
@@ -428,7 +408,7 @@
       <section class="panel" id="step-template">
         <div class="panel-head">
           <div class="stepnum">3</div>
-          <div><h2>Pick a template</h2><p id="tpl-sub">Four video templates. Card previews are schematic sketches of each layout, not real outputs. A template's structure and beat order never change, whatever blocks you add; video timing scales to the duration you pick.</p></div>
+          <div><h2>Pick a template</h2><p id="tpl-sub">Four video templates. A card shows a demo only when it is a real output of that template's exact pack. A template's structure and beat order never change, whatever blocks you add; video timing scales to the duration you pick.</p></div>
           <span class="done show" id="done-template">Launch Film</span>
         </div>
         <div class="card-grid" id="template-grid"></div>
@@ -438,13 +418,13 @@
       <section class="panel" id="step-blocks">
         <div class="panel-head">
           <div class="stepnum">4</div>
-          <div><h2>Add building blocks</h2><p>Only blocks that fit your output and template are available — anything greyed out can't be added, by design. Pick one design style, one animation preset, any motion graphics, one 3D component. Below the built-in blocks, the style library adds 124 more looks from TurboClip, Shaan Johari and Lemo-Opuscar — pick as many as you like, and each one's full prompt goes into your pack word for word.</p></div>
+          <div><h2>Add building blocks</h2><p>Only blocks that fit your output and template are available — anything greyed out can't be added, by design. Pick one design style, one animation preset, any motion graphics, one 3D component. Below the built-in blocks, the style library adds 124 more looks from TurboClip, Shaan Johari and Lemo-Opuscar. Pick one at most: its full prompt goes into your pack word for word, and stacking several full style prompts gives the AI instructions that fight each other.</p></div>
           <span class="done" id="done-blocks"></span>
         </div>
         <div id="blocks-wrap"></div>
         <div class="lib-head">
           <h3>Style library — 124 styles from Nirmaanco Sources</h3>
-          <p>40 TurboClip style prompts (animation, art, pet and cartoon packs), Shaan Johari's 76 animation style cards for Claude / Codex, and 8 Lemo-Opuscar animation styles (library v2.0.0, 99 film styles total — <a href="https://github.com/lemomo-ai/lemo-opuscar" target="_blank" rel="noopener">github.com/lemomo-ai/lemo-opuscar</a>). TurboClip art styles sit under design styles; the animation, cartoon and pet styles under animations; Shaan's cards under animations and motion graphics, grouped by part; Lemo-Opuscar styles under animations. Lemo-Opuscar cards are description-only — no demo image or GIF exists for these 8. A picked style's full prompt text flows into the generated prompt pack verbatim.</p>
+          <p>40 TurboClip style prompts (animation, art, pet and cartoon packs), Shaan Johari's 76 animation style cards for Claude / Codex, and 8 Lemo-Opuscar animation styles (library v2.0.0, 99 film styles total — <a href="https://github.com/lemomo-ai/lemo-opuscar" target="_blank" rel="noopener">github.com/lemomo-ai/lemo-opuscar</a>). TurboClip art styles sit under design styles; the animation, cartoon and pet styles under animations; Shaan's cards under animations and motion graphics, grouped by part; Lemo-Opuscar styles under animations. Lemo-Opuscar cards are description-only — no demo image or GIF exists for these 8. One library style per pack. Its full prompt text flows into the pack verbatim; your brand kit and the template still win over it.</p>
         </div>
         <div class="lib-controls">
           <input type="search" id="lib-search" placeholder="Search styles — try &quot;clay&quot;, &quot;pixel&quot;, &quot;map&quot;…" aria-label="Search the style library" />
@@ -541,16 +521,17 @@ Claude made it.</textarea></div>
           <button class="btn secondary" id="download-pack" type="button">Download pack (.md)</button>
           <button class="btn secondary" id="regen-pack" type="button">Rebuild pack</button>
         </div>
-        <p class="copycount" id="copy-count"></p>
+        <div class="feedback" id="feedback" hidden></div>
       </section>
 
       <!-- GALLERY -->
       <section class="panel">
         <div class="panel-head">
           <div class="stepnum">≡</div>
-          <div><h2>Template previews</h2><p>These are schematic sketches of each template's layout and pacing, not real outputs. Real renders, each made by pasting a template's default pack into its build tool, replace a sketch as soon as one exists for that template.</p></div>
+          <div><h2>Real demos</h2><p>Every demo here was made from the exact prompt this app produces for that template, with the default brand kit and sample brief, in the tool the pack is written for. No edits, no fix prompts. Each links to the prompt it came from.</p></div>
         </div>
         <div class="gal-grid" id="gallery-grid"></div>
+        <p class="lib-count" id="gallery-missing"></p>
       </section>
 
       <!-- COMING NEXT -->
@@ -562,7 +543,7 @@ Claude made it.</textarea></div>
         <div class="next-grid">
           <div class="next"><span class="soon">Next</span><b>Hook writing</b><p>Generate and test opening lines for reels and ads, in your brand voice, before you pick a template.</p></div>
           <div class="next"><span class="soon">Next</span><b>Script writing</b><p>Full word-by-word scripts matched to template timing, ready to drop into the brief.</p></div>
-          <div class="next"><span class="soon">Later</span><b>Kits that save for good</b><p>Sign-in and saved kits, so the kit you imported today is waiting for you next visit instead of living in this tab.</p></div>
+          <div class="next"><span class="soon">Later</span><b>Your kit on every device</b><p>Sign in so your kit follows you between laptop and phone. Today it's saved in one browser on one device.</p></div>
           <div class="next"><span class="soon">Later</span><b>Campaign packs</b><p>One brief, a matched set of prompts: landing page, launch film and ad set in one download.</p></div>
         </div>
       </section>
@@ -581,7 +562,7 @@ Claude made it.</textarea></div>
         <div class="prod-row"><span>Animation</span><b id="sum-anim" class="empty">None</b></div>
         <div class="prod-row"><span>Motion graphics</span><b id="sum-motion" class="empty">None</b></div>
         <div class="prod-row"><span>3D component</span><b id="sum-3d" class="empty">None</b></div>
-        <div class="prod-row"><span>Library styles</span><b id="sum-lib" class="empty">None</b></div>
+        <div class="prod-row"><span>Library style</span><b id="sum-lib" class="empty">None</b></div>
         <div class="prod-row"><span>Format</span><b id="sum-format">9:16 · 30 seconds</b></div>
         <div class="prod-row"><span>Language</span><b id="sum-lang">Hinglish</b></div>
         <div class="prod-row"><span>Build in</span><b id="sum-tool">Claude Code + HyperFrames</b></div>
@@ -591,7 +572,7 @@ Claude made it.</textarea></div>
     </aside>
   </div>
 
-  <footer>Nirmaanco Motion Studio — one brand kit, on-brand prompts for your website, reels and ads. Free plan: all templates, one brand kit, a daily prompt limit. Hook and script writing come next.</footer>
+  <footer>Nirmaanco Motion Studio — one brand kit, on-brand prompts for your website, reels and ads. Free to use: all templates, one brand kit saved in your browser. Hook and script writing come next.</footer>
 </div>
 <div class="toast" id="toast">Copied ✓</div>
 
@@ -602,22 +583,32 @@ Claude made it.</textarea></div>
   var $ = function(s){ return document.querySelector(s); };
   var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
+  /* ================= STORAGE + EVENTS =================
+     The brand kit is saved in this browser (localStorage) only. Usage events are anonymous:
+     event name, template, tool, output, language and answers to "Did it work?". Never the
+     brand kit, the brief or any prompt text. Nothing is sent until EVENTS_ENDPOINT is set to a
+     URL that accepts a POSTed JSON body (sent as text/plain to avoid a CORS preflight). */
+  var EVENTS_ENDPOINT = "";
+  var STORE = { kit:"nirmaanco.kit.v1", meta:"nirmaanco.meta.v1", pending:"nirmaanco.pending.v1" };
+  function load(k){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+  function store(k, v){
+    try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); return true; }
+    catch(e){ return false; }
+  }
+  var meta = load(STORE.meta) || { anon: Math.random().toString(36).slice(2) + Date.now().toString(36), firstSeen: Date.now(), visits: 0 };
+  meta.visits++; meta.lastSeen = Date.now();
+  store(STORE.meta, meta);
+  function track(event, props){
+    if (!EVENTS_ENDPOINT) return;
+    var body = JSON.stringify({ event:event, props:props || {}, anon:meta.anon, visit:meta.visits, ts:new Date().toISOString(), app:"motion-studio/1" });
+    try {
+      if (navigator.sendBeacon) navigator.sendBeacon(EVENTS_ENDPOINT, new Blob([body], { type:"text/plain" }));
+      else fetch(EVENTS_ENDPOINT, { method:"POST", body:body, keepalive:true, headers:{ "Content-Type":"text/plain" } });
+    } catch(e){ /* analytics must never break the page */ }
+  }
+  function daysSince(t){ return t ? Math.floor((Date.now() - t) / 86400000) : null; }
+
   /* ================= DATA ================= */
-  var STAGES = {
-    hero:'<div class="phone"><div class="orb"></div><div class="stage-txt">HERO</div></div>',
-    pricing:'<div class="price-cols"><i></i><i></i><i></i></div>',
-    features:'<div class="scene-strip"><i></i><i></i><i></i></div>',
-    landing:'<div class="phone"><div class="morph"></div></div>',
-    launch:'<div class="phone"><div class="orb"></div><div class="stage-txt">LAUNCH FILM</div></div>',
-    explainer:'<div class="phone"><div class="nodes"><span class="node" style="left:12px;top:18px"></span><span class="node" style="right:12px;top:40px;animation-delay:.4s"></span><span class="node" style="left:24px;bottom:20px;animation-delay:.8s;background:#FF3300"></span></div></div>',
-    demo:'<div class="phone"><div class="reel-panel"></div></div>',
-    faceless:'<div class="phone"><div class="cap">Nobody filmed this.<br><b>Claude</b> made it.</div></div>',
-    ad:'<div class="phone"><div class="kin"><span>ONE</span><span>STRONG</span><span>CLAIM</span></div></div>',
-    carousel:'<div class="scene-strip"><i></i><i></i><i></i></div>',
-    motionad:'<div class="phone"><div class="bar-lbl">MOTION AD</div><div class="bars"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div></div>',
-    post:'<div class="phone"><div class="morph"></div></div>',
-    cube:'<div style="display:flex;justify-content:center;width:100%"><div class="cube"><i></i><i></i><i></i><i></i></div></div>'
-  };
 
   /* Split `total` whole seconds into `n` beats; leftover seconds go to the beat at `extraAt` first. */
   function splitSecs(total, n, extraAt){
@@ -641,38 +632,40 @@ Claude made it.</textarea></div>
      Video templates carry `beats(secs)` instead of fixed seconds, so timing always fits the duration picked. */
   /* A template's card preview. Set `demo` on a template (an image or .mp4 rendered from that
      template's own default pack in its real build tool) and it replaces the schematic sketch. */
+  function demoMedia(t, controls){
+    var d = t.demo;
+    if (/\.mp4$/i.test(d.src))
+      return '<video src="' + d.src + '"' + (d.poster ? ' poster="' + d.poster + '"' : '') + ' muted loop playsinline preload="none"' + (controls ? ' controls' : '') + ' aria-label="Real output of the ' + t.name + ' template"></video>';
+    return '<img src="' + d.src + '" alt="Real output of the ' + t.name + ' template" loading="lazy">';
+  }
   function tplPreview(t){
-    if (t.demo){
-      var media = /\.mp4$/i.test(t.demo.src)
-        ? '<video src="' + t.demo.src + '" muted loop autoplay playsinline></video>'
-        : '<img src="' + t.demo.src + '" alt="Real output of the ' + t.name + ' template" loading="lazy">';
-      return '<div class="stage real">' + media + '<span class="stage-label">Real output · ' + t.demo.tool + '</span></div>';
-    }
-    return '<div class="stage">' + STAGES[t.stage] + '<span class="stage-label">Schematic preview · not a real output</span></div>';
+    if (t.demo) return '<div class="stage real">' + demoMedia(t, false) + '<span class="stage-label">Real output · ' + esc(t.demo.tool) + '</span></div>';
+    return '<div class="stage empty"><b>No demo yet</b><small>We only show real outputs here: made from this template\'s exact pack in ' +
+      TOOL_LABEL[TOOL_DEFAULT[t.output]] + '.</small></div>';
   }
 
   var TEMPLATES = [
     /* Website UI */
-    { id:"hero-section", output:"website", name:"Hero Section", stage:"hero", formats:["Single section","Full page"], hasHero:true,
+    { id:"hero-section", output:"website", name:"Hero Section", formats:["Single section","Full page"], hasHero:true,
       desc:"The first screen of a landing page — headline, subline, one CTA and a product visual that earns the scroll.",
       structure:"Structure: top nav (logo left, CTA right) → headline (max 8 words) → one-line subline → primary CTA + secondary link → product visual below the fold line. Nothing else above the fold.",
       sections:[{ name:"Hero section (complete, as structured)", hero:true, spec:"Top nav (logo left, CTA right) → headline (max 8 words) → one-line subline → primary CTA + secondary link → product visual below the fold line. Nothing else above the fold." }],
       assets:[{ what:"screenshots of the product or current site", why:"only if the hero visual should match them." }] },
-    { id:"pricing-section", output:"website", name:"Pricing Section", stage:"pricing", formats:["Single section","Full page"],
+    { id:"pricing-section", output:"website", name:"Pricing Section", formats:["Single section","Full page"],
       desc:"Three tiers, one highlighted, prices set large. Built to be compared at a glance, not read like a document.",
       structure:"Structure: section heading → three tier cards (middle one highlighted as recommended) → price large, billing period small → 4–5 feature lines per tier → CTA per card → one-line note under the grid.",
       sections:[
         { name:"Section heading + tier grid", spec:"Section heading → three tier cards → price large, billing period small → 4–5 feature lines per tier → CTA per card." },
         { name:"Recommended tier highlight + note", spec:"Highlight the middle tier as recommended → one-line note under the grid." }],
       assets:[{ note:true, what:"Have your real prices and tier features ready", why:"pricing is never invented by the prompt." }] },
-    { id:"feature-showcase", output:"website", name:"Feature Showcase", stage:"features", formats:["Single section","Full page"],
+    { id:"feature-showcase", output:"website", name:"Feature Showcase", formats:["Single section","Full page"],
       desc:"A grid of features with icons and one-line proof points — the section that answers 'what does it actually do?'.",
       structure:"Structure: section heading → grid of 4–6 feature cells (icon, feature name, one-line proof) → one wide cell for the flagship feature → closing link to the full product.",
       sections:[
         { name:"Section heading + feature grid", spec:"Section heading → grid of 4–6 feature cells (icon, feature name, one-line proof)." },
         { name:"Flagship feature wide cell + closing link", spec:"One wide cell for the flagship feature → closing link to the full product." }],
       assets:[{ what:"product screenshots", why:"only if features should show real UI instead of abstract icons." }] },
-    { id:"landing-page", output:"website", name:"Full Landing Page", stage:"landing", formats:["Full page"], hasHero:true,
+    { id:"landing-page", output:"website", name:"Full Landing Page", formats:["Full page"], hasHero:true,
       desc:"A complete one-product page: hero, proof, features, pricing, FAQ and final CTA, in that order.",
       structure:"Structure, in order: hero → social proof strip → feature showcase → how it works (3 steps) → pricing → FAQ (4 questions) → final CTA → footer.",
       sections:[
@@ -685,44 +678,44 @@ Claude made it.</textarea></div>
         { name:"Final CTA + footer", spec:"One closing line and the brief's call to action as a button → footer with logo and links." }],
       assets:[{ what:"screenshots of the product or current site", why:"only if sections should match them." }] },
     /* Video */
-    { id:"launch-film", output:"video", name:"Launch Film", stage:"launch", formats:["9:16 vertical","16:9 landscape"],
+    { id:"launch-film", output:"video", name:"Launch Film", formats:["9:16 vertical","16:9 landscape"],
       desc:"Premium cinematic tech launch film, Apple-style. Slow reveals, one hero moment, zero generic explainer energy.",
       beats:function(secs){ return scaleBeats(secs, clamp(Math.round(secs*0.1),2,4), clamp(Math.round(secs/6),3,6),
         { open:"darkness, a single light sweep reveals the product", list:["evidence beat 1, one idea","evidence beat 2, one idea","evidence beat 3, one idea"], close:"one hero frame, product name in large type, held" }); },
       style:"Slow, confident camera moves; no stock transitions.",
       assets:[{ what:"product photos or renders", why:"the film's hero frames must show your real product." }] },
-    { id:"explainer-reel", output:"video", name:"Explainer Reel", stage:"explainer", formats:["9:16 vertical","1:1 square"],
+    { id:"explainer-reel", output:"video", name:"Explainer Reel", formats:["9:16 vertical","1:1 square"],
       desc:"One concept, assembled piece by piece — nodes, arrows and labels building a single clear mental model.",
       beats:function(secs){ return scaleBeats(secs, 3, 3,
         { open:"the question, stated as on-screen text", list:["build the diagram: one element introduced per narration beat, only when the narration needs it"], close:"the complete diagram held still" }); },
       style:"One idea per scene.",
       assets:[] },
-    { id:"product-demo", output:"video", name:"Product Demo Video", stage:"demo", formats:["9:16 vertical","16:9 landscape"],
+    { id:"product-demo", output:"video", name:"Product Demo Video", formats:["9:16 vertical","16:9 landscape"],
       desc:"The product working, on screen — screens morph between the three key flows instead of cutting.",
       beats:function(secs){ return scaleBeats(secs, 3, 3,
         { open:"the end result first", list:["key flow 1","key flow 2","key flow 3"], close:"full dashboard / product view with the primary action pulsing once" }); },
       style:"Screens morph between flows; never hard cut.",
       assets:[{ what:"screenshots of your real product screens", why:"the demo morphs between them." }] },
-    { id:"faceless-reel", output:"video", name:"Faceless Reel", stage:"faceless", formats:["9:16 vertical"],
+    { id:"faceless-reel", output:"video", name:"Faceless Reel", formats:["9:16 vertical"],
       desc:"The Nirmaanco house format: hook under 10 words, three evidence claims, a demonstration, one CTA. Captions carry the narration.",
       beats:function(secs){ return scaleBeats(secs, 3, 3,
         { open:"hook (under 10 words, on screen + captions)", list:["evidence-backed claim 1","evidence-backed claim 2","evidence-backed claim 3","one on-screen demonstration"], close:"a single CTA card" }, 3); },
       style:"Word-by-word captions; audio track left empty for trending audio added in-app.",
       assets:[] },
     /* Creatives */
-    { id:"ad-45", output:"creative", name:"4:5 Ad", stage:"ad", formats:["4:5 portrait"], motion:false,
+    { id:"ad-45", output:"creative", name:"4:5 Ad", formats:["4:5 portrait"], motion:false,
       desc:"A static feed ad built on one claim, one visual, one CTA. Nothing on it that doesn't sell.",
       structure:"Layout: product visual top two-thirds → one claim in large type (max 6 words) → one proof line → CTA button bottom right → logo bottom left. One claim only.",
       assets:[{ what:"product photos", why:"the ad is built around your real product shot." }] },
-    { id:"carousel", output:"creative", name:"Carousel", stage:"carousel", formats:["4:5 portrait","1:1 square"], motion:false,
+    { id:"carousel", output:"creative", name:"Carousel", formats:["4:5 portrait","1:1 square"], motion:false,
       desc:"A swipe-through story in 5 slides: hook, three beats, payoff. Each slide earns the next swipe.",
       structure:"Slides: 1 hook (the whole promise in 8 words) · 2–4 one beat each, same grid and type scale throughout · 5 payoff + CTA. A visual thread (colour band or numbering) runs across all five so the set reads as one piece.",
       assets:[{ what:"product photos", why:"only if slides should feature the real product." }] },
-    { id:"motion-ad", output:"creative", name:"Motion Ad", stage:"motionad", formats:["9:16 vertical","4:5 portrait"], motion:true,
+    { id:"motion-ad", output:"creative", name:"Motion Ad", formats:["9:16 vertical","4:5 portrait"], motion:true,
       desc:"An animated ad for feeds and stories — the only creative format that takes animation and motion-graphics blocks.",
       structure:"Timing (5 seconds total): 0–1s product in motion immediately (no logo intro) · 1–4s the claim lands with the animation preset · 4–5s CTA card held still. Loops cleanly back to frame one.",
       assets:[{ what:"product photos or renders", why:"motion is built around your real product." }] },
-    { id:"social-post", output:"creative", name:"Social Post 1:1", stage:"post", formats:["1:1 square"], motion:false,
+    { id:"social-post", output:"creative", name:"Social Post 1:1", formats:["1:1 square"], motion:false,
       desc:"A square post graphic — quote, stat or announcement — designed to be saved and shared, not scrolled past.",
       structure:"Layout: one statement set large in the centre third → one supporting line → brand mark and handle in the footer band. Designed at arm's length: if it can't be read in one second, it fails.",
       assets:[] }
@@ -922,7 +915,7 @@ Claude made it.</textarea></div>
     });
     grid.innerHTML = html || '<p class="lib-count">No styles match those filters — clear the search or widen a filter.</p>';
     var pickedCount = libPicked().length;
-    $("#lib-count").innerHTML = "Showing <b>" + shown + "</b> of " + LIB.length + " styles · <b>" + pickedCount + "</b> picked — picked styles' full prompts go into the pack verbatim.";
+    $("#lib-count").innerHTML = "Showing <b>" + shown + "</b> of " + LIB.length + " styles · " + (pickedCount ? "Picked: <b>" + esc(libPicked()[0].name) + "</b> — pick another to swap it. One library style per pack." : "None picked — you can pick one.");
   }
   function motionAllowed(){
     if (state.output==="website" || state.output==="video") return true;
@@ -951,7 +944,13 @@ Claude made it.</textarea></div>
       var card = ev.target.closest ? ev.target.closest("[data-libid]") : null;
       if (!card || card.disabled) return;
       var id = card.getAttribute("data-libid");
-      if (state.lib[id]) delete state.lib[id]; else state.lib[id] = true;
+      /* One library style per pack: picking a new one replaces the old one. */
+      var had = libPicked()[0];
+      if (state.lib[id]) state.lib = {};
+      else {
+        state.lib = {}; state.lib[id] = true;
+        if (had) toast("Swapped " + had.name + " for " + libPicked()[0].name + " — one library style per pack");
+      }
       renderLibrary(); syncSummary();
     });
   })();
@@ -976,12 +975,62 @@ Claude made it.</textarea></div>
       r.readAsDataURL(f);
     } else { $("#logo-preview").textContent = f.name; }
   });
-  $("#save-kit").addEventListener("click", function(){
+  var KIT_FIELDS = ["bk-name","bk-logo-name","h-primary","h-accent","h-bg","h-text","bk-font-head","bk-font-body","bk-voice","bk-avoid","bk-image"];
+  function markKitSaved(name, when){
     state.kitSaved = true;
-    $("#done-brand").textContent = "Kit saved · " + (kit().name || "Unnamed brand");
+    $("#done-brand").textContent = "Kit saved · " + (name || "Unnamed brand");
     $("#done-brand").classList.add("show");
-    syncSummary(); toast("Brand kit saved ✓ — applied to every prompt");
+    $("#forget-kit").hidden = false;
+    $("#kit-note").textContent = "Saved in this browser on this device" + (when ? " · last saved " + new Date(when).toLocaleDateString() : "") + ". Nothing is uploaded. Clearing your browser data removes it.";
+  }
+  $("#save-kit").addEventListener("click", function(){
+    var saved = { savedAt: Date.now(), firstSavedAt: (load(STORE.kit) || {}).firstSavedAt || Date.now(), kitLang: state.kitLang, logoFile: state.logoFile, fields: {} };
+    KIT_FIELDS.forEach(function(id){ saved.fields[id] = $("#"+id).value; });
+    var img = $("#logo-preview img");
+    if (img && /^data:/.test(img.src) && img.src.length < 400000) saved.logoData = img.src;
+    var ok = store(STORE.kit, saved);
+    markKitSaved(kit().name, saved.savedAt);
+    syncSummary();
+    toast(ok ? "Brand kit saved ✓ — it'll be here next visit" : "Kit applied, but this browser blocked saving it — it lasts for this tab only");
+    if (!ok) $("#kit-note").textContent = "This browser blocked saving (private mode or storage off). The kit works for this tab only.";
+    track("kit_saved", { returning: !!(saved.firstSavedAt < saved.savedAt), has_logo: !!saved.fields["bk-logo-name"] });
   });
+  $("#forget-kit").addEventListener("click", function(){
+    store(STORE.kit, null);
+    state.kitSaved = false;
+    $("#done-brand").classList.remove("show");
+    $("#forget-kit").hidden = true;
+    $("#kit-note").textContent = "Saved kit removed from this browser. The fields stay filled for this tab; tap Save to keep them again.";
+    syncSummary(); toast("Saved kit forgotten");
+    track("kit_forgotten");
+  });
+  /* Editing a saved kit: flag that the changes aren't saved yet. */
+  $("#step-brand .form-grid").addEventListener("input", function(){
+    if (state.kitSaved){ $("#done-brand").textContent = "Edited · tap Save to keep changes"; }
+  });
+  function restoreKit(){
+    var saved = load(STORE.kit);
+    if (!saved || !saved.fields) return false;
+    Object.keys(saved.fields).forEach(function(id){
+      var el = $("#"+id); if (!el) return;
+      if (el.tagName === "SELECT") setFont(id, saved.fields[id]);
+      else el.value = saved.fields[id];
+    });
+    ["primary","accent","bg","text"].forEach(function(k){
+      var v = $("#h-"+k).value; if (/^#[0-9a-fA-F]{6}$/.test(v)) $("#c-"+k).value = v;
+    });
+    state.logoFile = saved.logoFile || "";
+    if (saved.logoData) $("#logo-preview").innerHTML = '<img alt="Your saved logo" src="' + saved.logoData + '">';
+    else if (saved.fields["bk-logo-name"]) $("#logo-preview").textContent = saved.fields["bk-logo-name"];
+    if (saved.kitLang){
+      state.kitLang = saved.kitLang;
+      $$("#seg-kitlang button").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.val === saved.kitLang ? "true" : "false"); });
+      setBriefLang(saved.kitLang);
+    }
+    markKitSaved(saved.fields["bk-name"], saved.savedAt);
+    track("kit_loaded", { days_since_saved: daysSince(saved.savedAt), days_since_first_saved: daysSince(saved.firstSavedAt) });
+    return true;
+  }
   ["bk-name","bk-voice","bk-avoid","bk-image","bk-font-head","bk-font-body"].forEach(function(id){
     $("#"+id).addEventListener("input", syncSummary);
     $("#"+id).addEventListener("change", syncSummary);
@@ -1171,7 +1220,7 @@ Claude made it.</textarea></div>
   function renderTemplates(){
     var grid = $("#template-grid"); grid.innerHTML = "";
     var list = TEMPLATES.filter(function(t){ return t.output===state.output; });
-    $("#tpl-sub").textContent = "Four " + OUTPUT_NOUN[state.output] + " templates. Card previews are schematic sketches of each layout, not real outputs. A template's structure" + (state.output==="video" ? " and beat order never change, whatever blocks you add; timing scales to the duration you pick." : " never changes, whatever blocks you add.");
+    $("#tpl-sub").textContent = "Four " + OUTPUT_NOUN[state.output] + " templates. A card shows a demo only when it is a real output of that template's exact pack. A template's structure" + (state.output==="video" ? " and beat order never change, whatever blocks you add; timing scales to the duration you pick." : " never changes, whatever blocks you add.");
     list.forEach(function(t){
       var b = document.createElement("button");
       b.className = "tcard"; b.dataset.id = t.id;
@@ -1258,7 +1307,7 @@ Claude made it.</textarea></div>
     if (animObj()) parts.push(animObj().name);
     if (motionList().length) parts.push(motionList().length + " motion");
     if (threedObj()) parts.push(threedObj().name + " 3D");
-    if (libPicked().length) parts.push(libPicked().length + " library");
+    if (libPicked().length) parts.push(libPicked()[0].name);
     var d = $("#done-blocks");
     if (parts.length){ d.textContent = parts.join(" · "); d.classList.add("show"); }
     else d.classList.remove("show");
@@ -1418,8 +1467,9 @@ Claude made it.</textarea></div>
     if (opts.threed!=="skip" && threedObj()) lines.push(threedLine());
     var lookOnly = state.output==="video" ? "" :
       "Take only the look from this prompt: its clip length, aspect ratio and demo scene don't apply here" + (isStatic() ? ", and ignore every motion instruction in it — this is a still design." : ".");
-    libPicked().forEach(function(e){
+    libPicked().slice(0,1).forEach(function(e){
       lines.push("");
+      lines.push("Library style rule: this is the only library style in this pack. Where it conflicts with the brand kit or the template's structure and timing, the brand kit and template win. Where it conflicts with the design style above, this library style wins.");
       if (e.source==="Lemo-Opuscar"){
         lines.push("LIBRARY STYLE — " + e.name + " (Lemo-Opuscar · Animation)");
         lines.push("Library slug: " + (e.slug || "") + (e.match ? " (" + e.match + ")" : "") + " — Lemo-Opuscar library v2.0.0, 99 film styles total, https://github.com/lemomo-ai/lemo-opuscar");
@@ -1458,6 +1508,14 @@ Claude made it.</textarea></div>
     });
     return lines.length ? lines.join("\n") : "BUILDING BLOCKS: none — run the template exactly as structured.";
   }
+  function authorityLine(tplWhat){
+    var order = ["brand kit", tplWhat];
+    if (libPicked().length) order.push("library style");
+    if (styleObj()) order.push("design style");
+    if (animObj() || motionList().length || threedObj()) order.push("animation, motion and 3D blocks");
+    var nth = ["first","second","third","fourth","fifth"];
+    return "Order of authority: " + order.map(function(o, i){ return o + " " + nth[i]; }).join(", ") + ".";
+  }
   function formatLine(){
     return "Format: " + state.format + (state.output==="video" ? " · duration " + $("#brief-duration").value : "");
   }
@@ -1489,7 +1547,7 @@ Claude made it.</textarea></div>
       "Animation: " + (animObj() ? animObj().name : "none"),
       "Motion graphics: " + (motionList().length ? motionList().map(function(m){ return m.name; }).join(", ") : "none"),
       "3D: " + (threedObj() ? threedObj().name : "none"),
-      "Library styles: " + (libPicked().length ? libPicked().map(function(e){ return e.name + " (" + e.packLabel + ")"; }).join(", ") : "none"),
+      "Library style: " + (libPicked().length ? libPicked()[0].name + " (" + libPicked()[0].packLabel + ")" : "none"),
       "Built for: " + TOOL_LABEL[state.tool]];
     return "Credits — " + parts.join(" · ") + " · Assembled by Nirmaanco Motion Studio (code-assembled prompt pack — no AI was called to write this prompt).";
   }
@@ -1521,7 +1579,7 @@ Claude made it.</textarea></div>
   function beatSummary(b){ return b.map(function(x){ return x.from + "–" + x.to + "s"; }).join(", "); }
   function fixes(){
     var list = [], k = kit(), t = tpl(), b = tplBeats();
-    list.push({ title:"Text overflows or gets cut off", text:"\"The on-screen text overflows its frame. Reduce the headline to the exact words in the brief, drop the font size one step, and keep a 5% safe margin on all sides. Do not change the layout or colours.\"" });
+    list.push({ key:"overflow", title:"Text overflows or gets cut off", text:"\"The on-screen text overflows its frame. Reduce the headline to the exact words in the brief, drop the font size one step, and keep a 5% safe margin on all sides. Do not change the layout or colours.\"" });
     if (hasMotion() && (state.output==="video" || animObj() || motionList().length)){
       var txt;
       if (b){
@@ -1531,18 +1589,18 @@ Claude made it.</textarea></div>
       } else {
         txt = "The motion feels too slow. Make entrances and transitions up to 30% faster: entrances complete within 400ms and nothing eases for longer than 600ms. Keep the layout, structure" + (t.motion ? " and the 0–1s / 1–4s / 4–5s beats" : "") + " exactly as they are. Do not add new effects.";
       }
-      list.push({ title:"Motion feels too slow", text:"\"" + txt + "\"" });
+      list.push({ key:"motion", title:"Motion feels too slow", text:"\"" + txt + "\"" });
     }
-    list.push({ title:"Colours or fonts drifted off-brand", text:"\"You drifted from the brand kit. Reset all colours to primary " + k.primary + ", accent " + k.accent + ", background " + k.bg + ", text " + k.text + ", and all type to " + k.fontHead + " / " + k.fontBody + ". The brand kit overrides the design style — reapply it exactly.\"" });
+    list.push({ key:"brand", title:"Colours or fonts drifted off-brand", text:"\"You drifted from the brand kit. Reset all colours to primary " + k.primary + ", accent " + k.accent + ", background " + k.bg + ", text " + k.text + ", and all type to " + k.fontHead + " / " + k.fontBody + ". The brand kit overrides the design style — reapply it exactly.\"" });
     if (state.output==="video"){
       var cap = "Captions are breaking in the wrong places. Re-break them at phrase boundaries only, maximum two lines and seven words per card.";
       if (state.lang==="Hindi") cap += " Set every Hindi word in Noto Sans Devanagari.";
       if (state.lang==="Hinglish") cap += " Keep all Hinglish in Roman script — no Devanagari.";
-      list.push({ title:"Captions break mid-word", text:"\"" + cap + "\"" });
+      list.push({ key:"lang", title:"Captions break mid-word", text:"\"" + cap + "\"" });
     } else if (state.lang==="Hinglish"){
-      list.push({ title:"Hinglish came out in Devanagari", text:"\"Rewrite every Hinglish line in Roman script, the way people type it on Instagram and WhatsApp — 'Yeh tool kamaal hai', not Devanagari. Change only the script, not the words. The brief's exact on-screen words stay exactly as written.\"" });
+      list.push({ key:"lang", title:"Hinglish came out in Devanagari", text:"\"Rewrite every Hinglish line in Roman script, the way people type it on Instagram and WhatsApp — 'Yeh tool kamaal hai', not Devanagari. Change only the script, not the words. The brief's exact on-screen words stay exactly as written.\"" });
     } else if (state.lang==="Hindi"){
-      list.push({ title:"Hindi text renders in the wrong font", text:"\"Some Hindi text is rendering in a Latin-only font. Set every Devanagari word in Noto Sans Devanagari. Do not change the words, layout or colours.\"" });
+      list.push({ key:"lang", title:"Hindi text renders in the wrong font", text:"\"Some Hindi text is rendering in a Latin-only font. Set every Devanagari word in Noto Sans Devanagari. Do not change the words, layout or colours.\"" });
     }
     return list;
   }
@@ -1557,7 +1615,7 @@ Claude made it.</textarea></div>
     if (state.tool==="claudedesign"){
       return [{ title:"Main prompt — paste into Claude Design", text:
         [head, "", brandBlock(), "", tplBlock, "", blocksBlock(), "", briefBlock(), "",
-         "DELIVERABLE: one finished " + (isStatic() ? "static " : "") + OUTPUT_NOUN[state.output] + " design in the format above, production-ready. Follow the order of authority: brand kit first, template structure second, design style third. If anything conflicts, the higher item wins."].join("\n") }];
+         "DELIVERABLE: one finished " + (isStatic() ? "static " : "") + OUTPUT_NOUN[state.output] + " design in the format above, production-ready. " + authorityLine("template structure") + " If anything conflicts, the higher item wins."].join("\n") }];
     }
     if (state.tool==="hyperframes"){
       var secs = durSecs(), beats = tplBeats() || [];
@@ -1572,7 +1630,7 @@ Claude made it.</textarea></div>
          "3. Word-by-word captions synced to the scene timing; leave the audio track empty — trending audio is added in-app after render.",
          "4. Product images and the logo are in the project's assets/ folder; reference them from there.",
          "5. Render to MP4 (H.264) with the HyperFrames render command and report the output file path when done.",
-         "Order of authority: brand kit first, template beats second (keep the beat times above; do not add, drop or reorder beats), design style third."]).join("\n") }];
+         authorityLine("template beats (keep the beat times above; do not add, drop or reorder beats)")]).join("\n") }];
     }
     /* Lovable — one setup prompt holding everything project-wide, then one short prompt per section. */
     var sections = t.sections || [{ name:t.name, spec:t.structure }];
@@ -1591,7 +1649,7 @@ Claude made it.</textarea></div>
       [head, "", brandBlock(), "", "PAGE PLAN — " + t.name + "\n" + t.structure +
          "\nYou will receive " + sections.length + " section prompt" + (sections.length>1 ? "s" : "") + ", in this order: " + sections.map(function(s, i){ return (i+1) + ". " + s.name; }).join(" · ") + ".",
        "", "BUILDING BLOCKS (project-wide — apply to every section)\n" + setupBlocks, "", briefBlock(), "",
-       "PROJECT SETUP: a " + OUTPUT_NOUN[state.output] + " build for " + (k.name || "the brand") + ". Apply the brand kit as the project's design tokens before building anything. The brief, language rules and building blocks above apply to every section — section prompts will not repeat them. Build each section exactly as specified and do not redesign earlier sections."].join("\n") }];
+       "PROJECT SETUP: a " + OUTPUT_NOUN[state.output] + " build for " + (k.name || "the brand") + ". Apply the brand kit as the project's design tokens before building anything. The brief, language rules and building blocks above apply to every section — section prompts will not repeat them. Build each section exactly as specified and do not redesign earlier sections. " + authorityLine("the page plan and section specs")].join("\n") }];
     sections.forEach(function(sec, i){
       var lines = ["SECTION PROMPT " + (i+1) + " OF " + sections.length + " — " + sec.name.toUpperCase(), "", sec.spec, ""];
       if (t3 && i===t3Index) lines.push(threedLine(), "");
@@ -1627,17 +1685,17 @@ Claude made it.</textarea></div>
       var pre = document.createElement("pre"); pre.textContent = pr.text;
       var btn = document.createElement("button"); btn.className = "btn secondary"; btn.type = "button"; btn.textContent = "Copy this prompt";
       btn.style.marginTop = "10px";
-      btn.addEventListener("click", function(){ copyText(pr.text, "Prompt copied ✓ — paste it into " + TOOL_LABEL[state.tool]); });
+      btn.addEventListener("click", function(){ copyText(pr.text, "Prompt copied ✓ — paste it into " + TOOL_LABEL[state.tool], "prompt"); });
       sec.appendChild(h); sec.appendChild(pre); sec.appendChild(btn);
       pw.appendChild(sec);
     });
     var fx = $("#pack-fixes"); fx.innerHTML = "";
     p.fixes.forEach(function(f){
-      var d = document.createElement("div"); d.className = "fixitem";
+      var d = document.createElement("div"); d.className = "fixitem"; d.dataset.key = f.key;
       var b = document.createElement("b"); b.textContent = f.title;
       var para = document.createElement("p"); para.textContent = f.text;
       var btn = document.createElement("button"); btn.className = "btn secondary"; btn.type = "button"; btn.textContent = "Copy fix prompt";
-      btn.addEventListener("click", function(){ copyText(f.text, "Fix prompt copied ✓"); });
+      btn.addEventListener("click", function(){ copyText(f.text, "Fix prompt copied ✓", "fix", f.key); });
       d.appendChild(b); d.appendChild(para); d.appendChild(btn);
       fx.appendChild(d);
     });
@@ -1647,13 +1705,14 @@ Claude made it.</textarea></div>
 
   $("#generate-btn").addEventListener("click", function(){
     renderPack();
+    track("pack_generated", packInfo());
     $("#output-panel").scrollIntoView({ behavior:"smooth", block:"start" });
     toast("Prompt pack ready ↓");
   });
   $("#regen-pack").addEventListener("click", function(){ renderPack(); toast("Pack rebuilt ✓"); });
   $("#copy-pack").addEventListener("click", function(){
     if (!lastPack) renderPack();
-    copyText(packMarkdown(lastPack), "Full pack copied ✓");
+    copyText(packMarkdown(lastPack), "Full pack copied ✓", "pack");
   });
   $("#download-pack").addEventListener("click", function(){
     if (!lastPack) renderPack();
@@ -1661,16 +1720,31 @@ Claude made it.</textarea></div>
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "nirmaanco-prompt-pack-" + tpl().id + ".md";
+    var pending = { at: Date.now(), info: packInfo() };
+    store(STORE.pending, pending); renderFeedback($("#feedback"), pending, false);
+    track("pack_downloaded", packInfo());
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
     toast("Pack downloaded ✓");
   });
 
-  function copyText(text, msg){
+  /* What we record about a pack: no brand kit, brief or prompt text. */
+  function packInfo(){
+    return { output:state.output, template:tpl().id, template_name:tpl().name, tool:state.tool, lang:state.lang,
+      duration: state.output==="video" ? durSecs() : null, has_style: !!styleObj(), has_library: !!libPicked().length,
+      blocks: (animObj() ? 1 : 0) + motionList().length + (threedObj() ? 1 : 0) };
+  }
+  function copyText(text, msg, kind, fixKey){
     function done(){
       state.copies++;
-      $("#copy-count").textContent = "Copies this session: " + state.copies + " — copy events are counted in-page, that's the launch analytics.";
       toast(msg);
+      var info = packInfo(); info.kind = kind; if (fixKey) info.fix = fixKey;
+      track(kind==="fix" ? "fix_copied" : "prompt_copied", info);
+      if (kind==="prompt" || kind==="pack"){
+        var pending = { at: Date.now(), info: packInfo() };
+        store(STORE.pending, pending);
+        renderFeedback($("#feedback"), pending, false);
+      }
     }
     if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, function(){ fallback(); }); }
     else fallback();
@@ -1681,17 +1755,87 @@ Claude made it.</textarea></div>
     }
   }
 
+  /* ================= DID IT WORK? =================
+     Shown after a prompt or the full pack is copied, and again on the next visit if it wasn't
+     answered, because people run the prompt in another tool and come back later. */
+  var REASONS = [
+    { key:"motion", label:"Timing or pacing off" },
+    { key:"brand", label:"Off-brand colours or fonts" },
+    { key:"overflow", label:"Text overflowed or got cut" },
+    { key:"lang", label:"Wrong language or script" },
+    { key:"brief", label:"Ignored the brief" },
+    { key:"tool", label:"The tool errored" },
+    { key:"other", label:"Something else" }
+  ];
+  function renderFeedback(box, pending, isReturn){
+    var info = pending.info;
+    var toolName = esc(TOOL_LABEL[info.tool]);
+    box.hidden = false;
+    var head = isReturn ? "Last time you copied a " + esc(info.template_name) + " pack for " + toolName + ". Did it work?" : "Did it work?";
+    var sub = isReturn ? "One tap tells us whether these prompts hold up in real use."
+      : "Run it in " + toolName + ", then tell us. We never see your output, so this is the only way we learn whether the prompts work. If you come back later, we'll ask again.";
+    box.innerHTML = '<b class="fq">' + head + '</b><p>' + sub + '</p>' +
+      '<div class="row"><button type="button" class="btn" data-a="yes">Worked</button>' +
+      '<button type="button" class="btn secondary" data-a="partly">Partly</button>' +
+      '<button type="button" class="btn secondary" data-a="no">Didn&#39;t work</button>' +
+      (isReturn ? '<button type="button" class="btn secondary" data-a="untried">Didn&#39;t try it</button>' : '') + '</div>';
+    box.onclick = function(ev){
+      var b = ev.target.closest ? ev.target.closest("button") : null; if (!b) return;
+      var a = b.getAttribute("data-a");
+      if (a==="yes" || a==="untried"){ finish(a, []); return; }
+      if (a==="partly" || a==="no") askWhy(a);
+    };
+    function askWhy(answer){
+      var picked = {};
+      box.innerHTML = '<b class="fq">' + (answer==="no" ? "What went wrong?" : "What was off?") + '</b><p>Pick any that apply.</p><div class="chips">' +
+        REASONS.map(function(r){ return '<button type="button" aria-pressed="false" data-r="' + r.key + '">' + r.label + '</button>'; }).join("") +
+        '</div><div class="row"><button type="button" class="btn" data-send="1">Send</button></div>';
+      box.onclick = function(ev){
+        var c = ev.target.closest ? ev.target.closest("[data-r]") : null;
+        if (c){ var k = c.getAttribute("data-r"); picked[k] = !picked[k]; c.setAttribute("aria-pressed", picked[k] ? "true" : "false"); return; }
+        if (ev.target.closest && ev.target.closest("[data-send]")) finish(answer, Object.keys(picked).filter(function(k){ return picked[k]; }));
+      };
+    }
+    function finish(answer, reasons){
+      var props = {}; Object.keys(info).forEach(function(k){ props[k] = info[k]; });
+      props.answer = answer; props.reasons = reasons;
+      props.hours_after_copy = Math.round((Date.now() - pending.at) / 3600000);
+      props.asked_on_return = !!isReturn;
+      track("did_it_work", props);
+      store(STORE.pending, null);
+      var matching = [];
+      $$("#pack-fixes .fixitem").forEach(function(f){
+        var hit = reasons.indexOf(f.dataset.key) !== -1;
+        f.classList.toggle("suggest", hit && !isReturn);
+        if (hit) matching.push(f);
+      });
+      var msg = "Thanks, that helps.";
+      if (matching.length && !isReturn) msg += matching.length > 1
+        ? " The fix prompts for that are highlighted above. Send one as a follow-up instead of rewriting the main prompt."
+        : " The fix prompt for that is highlighted above. Send it as a follow-up instead of rewriting the main prompt.";
+      box.innerHTML = '<b class="fq">' + msg + '</b>';
+      box.onclick = null;
+      if (isReturn) setTimeout(function(){ box.hidden = true; }, 2500);
+      if (matching.length && !isReturn) matching[0].scrollIntoView({ behavior:"smooth", block:"center" });
+    }
+  }
+
   /* ================= GALLERY ================= */
   (function(){
-    var picks = ["hero-section","launch-film","ad-45","explainer-reel","landing-page","motion-ad"];
     var g = $("#gallery-grid");
-    picks.forEach(function(id){
-      var t = TEMPLATES.filter(function(x){ return x.id===id; })[0];
+    var withDemo = TEMPLATES.filter(function(t){ return t.demo; });
+    withDemo.forEach(function(t){
       var d = document.createElement("div"); d.className = "gal";
-      d.innerHTML = tplPreview(t) + '<div class="gal-body"><b>'+t.name+' · '+OUTPUT_LABEL[t.output]+'</b><span>'+t.desc+'</span></div>';
+      d.innerHTML = '<div class="stage real">' + demoMedia(t, true) + '</div><div class="gal-body"><b>' + t.name + ' · ' + esc(t.demo.tool) + '</b><span>' + esc(t.demo.note) +
+        ' <a href="' + t.demo.pack + '" target="_blank" rel="noopener">See the exact prompt</a>.</span></div>';
       g.appendChild(d);
     });
+    var missing = TEMPLATES.filter(function(t){ return !t.demo; }).map(function(t){ return t.name; });
+    if (missing.length) $("#gallery-missing").textContent = "No real demo yet for: " + missing.join(", ") + ". A demo only goes up once it has been made from that template's exact pack, in the tool the pack is written for.";
   })();
+  /* Card videos play on hover or tap, so twelve cards don't all stream at once. */
+  document.addEventListener("mouseover", function(e){ var v = e.target.closest && e.target.closest(".tcard video"); if (v && v.paused) v.play().catch(function(){}); });
+  document.addEventListener("mouseout", function(e){ var v = e.target.closest && e.target.closest(".tcard video"); if (v && !v.paused) v.pause(); });
 
   var toastTimer;
   function toast(msg){
@@ -1701,6 +1845,12 @@ Claude made it.</textarea></div>
 
   /* ================= INIT ================= */
   renderTemplates(); renderBlocks(); renderLibrary(); renderFormats(); renderTools(); syncSummary();
+  var returning = restoreKit();
+  syncSummary();
+  track("visit", { visit: meta.visits, days_since_first_visit: daysSince(meta.firstSeen), has_saved_kit: returning });
+  var pendingFb = load(STORE.pending);
+  if (pendingFb && pendingFb.info && Date.now() - pendingFb.at < 30 * 86400000) renderFeedback($("#return-banner"), pendingFb, true);
+  if (EVENTS_ENDPOINT) $("#data-note").textContent = " Anonymous usage events (which template and tool you used, and your answer to Did it work?) are recorded to improve the prompts. Never your brand kit, brief or prompt text.";
 })();
 </script>
 </body>
