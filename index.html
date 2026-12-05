@@ -1427,7 +1427,7 @@ Claude made it.</textarea></div>
     if (k.avoid) lines.push("Words to avoid, never use them: " + k.avoid);
     if (k.image) lines.push("Image direction: " + k.image);
     if (k.logoName){
-      if (isHF()) lines.push("Logo: the file \"assets/" + k.logoName + "\" is in this project's assets folder — use it as supplied, never redraw or retype it.");
+      if (isHF()) lines.push("Logo: use the file \"assets/" + k.logoName + "\" as supplied, never redraw or retype it. If it is not in assets/, leave the logo out and say so when you report back.");
       else lines.push("Logo: the file \"" + k.logoName + "\" is attached — place it as supplied, never redraw or retype it.");
     }
     return lines.join("\n");
@@ -1538,7 +1538,9 @@ Claude made it.</textarea></div>
       "Call to action (use verbatim, do not rewrite, shorten or translate): " + b.cta,
       formatLine(),
       langBlock(),
-      "No invented content: if a number, claim or product name is not in this brief, it does not appear. Missing items stay as [BRACKETED PLACEHOLDERS].");
+      "No invented content: if a number, claim or product name is not in this brief, it does not appear. " + (isHF()
+        ? "A rendered film cannot carry placeholders: leave anything missing out of the film, and list what you left out when you report back."
+        : "Missing items stay as [BRACKETED PLACEHOLDERS]."));
     return lines.join("\n");
   }
   function creditsLine(){
@@ -1608,6 +1610,11 @@ Claude made it.</textarea></div>
   function canvasSize(){
     return state.format.indexOf("16:9")===0 ? "1920×1080" : state.format.indexOf("1:1")===0 ? "1080×1080" : "1080×1920";
   }
+  /* Where on-screen text may sit. Vertical video is covered by the platform's own buttons at the bottom and right. */
+  function frameLine(){
+    if (state.format.indexOf("9:16")===0) return "Frame: use the whole canvas and size type to be read on a phone (headlines at least 100px tall). Keep text and key visuals out of the bottom 20% and the right-hand 12%, where Reels, Shorts and TikTok put their buttons and captions; the rest of the frame is yours.";
+    return "Frame: use the whole canvas and size type to be read on a phone; keep a 5% margin on all sides.";
+  }
   function mainPrompts(){
     var t = tpl(), k = kit();
     var head = "NIRMAANCO MOTION STUDIO — PROMPT FOR " + TOOL_LABEL[state.tool].toUpperCase();
@@ -1628,8 +1635,9 @@ Claude made it.</textarea></div>
          "1. Build this as a HyperFrames composition in HTML/CSS/JS, one scene per beat:"].concat(scenes, [
          "2. Canvas: " + canvasSize() + " at 30fps. Total duration " + secs + " seconds = " + (secs*30) + " frames; the scene frame ranges above add up to exactly that.",
          "3. Word-by-word captions synced to the scene timing; leave the audio track empty — trending audio is added in-app after render.",
-         "4. Product images and the logo are in the project's assets/ folder; reference them from there.",
-         "5. Render to MP4 (H.264) with the HyperFrames render command and report the output file path when done.",
+         "4. " + frameLine(),
+         "5. Images: use only the files the user put in the project's assets/ folder (logo, product photos, screenshots). If one is missing, leave that visual out: no stock images, no generated images, no redrawn logo, no on-screen placeholder.",
+         "6. Render to MP4 (H.264) with the HyperFrames render command and report the output file path when done.",
          authorityLine("template beats (keep the beat times above; do not add, drop or reorder beats)")]).join("\n") }];
     }
     /* Lovable — one setup prompt holding everything project-wide, then one short prompt per section. */
