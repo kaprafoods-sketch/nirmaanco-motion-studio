@@ -322,7 +322,7 @@
               <input type="url" id="imp-url-input" placeholder="https://yourbrand.com — or a direct link to brand-kit.md" />
               <button class="btn ink" type="button" id="imp-fetch">Fetch kit</button>
             </div>
-            <p class="hint">Works best with a direct link to a markdown or text brand file. Many websites block other pages from reading them — if a fetch fails, the .md file or paste option will still work.</p>
+            <p class="hint">Works best with a direct link to a markdown or text brand file. GitHub file links are converted to their raw link automatically. Google Docs and Notion pages block browser reads — for those, download the file or paste the text. Many other websites block other pages from reading them — if a fetch fails, the .md file or paste option will still work.</p>
           </div>
           <div class="imp-pane" id="imp-file" style="display:none">
             <input type="file" id="imp-file-input" accept=".md,.markdown,.txt,text/markdown,text/plain" />
@@ -1147,15 +1147,39 @@ Claude made it.</textarea></div>
     setImpStatus("No brand details could be read from " + source + ". It helps if the text has lines like \"Primary: #FF3300\", \"Heading font: Archivo\" or \"Voice: ...\" — or just fill the kit in by hand below.", "err");
     return false;
   }
+  /* Convert page links that browsers cannot read into their raw file links.
+     raw.githubusercontent.com and gist.githubusercontent.com both send
+     Access-Control-Allow-Origin: * (verified), so fetch() works from the
+     browser. Google Docs / Notion pages send no such header, so they still
+     cannot be fetched — the error message says so instead of failing blind. */
+  function toFetchableUrl(u){
+    var m;
+    m = u.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\/blob\/([^\/]+)\/(.+?)(?:[#?].*)?$/i);
+    if (m) return { url: "https://raw.githubusercontent.com/" + m[1] + "/" + m[2] + "/" + m[3] + "/" + m[4], rewrote: "GitHub page link" };
+    m = u.match(/^https?:\/\/gist\.github\.com\/([^\/]+)\/([a-f0-9]+)(?:\/.*)?$/i);
+    if (m) return { url: "https://gist.githubusercontent.com/" + m[1] + "/" + m[2] + "/raw", rewrote: "Gist page link" };
+    return { url: u, rewrote: null };
+  }
   $("#imp-fetch").addEventListener("click", function(){
-    var url = $("#imp-url-input").value.trim();
-    if (!url){ setImpStatus("Paste a URL first — your website address, or a direct link to a .md / .txt brand file.", "err"); return; }
-    if (!/^https?:\/\//i.test(url)) url = "https://" + url;
-    setImpStatus("Fetching " + url + " …", "ok");
-    fetch(url).then(function(r){ if (!r.ok) throw new Error("fetch failed"); return r.text(); })
+    var input = $("#imp-url-input").value.trim();
+    if (!input){ setImpStatus("Paste a URL first — your website address, or a direct link to a .md / .txt brand file.", "err"); return; }
+    if (!/^https?:\/\//i.test(input)) input = "https://" + input;
+    var f = toFetchableUrl(input);
+    setImpStatus("Fetching " + f.url + " …" + (f.rewrote ? " (" + f.rewrote + " converted to its raw file link.)" : ""), "ok");
+    fetch(f.url).then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.text(); })
       .then(function(t){ parseBrandText(t, "the URL"); })
-      .catch(function(){
-        setImpStatus("That URL couldn't be read from this browser — most websites block other pages from reading them. Two fixes: download the brand file and use \".md file\", or copy the brand text and use \"Paste text\".", "err");
+      .catch(function(e){
+        var msg = String((e && e.message) || "");
+        if (msg.indexOf("http 404") === 0){
+          msg = "Nothing at that link (404) — check the file path, or the repo may be private. If the file exists, download it and use \".md file\", or copy the text and use \"Paste text\".";
+        } else if (/docs\.google\.com|notion\.site|notion\.so/i.test(input)){
+          msg = "Google Docs and Notion pages block browser reads, so this link can't be fetched — download the file (Docs: File → Download) and use \".md file\", or copy the text and use \"Paste text\".";
+        } else if (/github\.com/i.test(input)){
+          msg = "That GitHub link couldn't be read — the repo may be private, or the file moved. Download the file from GitHub and use \".md file\", or copy the text and use \"Paste text\".";
+        } else {
+          msg = "That URL couldn't be read from this browser — most websites block other pages from reading them. Two fixes: download the brand file and use \".md file\", or copy the brand text and use \"Paste text\".";
+        }
+        setImpStatus(msg, "err");
       });
   });
   $("#imp-file-input").addEventListener("change", function(e){
