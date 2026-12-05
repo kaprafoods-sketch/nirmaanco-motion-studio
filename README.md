@@ -22,7 +22,7 @@ ready-to-paste production prompts for your favourite build tool.
 6. **Pick a build tool** — Claude Design, Claude Code + HyperFrames, or
    Lovable.
 7. **Copy or download the prompt pack** — main prompt per tool adapter,
-   asset checklist, 2–3 fix prompts, credits line.
+   asset checklist, 2–4 fix prompts, credits line.
 
 No LLM call, no API keys, no rendering. Your brand kit and any LLM key you
 connect stay in your browser tab.
@@ -55,4 +55,12 @@ python3 deploy/vercel-deploy.py
 - Lemo-Opuscar — 8 film styles (lemomo-ai/lemo-opuscar)
 
 Style prompts are reproduced verbatim from their sources; demo images in
-`assets/` are AI-generated illustrations, not the originals.
+`assets/` are AI-generated illustrations of each look, not outputs of the
+prompts and not the originals. Every library card says so.
+
+Template card previews are schematic CSS sketches, not real outputs. To swap
+one for a real render, paste that template's default pack into its build
+tool, save the result (image or `.mp4`) under `assets/demos/`, and set
+`demo:{ src:"assets/demos/<id>.mp4", tool:"Claude Code + HyperFrames" }` on
+the template in `index.html`. The card then shows it, labelled as a real
+output.

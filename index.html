@@ -128,6 +128,9 @@
   .tcard[aria-pressed="true"]{border-color:var(--ember)}
   .stage{height:132px;position:relative;overflow:hidden;background:#111;display:flex;align-items:center;justify-content:center}
   .phone{width:68px;height:116px;border-radius:12px;border:2px solid rgba(255,255,255,.28);position:relative;overflow:hidden;background:#1B1B1B;flex:0 0 auto}
+  .stage-label{position:absolute;top:7px;left:8px;font-size:9.5px;font-weight:800;letter-spacing:.05em;color:rgba(255,255,255,.62);text-transform:uppercase}
+  .stage.real img,.stage.real video{width:100%;height:100%;object-fit:cover}
+  .stage.real .stage-label{background:rgba(0,0,0,.55);padding:3px 6px;border-radius:6px;color:#fff}
   .card-body{padding:13px 15px 14px}
   .card-body h3{margin:0 0 4px;font-family:"Archivo",sans-serif;font-size:16px;letter-spacing:-.01em}
   .card-body p{margin:0;color:var(--muted);font-size:13px;line-height:1.5;font-weight:600}
@@ -151,6 +154,7 @@
   .block b{display:block;font-size:14.5px;font-family:"Archivo",sans-serif}
   .block small{color:var(--muted);font-weight:600;line-height:1.45;display:block;margin-top:2px;font-size:12.5px}
   .block:disabled{opacity:.42;cursor:not-allowed}
+  .block small.nofit{color:var(--warn);font-weight:800;margin-top:5px}
   .block:disabled:hover{border-color:var(--line)}
   .swatch{height:52px;border-radius:9px;margin-bottom:9px;display:flex;align-items:flex-end;padding:7px 9px;position:relative;overflow:hidden}
   .swatch b{font-family:"Archivo",sans-serif;font-size:12px;position:relative;z-index:2}
@@ -424,7 +428,7 @@
       <section class="panel" id="step-template">
         <div class="panel-head">
           <div class="stepnum">3</div>
-          <div><h2>Pick a template</h2><p id="tpl-sub">Four video templates. Each card's demo is made from that template's own prompt — the template's structure and timing never change, whatever blocks you add.</p></div>
+          <div><h2>Pick a template</h2><p id="tpl-sub">Four video templates. Card previews are schematic sketches of each layout, not real outputs. A template's structure and beat order never change, whatever blocks you add; video timing scales to the duration you pick.</p></div>
           <span class="done show" id="done-template">Launch Film</span>
         </div>
         <div class="card-grid" id="template-grid"></div>
@@ -469,6 +473,7 @@
           <div class="stepnum">5</div>
           <div><h2>Fill the brief</h2><p>Numbers, claims and product names come only from here — the prompt never invents them. Bring your idea, a ready script and a reference too: a pasted script goes into the prompt word for word, and a reference lends its structure and pacing, never its words. Anything you leave empty stays in the prompt as a marked placeholder.</p></div>
         </div>
+        <p class="seg-note" id="brief-note" role="status"></p>
         <div class="form-grid">
           <div class="field full"><label for="brief-topic">Topic / product</label><input type="text" id="brief-topic" value="Claude — the AI that builds its own launch videos" /></div>
           <div class="field full"><label for="brief-idea">Idea / angle</label><textarea id="brief-idea" placeholder="The core idea in a line or two — the angle that makes this piece different from every other one on the topic">A launch film for an AI tool, made by the tool itself — the product is the proof, so the film never has to claim anything it can't show.</textarea></div>
@@ -543,7 +548,7 @@ Claude made it.</textarea></div>
       <section class="panel">
         <div class="panel-head">
           <div class="stepnum">≡</div>
-          <div><h2>Gallery of demos</h2><p>Every demo below is the output of its own template prompt — what the template produces before any building blocks are added.</p></div>
+          <div><h2>Template previews</h2><p>These are schematic sketches of each template's layout and pacing, not real outputs. Real renders, each made by pasting a template's default pack into its build tool, replace a sketch as soon as one exists for that template.</p></div>
         </div>
         <div class="gal-grid" id="gallery-grid"></div>
       </section>
@@ -614,101 +619,184 @@ Claude made it.</textarea></div>
     cube:'<div style="display:flex;justify-content:center;width:100%"><div class="cube"><i></i><i></i><i></i><i></i></div></div>'
   };
 
+  /* Split `total` whole seconds into `n` beats; leftover seconds go to the beat at `extraAt` first. */
+  function splitSecs(total, n, extraAt){
+    var base = Math.floor(total / n), rem = total - base * n, out = [], i;
+    for (i = 0; i < n; i++) out.push(base);
+    for (i = 0; rem > 0; i++, rem--) out[(extraAt + i) % n]++;
+    return out;
+  }
+  function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+  /* Build a beat list from an opening, a set of middle beats and a closing, scaled to `secs`. */
+  function scaleBeats(secs, open, close, middle, extraAt){
+    var beats = [{ len:open, what:middle.open }];
+    var mids = middle.list.length ? splitSecs(secs - open - close, middle.list.length, extraAt || 0) : [];
+    middle.list.forEach(function(what, i){ beats.push({ len:mids[i], what:what }); });
+    beats.push({ len:close, what:middle.close });
+    var t = 0;
+    return beats.map(function(b){ var from = t; t += b.len; return { from:from, to:t, what:b.what }; });
+  }
+
+  /* Template asset items: `what` is the file(s), `why` the reason. `note:true` means "have it ready", not a file.
+     Video templates carry `beats(secs)` instead of fixed seconds, so timing always fits the duration picked. */
+  /* A template's card preview. Set `demo` on a template (an image or .mp4 rendered from that
+     template's own default pack in its real build tool) and it replaces the schematic sketch. */
+  function tplPreview(t){
+    if (t.demo){
+      var media = /\.mp4$/i.test(t.demo.src)
+        ? '<video src="' + t.demo.src + '" muted loop autoplay playsinline></video>'
+        : '<img src="' + t.demo.src + '" alt="Real output of the ' + t.name + ' template" loading="lazy">';
+      return '<div class="stage real">' + media + '<span class="stage-label">Real output · ' + t.demo.tool + '</span></div>';
+    }
+    return '<div class="stage">' + STAGES[t.stage] + '<span class="stage-label">Schematic preview · not a real output</span></div>';
+  }
+
   var TEMPLATES = [
     /* Website UI */
-    { id:"hero-section", output:"website", name:"Hero Section", stage:"hero", formats:["Single section","Full page"],
+    { id:"hero-section", output:"website", name:"Hero Section", stage:"hero", formats:["Single section","Full page"], hasHero:true,
       desc:"The first screen of a landing page — headline, subline, one CTA and a product visual that earns the scroll.",
       structure:"Structure: top nav (logo left, CTA right) → headline (max 8 words) → one-line subline → primary CTA + secondary link → product visual below the fold line. Nothing else above the fold.",
-      assets:["Attach screenshots of the product or current site, if the hero visual should match them."] },
+      sections:[{ name:"Hero section (complete, as structured)", hero:true, spec:"Top nav (logo left, CTA right) → headline (max 8 words) → one-line subline → primary CTA + secondary link → product visual below the fold line. Nothing else above the fold." }],
+      assets:[{ what:"screenshots of the product or current site", why:"only if the hero visual should match them." }] },
     { id:"pricing-section", output:"website", name:"Pricing Section", stage:"pricing", formats:["Single section","Full page"],
       desc:"Three tiers, one highlighted, prices set large. Built to be compared at a glance, not read like a document.",
       structure:"Structure: section heading → three tier cards (middle one highlighted as recommended) → price large, billing period small → 4–5 feature lines per tier → CTA per card → one-line note under the grid.",
-      assets:["Have your real prices and tier features ready — pricing is never invented by the prompt."] },
+      sections:[
+        { name:"Section heading + tier grid", spec:"Section heading → three tier cards → price large, billing period small → 4–5 feature lines per tier → CTA per card." },
+        { name:"Recommended tier highlight + note", spec:"Highlight the middle tier as recommended → one-line note under the grid." }],
+      assets:[{ note:true, what:"Have your real prices and tier features ready", why:"pricing is never invented by the prompt." }] },
     { id:"feature-showcase", output:"website", name:"Feature Showcase", stage:"features", formats:["Single section","Full page"],
       desc:"A grid of features with icons and one-line proof points — the section that answers 'what does it actually do?'.",
       structure:"Structure: section heading → grid of 4–6 feature cells (icon, feature name, one-line proof) → one wide cell for the flagship feature → closing link to the full product.",
-      assets:["Attach product screenshots if features should show real UI instead of abstract icons."] },
-    { id:"landing-page", output:"website", name:"Full Landing Page", stage:"landing", formats:["Full page"],
+      sections:[
+        { name:"Section heading + feature grid", spec:"Section heading → grid of 4–6 feature cells (icon, feature name, one-line proof)." },
+        { name:"Flagship feature wide cell + closing link", spec:"One wide cell for the flagship feature → closing link to the full product." }],
+      assets:[{ what:"product screenshots", why:"only if features should show real UI instead of abstract icons." }] },
+    { id:"landing-page", output:"website", name:"Full Landing Page", stage:"landing", formats:["Full page"], hasHero:true,
       desc:"A complete one-product page: hero, proof, features, pricing, FAQ and final CTA, in that order.",
-      structure:"Structure, in order: hero → social proof strip → feature showcase → how it works (3 steps) → pricing → FAQ (4 questions) → final CTA → footer. Sections are generated one prompt at a time for Lovable.",
-      assets:["Attach screenshots of the product or current site, if sections should match them."] },
+      structure:"Structure, in order: hero → social proof strip → feature showcase → how it works (3 steps) → pricing → FAQ (4 questions) → final CTA → footer.",
+      sections:[
+        { name:"Hero section", hero:true, spec:"Top nav (logo left, CTA right) → headline (max 8 words) → one-line subline → primary CTA + secondary link → product visual." },
+        { name:"Social proof strip", spec:"One slim band of proof directly under the hero. Use only proof that is in the brief's real data; if there is none, leave a [SOCIAL PROOF] placeholder." },
+        { name:"Feature showcase", spec:"Section heading → grid of 4–6 feature cells (icon, feature name, one-line proof) → one wide cell for the flagship feature." },
+        { name:"How it works (3 steps)", spec:"Three numbered steps in a row, one short line each." },
+        { name:"Pricing", spec:"Three tier cards, middle one highlighted. Prices and features only from the brief; otherwise [PRICE] placeholders." },
+        { name:"FAQ", spec:"Four questions, answers collapsed by default. Answers use only facts from the brief." },
+        { name:"Final CTA + footer", spec:"One closing line and the brief's call to action as a button → footer with logo and links." }],
+      assets:[{ what:"screenshots of the product or current site", why:"only if sections should match them." }] },
     /* Video */
     { id:"launch-film", output:"video", name:"Launch Film", stage:"launch", formats:["9:16 vertical","16:9 landscape"],
       desc:"Premium cinematic tech launch film, Apple-style. Slow reveals, one hero moment, zero generic explainer energy.",
-      structure:"Timing: 0–3s darkness, a single light sweep reveals the product · 3–40s three evidence beats, one idea each · final 5s one hero frame, product name in large type, held. Slow, confident camera moves; no stock transitions. The template's timing is fixed.",
-      assets:["Attach product photos or renders — the film's hero frames must show your real product."] },
+      beats:function(secs){ return scaleBeats(secs, clamp(Math.round(secs*0.1),2,4), clamp(Math.round(secs/6),3,6),
+        { open:"darkness, a single light sweep reveals the product", list:["evidence beat 1, one idea","evidence beat 2, one idea","evidence beat 3, one idea"], close:"one hero frame, product name in large type, held" }); },
+      style:"Slow, confident camera moves; no stock transitions.",
+      assets:[{ what:"product photos or renders", why:"the film's hero frames must show your real product." }] },
     { id:"explainer-reel", output:"video", name:"Explainer Reel", stage:"explainer", formats:["9:16 vertical","1:1 square"],
       desc:"One concept, assembled piece by piece — nodes, arrows and labels building a single clear mental model.",
-      structure:"Timing: 0–3s the question, stated as on-screen text · then one diagram element introduced per beat, only when the narration needs it · final 3s the complete diagram held still. One idea per scene.",
+      beats:function(secs){ return scaleBeats(secs, 3, 3,
+        { open:"the question, stated as on-screen text", list:["build the diagram: one element introduced per narration beat, only when the narration needs it"], close:"the complete diagram held still" }); },
+      style:"One idea per scene.",
       assets:[] },
     { id:"product-demo", output:"video", name:"Product Demo Video", stage:"demo", formats:["9:16 vertical","16:9 landscape"],
       desc:"The product working, on screen — screens morph between the three key flows instead of cutting.",
-      structure:"Timing: 0–3s the end result first · then the three key flows, morphing (not cutting) between screens · final 3s full dashboard / product view with the primary action pulsing once.",
-      assets:["Attach screenshots of your real product screens — the demo morphs between them."] },
+      beats:function(secs){ return scaleBeats(secs, 3, 3,
+        { open:"the end result first", list:["key flow 1","key flow 2","key flow 3"], close:"full dashboard / product view with the primary action pulsing once" }); },
+      style:"Screens morph between flows; never hard cut.",
+      assets:[{ what:"screenshots of your real product screens", why:"the demo morphs between them." }] },
     { id:"faceless-reel", output:"video", name:"Faceless Reel", stage:"faceless", formats:["9:16 vertical"],
       desc:"The Nirmaanco house format: hook under 10 words, three evidence claims, a demonstration, one CTA. Captions carry the narration.",
-      structure:"Timing: 0–3s hook (under 10 words, on screen + captions) · three evidence-backed claims, one per beat · one on-screen demonstration · final 3s a single CTA card. Word-by-word captions; audio track left empty for trending audio added in-app.",
+      beats:function(secs){ return scaleBeats(secs, 3, 3,
+        { open:"hook (under 10 words, on screen + captions)", list:["evidence-backed claim 1","evidence-backed claim 2","evidence-backed claim 3","one on-screen demonstration"], close:"a single CTA card" }, 3); },
+      style:"Word-by-word captions; audio track left empty for trending audio added in-app.",
       assets:[] },
     /* Creatives */
     { id:"ad-45", output:"creative", name:"4:5 Ad", stage:"ad", formats:["4:5 portrait"], motion:false,
       desc:"A static feed ad built on one claim, one visual, one CTA. Nothing on it that doesn't sell.",
       structure:"Layout: product visual top two-thirds → one claim in large type (max 6 words) → one proof line → CTA button bottom right → logo bottom left. One claim only.",
-      assets:["Attach product photos — the ad is built around your real product shot."] },
+      assets:[{ what:"product photos", why:"the ad is built around your real product shot." }] },
     { id:"carousel", output:"creative", name:"Carousel", stage:"carousel", formats:["4:5 portrait","1:1 square"], motion:false,
       desc:"A swipe-through story in 5 slides: hook, three beats, payoff. Each slide earns the next swipe.",
       structure:"Slides: 1 hook (the whole promise in 8 words) · 2–4 one beat each, same grid and type scale throughout · 5 payoff + CTA. A visual thread (colour band or numbering) runs across all five so the set reads as one piece.",
-      assets:["Attach product photos if slides should feature the real product."] },
+      assets:[{ what:"product photos", why:"only if slides should feature the real product." }] },
     { id:"motion-ad", output:"creative", name:"Motion Ad", stage:"motionad", formats:["9:16 vertical","4:5 portrait"], motion:true,
       desc:"An animated ad for feeds and stories — the only creative format that takes animation and motion-graphics blocks.",
-      structure:"Timing: 0–1s product in motion immediately (no logo intro) · 1–4s the claim lands with the animation preset · final 1s CTA card held still. Loops cleanly back to frame one.",
-      assets:["Attach product photos or renders — motion is built around your real product."] },
+      structure:"Timing (5 seconds total): 0–1s product in motion immediately (no logo intro) · 1–4s the claim lands with the animation preset · 4–5s CTA card held still. Loops cleanly back to frame one.",
+      assets:[{ what:"product photos or renders", why:"motion is built around your real product." }] },
     { id:"social-post", output:"creative", name:"Social Post 1:1", stage:"post", formats:["1:1 square"], motion:false,
       desc:"A square post graphic — quote, stat or announcement — designed to be saved and shared, not scrolled past.",
       structure:"Layout: one statement set large in the centre third → one supporting line → brand mark and handle in the footer band. Designed at arm's length: if it can't be read in one second, it fails.",
       assets:[] }
   ];
 
+  /* Sample brief per output. On an output switch, any field still holding a sample is swapped for the
+     new output's sample; anything the user typed is kept and flagged. */
+  var SAMPLE_BRIEFS = {
+    video: {
+      topic:"Claude — the AI that builds its own launch videos",
+      idea:"A launch film for an AI tool, made by the tool itself — the product is the proof, so the film never has to claim anything it can't show.",
+      words:"Nobody filmed this.\nClaude made it.",
+      data:"12 templates in the studio · 4 design styles · 1080×1920 at 30fps",
+      cta:"Follow @nirmaanco for one AI tool every day" },
+    website: {
+      topic:"Nirmaanco Motion Studio — on-brand prompts for your website, reels and ads",
+      idea:"Show the product working instead of describing it: a brand kit goes in, a ready-to-paste prompt pack comes out.",
+      words:"One brand kit.\nOn-brand prompts for everything you make.",
+      data:"12 templates · 4 design styles · 124 library styles · 3 build tools · no API key needed",
+      cta:"Build your first prompt pack" },
+    creative: {
+      topic:"Nirmaanco Motion Studio",
+      idea:"One claim, shown not told: a single brand kit turns into prompts for the site, the reel and the ad.",
+      words:"One brand kit. Every format.",
+      data:"12 templates · 3 build tools · no API key needed",
+      cta:"Make your first prompt pack" }
+  };
+  var BRIEF_FIELDS = { topic:"brief-topic", idea:"brief-idea", words:"brief-words", data:"brief-data", cta:"brief-cta" };
+
+  /* `rules` is the static look; `moves` is motion-only and is dropped from static creative packs.
+     {unit} becomes "scenes" for video and motion ads, "sections" for websites. */
   var STYLES = [
     { id:"stageshow", name:"Stageshow", sw:"sw-stageshow", desc:"Theatrical poster energy — curtain reds, marquee type, scenes that enter like acts.",
-      rules:"Marquee display type, curtain-red and warm cream palette, scenes enter like stage acts with hard light changes.", palette:"Palette: curtain red #8F0F00, warm cream #FFE9D6, ink black." },
+      rules:"Marquee display type, curtain-red and warm cream palette, theatrical poster composition.", moves:"{Unit} enter like stage acts with hard light changes.", palette:"Palette: curtain red #8F0F00, warm cream #FFE9D6, ink black." },
     { id:"dimensional", name:"Dimensional Drawing", sw:"sw-dimensional", desc:"Blueprint and technical-drawing look — measured lines, annotations, parts that draw themselves in.",
-      rules:"Blueprint grid, thin measured linework, annotation labels with leader lines, elements draw themselves in stroke by stroke.", palette:"Palette: blueprint blue #173A52 on paper #EAF1F7, red annotation marks." },
+      rules:"Blueprint grid, thin measured linework, annotation labels with leader lines.", moves:"Elements draw themselves in stroke by stroke.", palette:"Palette: blueprint blue #173A52 on paper #EAF1F7, red annotation marks." },
     { id:"oil", name:"Oil UI", sw:"sw-oil", desc:"Painterly interfaces — thick colour, visible texture, UI that feels hand-made instead of rendered.",
-      rules:"Painterly colour fields with visible texture, warm impasto highlights, soft irregular edges on panels and type blocks.", palette:"Palette: ochre #F6C453, burnt orange #E4572E, deep umber #7A2E0E." },
+      rules:"Painterly colour fields with visible texture, warm impasto highlights, soft irregular edges on panels and type blocks.", moves:"", palette:"Palette: ochre #F6C453, burnt orange #E4572E, deep umber #7A2E0E." },
     { id:"awwwards", name:"Awwwards DNA", sw:"sw-awwwards", desc:"Experimental award-site energy — broken grids, oversized type, moves nobody expects.",
-      rules:"Broken grids, oversized cropped type, one unexpected move per scene, high contrast — experimental but still legible.", palette:"Palette: near-black #0A0A0A, acid #D8FF3E, signal red #FF3300." }
+      rules:"Broken grids, oversized cropped type, one unexpected layout decision, high contrast — experimental but still legible.", moves:"One unexpected move per {unit_one}.", palette:"Palette: near-black #0A0A0A, acid #D8FF3E, signal red #FF3300." }
   ];
 
+  /* `fits` lists where a block makes sense: "website", "video", "motionad" (Motion Ad template), "static" (other creatives). */
   var ANIMS = [
-    { id:"fade-rise", name:"Fade & Rise", desc:"Elements fade in while rising 24px. The calm default for sections and scenes." },
-    { id:"spring-slide", name:"Spring Slide", desc:"Panels slide in with spring physics — slight overshoot, settles soft." },
-    { id:"scale-pop", name:"Scale Pop", desc:"Key elements pop from 92% to 100% scale. For claims, prices and CTAs." },
-    { id:"stagger-reveal", name:"Stagger Reveal", desc:"Lists and grids reveal one item at a time, 90ms apart." },
-    { id:"parallax-scroll", name:"Parallax Scroll", desc:"Background and foreground move at different speeds on scroll or camera move." },
-    { id:"typewriter", name:"Typewriter Reveal", desc:"Headlines type on character by character, cursor blinking at the end." }
+    { id:"fade-rise", name:"Fade & Rise", desc:"Elements fade in while rising 24px. The calm default for sections and scenes.", fits:["website","video","motionad"] },
+    { id:"spring-slide", name:"Spring Slide", desc:"Panels slide in with spring physics — slight overshoot, settles soft.", fits:["website","video","motionad"] },
+    { id:"scale-pop", name:"Scale Pop", desc:"Key elements pop from 92% to 100% scale. For claims, prices and CTAs.", fits:["website","video","motionad"] },
+    { id:"stagger-reveal", name:"Stagger Reveal", desc:"Lists and grids reveal one item at a time, 90ms apart.", fits:["website","video","motionad"] },
+    { id:"parallax-scroll", name:"Parallax Scroll", desc:"Background and foreground move at different speeds on scroll or camera move.", fits:["website","video","motionad"] },
+    { id:"typewriter", name:"Typewriter Reveal", desc:"Headlines type on character by character, cursor blinking at the end.", fits:["website","video","motionad"] }
   ];
 
   var MOTIONS = [
-    { id:"kinetic-loop", name:"Kinetic Type Loop", desc:"A headline that cycles through 3–4 words in place, looping." },
-    { id:"counter", name:"Animated Counter", desc:"Numbers count up to their real value when they enter." },
-    { id:"lower-third", name:"Lower-Third Titles", desc:"Name / title bars that slide in from the lower left." },
-    { id:"logo-sting", name:"Logo Sting", desc:"A 1-second logo build at the open or close." },
-    { id:"progress-bar", name:"Progress / Timeline Bar", desc:"A thin bar that fills with progress — steps, time or completion." },
-    { id:"caption-highlight", name:"Caption Highlight", desc:"Word-by-word captions with the spoken word highlighted." }
+    { id:"kinetic-loop", name:"Kinetic Type Loop", desc:"A headline that cycles through 3–4 words in place, looping.", fits:["website","video","motionad"] },
+    { id:"counter", name:"Animated Counter", desc:"Numbers count up to their real value when they enter.", fits:["website","video","motionad"] },
+    { id:"lower-third", name:"Lower-Third Titles", desc:"Name / title bars that slide in from the lower left.", fits:["video","motionad"] },
+    { id:"logo-sting", name:"Logo Sting", desc:"A 1-second logo build at the open or close.", fits:["video","motionad"] },
+    { id:"progress-bar", name:"Progress / Timeline Bar", desc:"A thin bar that fills with progress — steps, time or completion.", fits:["website","video","motionad"] },
+    { id:"caption-highlight", name:"Caption Highlight", desc:"Word-by-word captions with the spoken word highlighted.", fits:["video"] }
   ];
 
   var THREEDS = [
-    { id:"product-render", name:"Floating Product Render", desc:"The product floats and slowly rotates on a clean stage." },
-    { id:"hero-bg", name:"3D Hero Background", desc:"An abstract 3D field behind the hero — depth without distraction." },
-    { id:"logo-mark", name:"Rotating Logo Mark", desc:"The logo mark as a 3D object, one slow rotation." },
-    { id:"isometric", name:"Isometric Scene", desc:"A small isometric world — rooms, desks, systems — built in code." }
+    { id:"product-render", name:"Floating Product Render", desc:"The product floats and slowly rotates on a clean stage.", fits:["website","video","motionad","static"] },
+    { id:"hero-bg", name:"3D Hero Background", desc:"An abstract 3D field behind the hero — depth without distraction.", fits:["website"], needsHero:true },
+    { id:"logo-mark", name:"Rotating Logo Mark", desc:"The logo mark as a 3D object, one slow rotation.", fits:["website","video","motionad"] },
+    { id:"isometric", name:"Isometric Scene", desc:"A small isometric world — rooms, desks, systems — built in code.", fits:["website","video","motionad","static"] }
   ];
+  var FIT_LABEL = { website:"Website UI", video:"Video", motionad:"Motion Ad", static:"static creatives" };
 
   var OUTPUT_LABEL = { website:"Website UI", video:"Video", creative:"Creative" };
+  var OUTPUT_NOUN = { website:"website", video:"video", creative:"creative" };
   var TOOL_LABEL = { claudedesign:"Claude Design", hyperframes:"Claude Code + HyperFrames", lovable:"Lovable" };
   var TOOL_FIT = { claudedesign:["website","creative"], hyperframes:["video"], lovable:["website"] };
   var TOOL_DEFAULT = { website:"claudedesign", video:"hyperframes", creative:"claudedesign" };
-  var FORMATS_BY_OUTPUT = { website:["Single section","Full page"], video:["9:16 vertical","16:9 landscape","1:1 square"], creative:null };
 
   /* ================= STATE ================= */
   var state = {
@@ -742,6 +830,44 @@ Claude made it.</textarea></div>
   function threedObj(){ return THREEDS.filter(function(t){ return t.id===state.threed; })[0] || null; }
   function motionList(){ return MOTIONS.filter(function(m){ return state.motion[m.id]; }); }
 
+  /* Where the current pick lands: website, video, motionad or static. */
+  function outKind(){
+    if (state.output==="creative") return tpl().motion ? "motionad" : "static";
+    return state.output;
+  }
+  function isStatic(){ return outKind()==="static"; }
+  function hasMotion(){ return !isStatic(); }
+  function blockFits(item){
+    if (!item || !item.fits) return true;
+    if (item.fits.indexOf(outKind())===-1) return false;
+    if (item.needsHero && !tpl().hasHero) return false;
+    return true;
+  }
+  function whyNot(item){
+    if (item.needsHero && item.fits.indexOf(outKind())!==-1) return "Needs a template with a hero section";
+    return "Only for " + item.fits.map(function(f){ return FIT_LABEL[f]; }).join(", ");
+  }
+  /* Drop every pick that no longer fits the current output + template. Returns the names dropped. */
+  function pruneBlocks(){
+    var dropped = [];
+    if (state.anim && !blockFits(animObj())){ dropped.push(animObj().name); state.anim = null; }
+    MOTIONS.forEach(function(m){ if (state.motion[m.id] && !blockFits(m)){ dropped.push(m.name); delete state.motion[m.id]; } });
+    if (state.threed && !blockFits(threedObj())){ dropped.push(threedObj().name); state.threed = null; }
+    LIB.forEach(function(e){ if (state.lib[e.id] && !libFits(e)){ dropped.push(e.name); delete state.lib[e.id]; } });
+    return dropped;
+  }
+  function durSecs(){ return parseInt($("#brief-duration").value, 10) || 30; }
+  function tplBeats(){ return tpl().beats ? tpl().beats(durSecs()) : null; }
+  function tplStructure(){
+    var t = tpl(), b = tplBeats();
+    if (!b) return t.structure;
+    var secs = durSecs();
+    var lines = ["Timing for a " + secs + "-second film (" + (secs*30) + " frames at 30fps). The beat order and proportions are fixed; these times are already scaled to the chosen duration, so hit them exactly:"];
+    b.forEach(function(x){ lines.push("· " + x.from + "–" + x.to + "s — " + x.what); });
+    if (t.style) lines.push(t.style);
+    return lines.join("\n");
+  }
+
   /* ================= STYLE LIBRARY (TurboClip + Shaan Johari) ================= */
   var LIB = (typeof LIBRARY !== "undefined" && LIBRARY) ? LIBRARY : [];
   var CAT_LABEL = { anim:"Animation", style:"Design style", motion:"Motion graphics" };
@@ -757,9 +883,6 @@ Claude made it.</textarea></div>
     if (e.cat==="style") return true;
     if (e.cat==="anim") return out==="video" || out==="creative";
     return true;
-  }
-  function pruneLib(){
-    LIB.forEach(function(e){ if (state.lib[e.id] && !libFits(e)) delete state.lib[e.id]; });
   }
   function esc(s){
     return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -785,8 +908,7 @@ Claude made it.</textarea></div>
       var picked = !!state.lib[e.id];
       html += '<button type="button" class="libcard" data-libid="' + e.id + '" aria-pressed="' + (picked ? "true" : "false") + '"' + (fits ? "" : " disabled") + '>';
       if (e.source==="Lemo-Opuscar") html += '<div class="lib-demo-text"><b>Demo — description only</b>' + esc(e.desc) + '</div>';
-      else if (e.img && e.gif) html += '<img class="lib-img" loading="lazy" alt="AI-generated illustration of the ' + esc(e.name) + ' style" src="' + e.img + '"><div class="lib-cap">AI-generated illustration — not the original GIF. Original demo GIF: ' + esc(e.gif) + ' (filename only in the source)</div>';
-      else if (e.img) html += '<img class="lib-img" loading="lazy" alt="Demo still for the ' + esc(e.name) + ' style" src="' + e.img + '">';
+      else if (e.img) html += '<img class="lib-img" loading="lazy" alt="AI-generated illustration of the ' + esc(e.name) + ' style" src="' + e.img + '"><div class="lib-cap">Illustration of the look only — AI-generated, not an output of this prompt.' + (e.gif ? ' Original demo GIF: ' + esc(e.gif) + ' (filename only in the source).' : '') + '</div>';
       else if (e.gif) html += '<div class="lib-gif">Demo GIF: ' + esc(e.gif) + ' — filename only in the source, no preview</div>';
       html += '<div class="lib-body"><b>' + esc(e.name) + '</b><small>' + esc(e.desc) + '</small>';
       if (e.correction) html += '<div class="lib-correction">' + esc(e.correction) + '</div>';
@@ -868,6 +990,7 @@ Claude made it.</textarea></div>
     b.addEventListener("click", function(){
       $$("#seg-kitlang button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
       b.setAttribute("aria-pressed","true"); state.kitLang = b.dataset.val;
+      setBriefLang(state.kitLang);
     });
   });
 
@@ -959,6 +1082,7 @@ Claude made it.</textarea></div>
     var lang = /\bhinglish\b/i.test(work) ? "Hinglish" : /\bhindi\b/i.test(work) ? "Hindi" : /\benglish\b/i.test(work) ? "English" : "";
     if (lang){
       state.kitLang = lang;
+      setBriefLang(lang);
       $$("#seg-kitlang button").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.val === lang ? "true" : "false"); });
       found.push("language (" + lang + ")");
     }
@@ -1007,37 +1131,60 @@ Claude made it.</textarea></div>
     });
   });
   function setOutput(out){
+    var prev = state.output;
+    if (out===prev) return;
     state.output = out;
     $("#done-output").textContent = OUTPUT_LABEL[out];
     var first = TEMPLATES.filter(function(t){ return t.output===out; })[0];
     state.template = first;
-    if (!motionAllowed()){ state.anim = null; state.motion = {}; }
-    pruneLib();
+    var dropped = pruneBlocks();
+    var kept = swapSampleBrief(prev, out);
     state.tool = TOOL_DEFAULT[out];
     renderTemplates(); renderBlocks(); renderLibrary(); renderFormats(); renderTools(); syncSummary();
+    var msgs = [];
+    if (dropped.length) msgs.push("Dropped " + dropped.join(", ") + " — doesn't fit " + OUTPUT_LABEL[out]);
+    if (kept.length) msgs.push("kept your own brief text — check it fits " + OUTPUT_LABEL[out]);
+    if (msgs.length) toast(msgs.join(" · "));
+    showBriefNote(kept, out);
+  }
+  /* Replace brief fields that still hold the previous output's sample; keep anything the user typed. */
+  function swapSampleBrief(prev, out){
+    var from = SAMPLE_BRIEFS[prev], to = SAMPLE_BRIEFS[out], kept = [];
+    Object.keys(BRIEF_FIELDS).forEach(function(k){
+      var el = $("#"+BRIEF_FIELDS[k]), v = el.value.trim();
+      if (v === from[k].trim()) el.value = to[k];
+      else if (v) kept.push(k);
+    });
+    return kept;
+  }
+  function showBriefNote(kept, out){
+    var n = $("#brief-note");
+    var names = { topic:"topic", idea:"idea", words:"on-screen words", data:"real data", cta:"call to action" };
+    if (kept.length){
+      var list = kept.map(function(k){ return names[k]; });
+      n.textContent = "You switched to " + OUTPUT_LABEL[out] + ". Kept what you typed in: " + list.join(", ") + " — check it still fits a " + OUTPUT_NOUN[out] + ". Fields still holding the sample brief now show a " + OUTPUT_NOUN[out] + " sample.";
+      n.classList.add("show");
+    } else n.classList.remove("show");
   }
 
   /* ================= TEMPLATES ================= */
   function renderTemplates(){
     var grid = $("#template-grid"); grid.innerHTML = "";
     var list = TEMPLATES.filter(function(t){ return t.output===state.output; });
-    $("#tpl-sub").textContent = "Four " + OUTPUT_LABEL[state.output].toLowerCase() + " templates. Each card's demo is made from that template's own prompt — the template's structure and timing never change, whatever blocks you add.";
+    $("#tpl-sub").textContent = "Four " + OUTPUT_NOUN[state.output] + " templates. Card previews are schematic sketches of each layout, not real outputs. A template's structure" + (state.output==="video" ? " and beat order never change, whatever blocks you add; timing scales to the duration you pick." : " never changes, whatever blocks you add.");
     list.forEach(function(t){
       var b = document.createElement("button");
       b.className = "tcard"; b.dataset.id = t.id;
       b.setAttribute("aria-pressed", t.id===tpl().id ? "true":"false");
-      b.innerHTML = '<div class="stage">'+STAGES[t.stage]+'</div><div class="card-body"><h3>'+t.name+'</h3><p>'+t.desc+'</p><div class="card-meta">'+(t.motion?'<span class="tag hot">Takes motion blocks</span>':'')+'<span class="tag">'+t.formats.join(" · ")+'</span><span class="pick">Use this</span></div></div>';
+      b.innerHTML = tplPreview(t) + '<div class="card-body"><h3>'+t.name+'</h3><p>'+t.desc+'</p><div class="card-meta">'+(t.motion?'<span class="tag hot">Takes motion blocks</span>':'')+'<span class="tag">'+t.formats.join(" · ")+'</span><span class="pick">Use this</span></div></div>';
       b.addEventListener("click", function(){
-        var wasMotion = !!tpl().motion;
         state.template = t;
-        if (!motionAllowed() && !wasMotion){ /* stays cleared */ }
-        if (!motionAllowed()){ state.anim = null; state.motion = {}; }
-        pruneLib();
-        if (FORMATS_BY_OUTPUT[state.output]===null || state.output!=="video") { /* format from template */ }
+        var dropped = pruneBlocks();
         state.format = t.formats[0];
         $$(".tcard").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.id===t.id ? "true":"false"); });
         $("#done-template").textContent = t.name;
         renderBlocks(); renderLibrary(); renderFormats(); syncSummary();
+        if (dropped.length) toast("Dropped " + dropped.join(", ") + " — doesn't fit " + t.name);
       });
       grid.appendChild(b);
     });
@@ -1048,9 +1195,9 @@ Claude made it.</textarea></div>
   function fitNote(group){
     if (group==="style") return "fits every output";
     if (group==="threed"){
-      if (state.output==="website") return "as a hero background";
+      if (state.output==="website") return tpl().hasHero ? "in the hero" : "as the section's visual";
       if (state.output==="video") return "as scenes and hooks";
-      return "as a rendered still";
+      return tpl().motion ? "as the product in motion" : "as a rendered still";
     }
     /* anim + motion */
     if (state.output==="website") return group==="anim" ? "scroll and interface motion" : "hero loops";
@@ -1084,8 +1231,9 @@ Claude made it.</textarea></div>
         b.className = "block"; b.type = "button";
         var sel = key==="style" ? state.style===it.id : key==="anim" ? state.anim===it.id : key==="threed" ? state.threed===it.id : !!state.motion[it.id];
         b.setAttribute("aria-pressed", sel ? "true":"false");
-        if (!fits) b.disabled = true;
-        b.innerHTML = (swatchFn ? '<div class="swatch '+it.sw+'"><b>'+it.name+'</b></div>' : "<b>"+it.name+"</b>") + "<small>"+it.desc+"</small>";
+        var itemFits = fits && blockFits(it);
+        if (!itemFits) b.disabled = true;
+        b.innerHTML = (swatchFn ? '<div class="swatch '+it.sw+'"><b>'+it.name+'</b></div>' : "<b>"+it.name+"</b>") + "<small>"+it.desc+"</small>" + (fits && !itemFits ? '<small class="nofit">'+whyNot(it)+'</small>' : "");
         b.addEventListener("click", function(){
           if (key==="style") state.style = (state.style===it.id ? null : it.id);
           else if (key==="anim") state.anim = (state.anim===it.id ? null : it.id);
@@ -1119,7 +1267,7 @@ Claude made it.</textarea></div>
   /* ================= BRIEF ================= */
   function renderFormats(){
     var seg = $("#seg-format"); seg.innerHTML = "";
-    var formats = state.output==="video" ? FORMATS_BY_OUTPUT.video : tpl().formats;
+    var formats = tpl().formats;
     if (formats.indexOf(state.format)===-1) state.format = formats[0];
     formats.forEach(function(f){
       var b = document.createElement("button");
@@ -1138,11 +1286,13 @@ Claude made it.</textarea></div>
     else note.classList.remove("show");
     $("#dur-field").style.display = state.output==="video" ? "" : "none";
   }
+  function setBriefLang(lang){
+    state.lang = lang;
+    $$("#seg-lang button").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.val===lang ? "true":"false"); });
+    syncSummary();
+  }
   $$("#seg-lang button").forEach(function(b){
-    b.addEventListener("click", function(){
-      $$("#seg-lang button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
-      b.setAttribute("aria-pressed","true"); state.lang = b.dataset.val; syncSummary();
-    });
+    b.addEventListener("click", function(){ setBriefLang(b.dataset.val); });
   });
   $("#brief-duration").addEventListener("change", syncSummary);
   ["brief-topic","brief-cta"].forEach(function(id){ $("#"+id).addEventListener("input", syncSummary); });
@@ -1155,7 +1305,7 @@ Claude made it.</textarea></div>
       card.disabled = !fits;
       card.setAttribute("aria-pressed", state.tool===t ? "true":"false");
       var fl = card.querySelector("[data-fitline]");
-      if (fl) fl.textContent = fits ? "Fits " + OUTPUT_LABEL[state.output] : "Doesn't build " + OUTPUT_LABEL[state.output].toLowerCase() + " — can't be picked";
+      if (fl) fl.textContent = fits ? "Fits " + OUTPUT_LABEL[state.output] : "Doesn't build " + OUTPUT_NOUN[state.output] + " — can't be picked";
     });
     $("#done-tool").textContent = TOOL_LABEL[state.tool];
   }
@@ -1202,12 +1352,20 @@ Claude made it.</textarea></div>
       cta: ph($("#brief-cta").value, "CTA — add one call to action")
     };
   }
+  function isHF(){ return state.tool==="hyperframes"; }
+  /* Language rules. Hinglish is Roman script; Devanagari only when Hindi is picked.
+     Caption rules only ever go into video packs. */
   function langBlock(){
-    if (state.lang==="English") return "Language: English throughout.";
-    var lines = ["Language: " + state.lang + ".",
-      "Set every Hindi word in Noto Sans Devanagari — it is the Devanagari-safe font for this build; do not render Hindi in a Latin-only display font.",
-      state.lang==="Hinglish" ? "Hinglish rule: Hindi spoken phrases in Devanagari, English technical terms in Latin script, exactly as a Delhi creator would type them." : "Hindi rule: full Devanagari throughout, including numbers in captions.",
-      "Captions break at phrase boundaries only — never split a word across lines, maximum two lines and seven words per caption card."];
+    var lines = [];
+    if (state.lang==="English") lines.push("Language: English throughout.");
+    else if (state.lang==="Hinglish"){
+      lines.push("Language: Hinglish, written in Roman (Latin) script, the way Indian creators actually type it, e.g. \"Yeh tool kamaal hai\". Do not use Devanagari anywhere. English technical terms and product names stay in English.");
+    } else {
+      lines.push("Language: Hindi, written in Devanagari throughout" + (state.output==="video" ? ", including numbers in captions." : "."));
+      lines.push("Set every Devanagari word in Noto Sans Devanagari; never render Hindi in a Latin-only display font.");
+    }
+    if (state.output==="video")
+      lines.push("Captions break at phrase boundaries only — never split a word across lines, maximum two lines and seven words per caption card.");
     return lines.join("\n");
   }
   function brandBlock(){
@@ -1219,25 +1377,47 @@ Claude made it.</textarea></div>
     if (k.voice) lines.push("Voice and tone: " + k.voice);
     if (k.avoid) lines.push("Words to avoid, never use them: " + k.avoid);
     if (k.image) lines.push("Image direction: " + k.image);
-    if (k.logoName) lines.push("Logo: the file \"" + k.logoName + "\" is attached — place it as supplied, never redraw or retype it.");
+    if (k.logoName){
+      if (isHF()) lines.push("Logo: the file \"assets/" + k.logoName + "\" is in this project's assets folder — use it as supplied, never redraw or retype it.");
+      else lines.push("Logo: the file \"" + k.logoName + "\" is attached — place it as supplied, never redraw or retype it.");
+    }
     return lines.join("\n");
   }
-  function blocksBlock(){
+  function styleLines(s){
+    var lines = ["DESIGN STYLE — " + s.name, s.rules];
+    if (hasMotion() && s.moves){
+      var web = state.output==="website";
+      lines.push(s.moves.replace("{Unit}", web ? "Sections" : "Scenes").replace("{unit_one}", web ? "section" : "scene"));
+    }
+    lines.push(s.palette + " Use this palette ONLY where the brand kit is silent — brand kit colours and fonts override the style's palette, always.");
+    return lines;
+  }
+  function threedRole(t3){
+    var k = outKind();
+    if (k==="website"){
+      if (t3.id==="hero-bg") return "Use it as the hero background only — no other section uses it.";
+      return tpl().hasHero ? "Use it as the product visual in the hero only — no other section uses it." : "Use it as this section's visual.";
+    }
+    if (k==="video") return "Use it in scenes and as a hook visual.";
+    if (k==="motionad") return "Use it as the product in motion.";
+    return "Render it as a still inside the layout — no motion.";
+  }
+  function threedLine(){
+    var t3 = threedObj();
+    return t3 ? "3D COMPONENT — " + t3.name + ": " + t3.desc + " " + threedRole(t3) : "";
+  }
+  /* opts.threed: "full" (default) writes the 3D instruction; "skip" leaves it out (Lovable writes it into one section only). */
+  function blocksBlock(opts){
+    opts = opts || {};
     var lines = [];
     var s = styleObj();
-    if (s){
-      lines.push("DESIGN STYLE — " + s.name);
-      lines.push(s.rules);
-      lines.push(s.palette + " Use this palette ONLY where the brand kit is silent — brand kit colours and fonts override the style's palette, always.");
-    }
+    if (s) lines = lines.concat(styleLines(s));
     var a = animObj();
     if (a) lines.push("ANIMATION — " + a.name + ": " + a.desc + " Apply it to entrances and transitions only; it does not change the template's structure or timing.");
     motionList().forEach(function(m){ lines.push("MOTION GRAPHIC — " + m.name + ": " + m.desc); });
-    var t3 = threedObj();
-    if (t3){
-      var role = state.output==="website" ? "Use it as the hero background." : state.output==="video" ? "Use it in scenes and as a hook visual." : "Use it as a rendered still inside the layout.";
-      lines.push("3D COMPONENT — " + t3.name + ": " + t3.desc + " " + role);
-    }
+    if (opts.threed!=="skip" && threedObj()) lines.push(threedLine());
+    var lookOnly = state.output==="video" ? "" :
+      "Take only the look from this prompt: its clip length, aspect ratio and demo scene don't apply here" + (isStatic() ? ", and ignore every motion instruction in it — this is a still design." : ".");
     libPicked().forEach(function(e){
       lines.push("");
       if (e.source==="Lemo-Opuscar"){
@@ -1254,6 +1434,7 @@ Claude made it.</textarea></div>
         if (e.sound) lines.push("Sound: " + e.sound);
         if (e.renderStatus) lines.push(e.renderStatus);
         lines.push("Brand kit colours and fonts override this style's palette, always.");
+        if (lookOnly) lines.push(lookOnly);
         lines.push("Prompt (verbatim):", e.prompt);
       } else if (e.source==="TurboClip"){
         lines.push("LIBRARY STYLE — " + e.name + " (" + e.packLabel + " · " + CAT_LABEL[e.cat] + ")");
@@ -1263,17 +1444,22 @@ Claude made it.</textarea></div>
         for (var i=0;i<paras.length;i++){
           if (/^Style:/.test(paras[i].trim())){ lines.push("Style paragraph (keep word for word):", paras[i].trim()); break; }
         }
+        if (lookOnly) lines.push(lookOnly);
         lines.push("Full style prompt, verbatim from the TurboClip pack — use it as the look reference for this build; the brief below supplies the subject, replacing the prompt's demo scene:", e.prompt);
       } else {
         lines.push("LIBRARY STYLE — " + e.name + " (" + e.packLabel + " · " + CAT_LABEL[e.cat] + " · by Shaan Johari, for Remotion via Claude Code or Codex)");
         if (e.suits) lines.push("Suits: " + e.suits);
         if (e.look) lines.push("The look:", e.look);
-        if (e.moves) lines.push("How it moves:", e.moves);
+        if (e.moves && hasMotion()) lines.push("How it moves:", e.moves);
         if (e.never) lines.push("Never:", e.never);
+        if (lookOnly) lines.push(lookOnly);
         lines.push("Full style prompt, verbatim from the card — paste-ready; swap its [YOUR …] placeholders for the brief below:", e.prompt);
       }
     });
     return lines.length ? lines.join("\n") : "BUILDING BLOCKS: none — run the template exactly as structured.";
+  }
+  function formatLine(){
+    return "Format: " + state.format + (state.output==="video" ? " · duration " + $("#brief-duration").value : "");
   }
   function briefBlock(){
     var b = brief();
@@ -1282,14 +1468,17 @@ Claude made it.</textarea></div>
       "Idea / angle: " + b.idea,
       "Exact on-screen words (use verbatim, do not rewrite):",
       b.words];
-    if (b.script) lines.push("Script (this is the narration / caption text — use it word for word; do not rewrite, shorten or paraphrase it):", b.script);
-    else lines.push("Script: none supplied — write it from the idea above, in the brand kit's voice, matched to the template's timing.");
+    var copyWord = state.output==="video" ? "narration / caption text" : "copy";
+    if (b.script) lines.push("Script (this is the " + copyWord + " — use it word for word; do not rewrite, shorten or paraphrase it):", b.script);
+    else lines.push(state.output==="video"
+      ? "Script: none supplied — write it from the idea above, in the brand kit's voice, matched to the template's timing."
+      : "Copy: none supplied beyond the on-screen words — write any supporting copy from the idea above, in the brand kit's voice.");
     if (b.reference) lines.push("Reference: " + b.reference + " — follow its structure, pacing and feel only. Do not copy its words, visuals, music or branding.");
     lines.push(
       "Real data (the only numbers and claims allowed anywhere in the output):",
       b.data,
       "Call to action: " + b.cta,
-      "Format: " + state.format + (state.output==="video" ? " · duration " + $("#brief-duration").value : ""),
+      formatLine(),
       langBlock(),
       "No invented content: if a number, claim or product name is not in this brief, it does not appear. Missing items stay as [BRACKETED PLACEHOLDERS].");
     return lines.join("\n");
@@ -1304,68 +1493,111 @@ Claude made it.</textarea></div>
       "Built for: " + TOOL_LABEL[state.tool]];
     return "Credits — " + parts.join(" · ") + " · Assembled by Nirmaanco Motion Studio (code-assembled prompt pack — no AI was called to write this prompt).";
   }
+  function assetItem(a){
+    if (a.note) return a.what + " — " + a.why;
+    if (isHF()) return "Put " + a.what + " in the project's assets/ folder — " + a.why;
+    return "Attach " + a.what + " — " + a.why;
+  }
   function checklist(){
     var k = kit(); var items = [];
-    if (k.logoName) items.push("Attach your logo file — \"" + k.logoName + "\" — in the tool before pasting. The prompt references it but cannot carry it.");
+    if (k.logoName){
+      if (isHF()) items.push("Put your logo file — \"" + k.logoName + "\" — in the project's assets/ folder (assets/" + k.logoName + ") before running the prompt. The prompt points Claude Code to that path.");
+      else items.push("Attach your logo file — \"" + k.logoName + "\" — in " + TOOL_LABEL[state.tool] + " before pasting. The prompt references it but cannot carry it.");
+    }
     else items.push("No logo in the brand kit — add one in step 1, or the output ships without a logo.");
-    tpl().assets.forEach(function(a){ items.push(a); });
+    tpl().assets.forEach(function(a){ items.push(assetItem(a)); });
     var scriptVal = $("#brief-script").value.trim();
     if (scriptVal){
       var wc = scriptVal.split(/\s+/).length;
       if (state.output==="video") items.push("Script length check: your pasted script is about " + wc + " words ≈ " + Math.max(5, Math.round(wc / 2.5)) + " seconds spoken — check that against your chosen duration before building.");
       else items.push("Your pasted script is in the prompt word for word — it will not be rewritten.");
     }
-    if ($("#brief-reference").value.trim()) items.push("Reference noted in the brief — if it sits behind a login or is a private link, attach a screenshot of it too; your tool may not be able to open it.");
+    if ($("#brief-reference").value.trim()) items.push("Reference noted in the brief — if it sits behind a login or is a private link, " + (isHF() ? "save a screenshot of it into assets/ too" : "attach a screenshot of it too") + "; your tool may not be able to open it.");
     items.push("Fonts need no files: " + k.fontHead + " and " + k.fontBody + " are Google Fonts, named in the prompt.");
     if (!$("#brief-data").value.trim()) items.push("Your brief has no real data yet — the prompt leaves [REAL DATA] placeholders. Have the true numbers ready to swap in.");
     if (state.output==="website") items.push("If matching an existing site matters, attach a screenshot of it — layout prompts can't guess your current design.");
     return items;
   }
+  function beatSummary(b){ return b.map(function(x){ return x.from + "–" + x.to + "s"; }).join(", "); }
   function fixes(){
-    var list = [];
+    var list = [], k = kit(), t = tpl(), b = tplBeats();
     list.push({ title:"Text overflows or gets cut off", text:"\"The on-screen text overflows its frame. Reduce the headline to the exact words in the brief, drop the font size one step, and keep a 5% safe margin on all sides. Do not change the layout or colours.\"" });
-    if (state.output==="video" || animObj() || motionList().length)
-      list.push({ title:"Motion feels too slow (or too fast)", text:"\"The motion pacing is off. Keep the same scenes and timing structure, but tighten every transition by 30%: entrances complete within 400ms and nothing eases for longer than 600ms. Do not add new effects.\"" });
-    list.push({ title:"Colours or fonts drifted off-brand", text:"\"You drifted from the brand kit. Reset all colours to primary " + kit().primary + ", accent " + kit().accent + ", background " + kit().bg + ", text " + kit().text + ", and all type to " + kit().fontHead + " / " + kit().fontBody + ". The brand kit overrides the design style — reapply it exactly.\"" });
-    if (state.lang!=="English")
-      list.push({ title:"Captions break mid-word", text:"\"Captions are breaking in the wrong places. Re-break them at phrase boundaries only, maximum two lines and seven words per card, and set every Hindi word in Noto Sans Devanagari.\"" });
-    return list.slice(0,3);
+    if (hasMotion() && (state.output==="video" || animObj() || motionList().length)){
+      var txt;
+      if (b){
+        txt = "The motion feels too slow. Keep every beat at its exact time (" + beatSummary(b) + ") — do not add, drop, reorder or retime any beat. Inside each beat, make element entrances and transitions up to 30% faster, so they finish sooner and the frame holds longer.";
+        if (/camera/i.test(t.style || "")) txt += " Keep the slow, confident camera moves the template asks for — speed up element entrances and transitions only, never the camera.";
+        txt += " Do not add new effects.";
+      } else {
+        txt = "The motion feels too slow. Make entrances and transitions up to 30% faster: entrances complete within 400ms and nothing eases for longer than 600ms. Keep the layout, structure" + (t.motion ? " and the 0–1s / 1–4s / 4–5s beats" : "") + " exactly as they are. Do not add new effects.";
+      }
+      list.push({ title:"Motion feels too slow", text:"\"" + txt + "\"" });
+    }
+    list.push({ title:"Colours or fonts drifted off-brand", text:"\"You drifted from the brand kit. Reset all colours to primary " + k.primary + ", accent " + k.accent + ", background " + k.bg + ", text " + k.text + ", and all type to " + k.fontHead + " / " + k.fontBody + ". The brand kit overrides the design style — reapply it exactly.\"" });
+    if (state.output==="video"){
+      var cap = "Captions are breaking in the wrong places. Re-break them at phrase boundaries only, maximum two lines and seven words per card.";
+      if (state.lang==="Hindi") cap += " Set every Hindi word in Noto Sans Devanagari.";
+      if (state.lang==="Hinglish") cap += " Keep all Hinglish in Roman script — no Devanagari.";
+      list.push({ title:"Captions break mid-word", text:"\"" + cap + "\"" });
+    } else if (state.lang==="Hinglish"){
+      list.push({ title:"Hinglish came out in Devanagari", text:"\"Rewrite every Hinglish line in Roman script, the way people type it on Instagram and WhatsApp — 'Yeh tool kamaal hai', not Devanagari. Change only the script, not the words. The brief's exact on-screen words stay exactly as written.\"" });
+    } else if (state.lang==="Hindi"){
+      list.push({ title:"Hindi text renders in the wrong font", text:"\"Some Hindi text is rendering in a Latin-only font. Set every Devanagari word in Noto Sans Devanagari. Do not change the words, layout or colours.\"" });
+    }
+    return list;
   }
 
+  function canvasSize(){
+    return state.format.indexOf("16:9")===0 ? "1920×1080" : state.format.indexOf("1:1")===0 ? "1080×1080" : "1080×1920";
+  }
   function mainPrompts(){
     var t = tpl(), k = kit();
     var head = "NIRMAANCO MOTION STUDIO — PROMPT FOR " + TOOL_LABEL[state.tool].toUpperCase();
-    var tplBlock = "TEMPLATE — " + t.name + " (" + OUTPUT_LABEL[state.output] + ")\n" + t.structure;
+    var tplBlock = "TEMPLATE — " + t.name + " (" + OUTPUT_LABEL[state.output] + ")\n" + tplStructure();
     if (state.tool==="claudedesign"){
       return [{ title:"Main prompt — paste into Claude Design", text:
         [head, "", brandBlock(), "", tplBlock, "", blocksBlock(), "", briefBlock(), "",
-         "DELIVERABLE: one finished " + OUTPUT_LABEL[state.output].toLowerCase() + " design in the format above, production-ready. Follow the order of authority: brand kit first, template structure second, design style third. If anything conflicts, the higher item wins."].join("\n") }];
+         "DELIVERABLE: one finished " + (isStatic() ? "static " : "") + OUTPUT_NOUN[state.output] + " design in the format above, production-ready. Follow the order of authority: brand kit first, template structure second, design style third. If anything conflicts, the higher item wins."].join("\n") }];
     }
     if (state.tool==="hyperframes"){
-      var dur = $("#brief-duration").value;
-      var secs = parseInt(dur,10) || 30;
+      var secs = durSecs(), beats = tplBeats() || [];
+      var scenes = beats.map(function(x, i){
+        return "   Scene " + (i+1) + ": frames " + (x.from*30) + "–" + (x.to*30 - 1) + " (" + x.from + "–" + x.to + "s) — " + x.what;
+      });
       return [{ title:"Main prompt — paste into Claude Code (HyperFrames project)", text:
         [head, "", brandBlock(), "", tplBlock, "", blocksBlock(), "", briefBlock(), "",
          "BUILD INSTRUCTIONS — HyperFrames:",
-         "1. Build this as a HyperFrames composition in HTML/CSS/JS, one scene per timing beat in the template.",
-         "2. Canvas: " + (state.format.indexOf("16:9")===0 ? "1920×1080" : state.format.indexOf("1:1")===0 ? "1080×1080" : "1080×1920") + " at 30fps. Total duration " + dur + " = " + (secs*30) + " frames.",
+         "1. Build this as a HyperFrames composition in HTML/CSS/JS, one scene per beat:"].concat(scenes, [
+         "2. Canvas: " + canvasSize() + " at 30fps. Total duration " + secs + " seconds = " + (secs*30) + " frames; the scene frame ranges above add up to exactly that.",
          "3. Word-by-word captions synced to the scene timing; leave the audio track empty — trending audio is added in-app after render.",
-         "4. Render to MP4 (H.264) with the HyperFrames render command and report the output file path when done.",
-         "Order of authority: brand kit first, template timing second (never retime the template), design style third."].join("\n") }];
+         "4. Product images and the logo are in the project's assets/ folder; reference them from there.",
+         "5. Render to MP4 (H.264) with the HyperFrames render command and report the output file path when done.",
+         "Order of authority: brand kit first, template beats second (keep the beat times above; do not add, drop or reorder beats), design style third."]).join("\n") }];
     }
-    /* Lovable — split by section */
-    var sections;
-    if (tpl().id==="landing-page") sections = ["Hero section","Social proof strip","Feature showcase","How it works (3 steps)","Pricing","FAQ","Final CTA + footer"];
-    else if (tpl().id==="pricing-section") sections = ["Section heading + tier grid","Recommended tier highlight + note"];
-    else if (tpl().id==="feature-showcase") sections = ["Section heading + feature grid","Flagship feature wide cell + closing link"];
-    else sections = ["Hero section (complete, as structured)"];
+    /* Lovable — one setup prompt holding everything project-wide, then one short prompt per section. */
+    var sections = t.sections || [{ name:t.name, spec:t.structure }];
+    var t3 = threedObj();
+    var t3Index = -1;
+    if (t3){
+      sections.forEach(function(sec, i){ if (t3Index===-1 && sec.hero) t3Index = i; });
+      if (t3Index===-1) t3Index = 0;
+    }
+    var setupBlocks = blocksBlock({ threed:"skip" });
+    if (t3){
+      var t3Note = "3D COMPONENT — " + t3.name + ": used only in section " + (t3Index+1) + " (" + sections[t3Index].name + "). Its full instruction comes with that section's prompt. No other section uses 3D.";
+      setupBlocks = setupBlocks.indexOf("BUILDING BLOCKS: none")===0 ? t3Note : setupBlocks + "\n" + t3Note;
+    }
     var out = [{ title:"Lovable — setup prompt, paste this first", text:
-      [head, "", brandBlock(), "", briefBlock(), "",
-       "PROJECT SETUP: a " + OUTPUT_LABEL[state.output].toLowerCase() + " build for " + (k.name || "the brand") + ". Apply the brand kit as the project's design tokens before building anything. You will receive one prompt per section, in order — build each exactly as specified and do not redesign earlier sections. " + (styleObj() ? "Design style: " + styleObj().name + " — " + styleObj().rules : "")].join("\n") }];
+      [head, "", brandBlock(), "", "PAGE PLAN — " + t.name + "\n" + t.structure +
+         "\nYou will receive " + sections.length + " section prompt" + (sections.length>1 ? "s" : "") + ", in this order: " + sections.map(function(s, i){ return (i+1) + ". " + s.name; }).join(" · ") + ".",
+       "", "BUILDING BLOCKS (project-wide — apply to every section)\n" + setupBlocks, "", briefBlock(), "",
+       "PROJECT SETUP: a " + OUTPUT_NOUN[state.output] + " build for " + (k.name || "the brand") + ". Apply the brand kit as the project's design tokens before building anything. The brief, language rules and building blocks above apply to every section — section prompts will not repeat them. Build each section exactly as specified and do not redesign earlier sections."].join("\n") }];
     sections.forEach(function(sec, i){
-      out.push({ title:"Lovable — section " + (i+1) + " of " + sections.length + ": " + sec, text:
-        ["SECTION PROMPT " + (i+1) + " — " + sec.toUpperCase(), "", tplBlock, "", blocksBlock(), "",
-         "Build only this section now: " + sec + ". Use the exact on-screen words and real data from the setup prompt's brief. Keep the brand kit's colours and fonts — they override the design style. Format: " + state.format + ". " + langBlock()].join("\n") });
+      var lines = ["SECTION PROMPT " + (i+1) + " OF " + sections.length + " — " + sec.name.toUpperCase(), "", sec.spec, ""];
+      if (t3 && i===t3Index) lines.push(threedLine(), "");
+      lines.push("Build only this section now. Use the brand kit, brief, language rules and building blocks from the setup prompt — they still apply. Do not change earlier sections." +
+        (t3 && i!==t3Index ? " No 3D in this section." : ""));
+      out.push({ title:"Lovable — section " + (i+1) + " of " + sections.length + ": " + sec.name, text: lines.join("\n") });
     });
     return out;
   }
@@ -1456,7 +1688,7 @@ Claude made it.</textarea></div>
     picks.forEach(function(id){
       var t = TEMPLATES.filter(function(x){ return x.id===id; })[0];
       var d = document.createElement("div"); d.className = "gal";
-      d.innerHTML = '<div class="stage">'+STAGES[t.stage]+'</div><div class="gal-body"><b>'+t.name+' · '+OUTPUT_LABEL[t.output]+'</b><span>'+t.desc+'</span></div>';
+      d.innerHTML = tplPreview(t) + '<div class="gal-body"><b>'+t.name+' · '+OUTPUT_LABEL[t.output]+'</b><span>'+t.desc+'</span></div>';
       g.appendChild(d);
     });
   })();
