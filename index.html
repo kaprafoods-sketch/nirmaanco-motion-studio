@@ -111,7 +111,8 @@
   .field textarea.tall{min-height:120px}
 
   /* OUTPUT CARDS */
-  .out-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .out-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+  @media(max-width:960px){.out-grid{grid-template-columns:1fr 1fr}}
   @media(max-width:640px){.out-grid{grid-template-columns:1fr}}
   .outcard{border:2px solid var(--line);background:var(--surface2);border-radius:16px;padding:16px;text-align:left;cursor:pointer;width:100%;color:var(--text)}
   .outcard:hover{border-color:var(--muted2)}
@@ -200,7 +201,8 @@
   .lib-slug{font-family:"JetBrains Mono",monospace;font-size:11px}
 
   /* TOOL CARDS */
-  .tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+  @media(max-width:960px){.tool-grid{grid-template-columns:1fr 1fr}}
   @media(max-width:640px){.tool-grid{grid-template-columns:1fr}}
   .tool{border:2px solid var(--line);background:var(--surface2);border-radius:16px;padding:16px;text-align:left;cursor:pointer;width:100%;color:var(--text)}
   .tool:hover{border-color:var(--muted2)}
@@ -274,6 +276,64 @@
   .next p{margin:0;color:var(--muted);font-size:13px;line-height:1.5;font-weight:600}
   .next .soon{font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--ember)}
   footer{margin-top:26px;color:var(--muted);font-size:13px;font-weight:600;line-height:1.6;text-align:center}
+  /* CARTOON SHORTS (front door + flow) */
+  .cartoon-hero{background:var(--ink);color:#F5F1E8;border-radius:22px;padding:26px;margin-top:22px;box-shadow:var(--shadow)}
+  @media(prefers-color-scheme:dark){.cartoon-hero{background:#1B1B1A;border:1px solid var(--line)}}
+  .cartoon-hero h2{font-family:"Archivo",sans-serif;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;margin:0 0 6px;line-height:1.05}
+  .cartoon-hero h2 em{font-style:normal;color:var(--amber)}
+  .cartoon-hero p{margin:0 0 16px;color:#B9B3A7;font-size:14.5px;font-weight:600;line-height:1.55;max-width:720px}
+  .cartoon-qrow{display:flex;gap:10px;flex-wrap:wrap}
+  .cartoon-qrow input[type="text"]{flex:1;min-width:240px;border:1px solid rgba(255,255,255,.25);background:#fff;color:#111;border-radius:11px;padding:12px 14px;font-weight:700;min-height:52px}
+  .cartoon-qrow .btn{min-height:52px;font-size:16px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .chips button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#F5F1E8;border-radius:999px;padding:0 13px;min-height:36px;font-weight:700;font-size:12.5px;cursor:pointer;text-align:left}
+  .chips button:hover{border-color:var(--amber);color:var(--amber)}
+  .chips .chip-label{width:100%;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B9B3A7}
+  .cartoon-note{font-size:12.5px;color:#B9B3A7;font-weight:600;margin-top:12px;line-height:1.5}
+  .factbox{border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:12px;padding:13px 15px;background:var(--surface2);margin-top:14px;font-size:14px;line-height:1.6;font-weight:600}
+  .factbox b{font-family:"Archivo",sans-serif}
+  .factbox ul{margin:8px 0 0;padding-left:18px}
+  .factbox li{margin:3px 0}
+  .factbox .unverified{color:var(--warn);font-weight:800}
+  .beat{border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px;background:var(--surface2)}
+  .beat-head{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .beat-head b{font-family:"Archivo",sans-serif;font-size:14.5px}
+  .beat-head .beat-time{font-size:12px;font-weight:800;color:var(--ember)}
+  .beat-head .beat-cam{font-size:12px;color:var(--muted);font-weight:600}
+  .beat .hint{font-size:12px;color:var(--muted);font-weight:600;margin:4px 0 8px;line-height:1.45}
+  .beat textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:11px;padding:10px 12px;font-weight:600;min-height:56px;resize:vertical}
+  .wordmeter{margin-top:12px;font-size:13.5px;font-weight:800}
+  .wordmeter.ok{color:var(--good)}
+  .wordmeter.warn{color:var(--warn)}
+  .cast-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  @media(max-width:640px){.cast-grid{grid-template-columns:1fr}}
+  .cast-group label{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .swatches{display:flex;gap:8px;flex-wrap:wrap}
+  .swatches button{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);cursor:pointer;padding:0}
+  .swatches button[aria-pressed="true"]{border-color:var(--ember);box-shadow:0 0 0 2px color-mix(in srgb,var(--ember) 35%, transparent)}
+  .cast-group input[type="range"]{width:100%;accent-color:var(--ember)}
+  .range-val{font-size:12.5px;font-weight:800;color:var(--muted)}
+  .look-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px;max-height:520px;overflow:auto;padding:2px}
+  @media(max-width:560px){.look-grid{grid-template-columns:1fr}}
+  .lookcard{border:2px solid var(--line);border-radius:14px;padding:0;background:var(--surface);cursor:pointer;text-align:left;width:100%;color:var(--text);overflow:hidden}
+  .lookcard:hover{border-color:var(--muted2)}
+  .lookcard[aria-pressed="true"]{border-color:var(--ember)}
+  .lookcard img{width:100%;height:110px;object-fit:cover;display:block;background:#111}
+  .lookcard .lib-body small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .motion-beat{border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px;background:var(--surface2)}
+  .motion-beat b{font-family:"Archivo",sans-serif;font-size:14.5px}
+  .motion-opt{border:2px solid var(--line);border-radius:11px;padding:10px 12px;margin-top:8px;background:var(--surface);cursor:pointer;text-align:left;width:100%;color:var(--text);font-size:13px;font-weight:600;line-height:1.5}
+  .motion-opt[aria-pressed="true"]{border-color:var(--ember)}
+  .motion-opt small{display:block;color:var(--muted);font-weight:700;font-size:11.5px;margin-top:3px}
+  .preview-wrap{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;align-items:flex-start}
+  .preview-col{flex:0 0 auto}
+  .preview-col canvas{width:270px;max-width:72vw;height:auto;border-radius:18px;border:1px solid var(--line);display:block;background:#111}
+  .preview-controls{flex:1;min-width:220px}
+  .preview-controls .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .preview-controls input[type="range"]{width:100%;accent-color:var(--ember)}
+  .standin{font-size:12.5px;font-weight:800;color:var(--warn);background:var(--warn-bg);border-radius:9px;padding:8px 10px;line-height:1.5;margin-top:10px}
+  .loading-note{border:1px dashed var(--muted2);border-radius:12px;padding:12px 14px;background:var(--surface2);font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.55;margin-top:12px}
+  #step-blocks.cartoon-mode .lib-head,#step-blocks.cartoon-mode .lib-controls,#step-blocks.cartoon-mode #lib-count,#step-blocks.cartoon-mode #lib-grid{display:none}
   .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:800;font-size:14px;z-index:50;transition:transform .3s ease,opacity .3s ease,visibility .3s;box-shadow:0 14px 34px rgba(0,0,0,.3);opacity:0;visibility:hidden}
   @media(prefers-color-scheme:dark){.toast{background:#F4F1EA;color:#111}}
   .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
@@ -296,6 +356,18 @@
       <div class="stat"><b>3</b><span>Tool adapters</span></div>
     </div>
   </header>
+
+  <!-- CARTOON SHORTS — front door -->
+  <section class="cartoon-hero" id="cartoon-hero">
+    <h2>Make a <em>Cartoon Short</em></h2>
+    <p>Ask one question. Get a 5-beat, 19-second cartoon story — check the fact first, pick a look, preview it flat, then take the full prompt pack to the Claude Code cartoon kit, which renders the real MP4 on your computer.</p>
+    <div class="cartoon-qrow">
+      <input type="text" id="cartoon-q-hero" value="Why do many Indian trains have a big X on the last coach?" aria-label="Your question for the cartoon short" />
+      <button class="btn" id="cartoon-make" type="button">Make my Short →</button>
+    </div>
+    <div class="chips" id="cartoon-chips"><span class="chip-label">Try one:</span></div>
+    <p class="cartoon-note">This studio is a prompt generator — it renders nothing itself. The 9:16 preview below is a flat 2D stand-in, not the finished video.</p>
+  </section>
 
   <div class="feedback return" id="return-banner" hidden></div>
 
@@ -402,8 +474,117 @@
             <span class="mark" style="background:#FFB020;color:#111">AD</span>
             <b>Creative</b><small>Static ads, posts and carousels — plus a motion ad format for animated creatives.</small>
           </button>
+          <button class="outcard" data-output="cartoon" aria-pressed="false">
+            <span class="mark" style="background:#FF3300">★</span>
+            <b>Cartoon Short</b><small>One question → a 5-beat, 19-second cartoon story with a look, motion and a pack for the cartoon kit.</small>
+          </button>
         </div>
       </section>
+
+      <!-- CARTOON FLOW (shown when output = Cartoon Short) -->
+      <div id="cartoon-flow" hidden>
+
+        <!-- STEP 0 : FACT CHECK -->
+        <section class="panel" id="cartoon-fact">
+          <div class="panel-head">
+            <div class="stepnum">0</div>
+            <div><h2>Check the fact first</h2><p>One question in, one checked answer out — before any story is written. If the question isn't one of the checked topics, the story still works, but the fact box says so plainly.</p></div>
+          </div>
+          <div class="field full">
+            <label for="cartoon-q">Your question</label>
+            <input type="text" id="cartoon-q" value="Why do many Indian trains have a big X on the last coach?" />
+            <p class="hint">Pick a starter below, or type your own question and tap “Make my Short”.</p>
+          </div>
+          <div class="chips" id="cartoon-chips-flow"><span class="chip-label">Starter questions:</span></div>
+          <div class="factbox" id="cartoon-factbox" role="status"></div>
+        </section>
+
+        <!-- STORY PLANNER -->
+        <section class="panel" id="cartoon-story">
+          <div class="panel-head">
+            <div class="stepnum">✎</div>
+            <div><h2>Story planner — 5 beats, 19 seconds</h2><p>Edit any beat in your own words. The exported pack uses exactly what you write here, word for word.</p></div>
+          </div>
+          <div id="cartoon-beats"></div>
+          <p class="wordmeter" id="cartoon-wordmeter" role="status"></p>
+        </section>
+
+        <!-- CAST & STAGE -->
+        <section class="panel" id="cartoon-cast">
+          <div class="panel-head">
+            <div class="stepnum">◉</div>
+            <div><h2>Cast &amp; stage</h2><p>Bholu, the curious guard, and the world around him. Your saved brand kit sets the outfit and scene colours by default — change anything here.</p></div>
+          </div>
+          <div class="cast-grid">
+            <div class="cast-group"><label>Skin tone</label><div class="swatches" id="cast-skins"></div></div>
+            <div class="cast-group"><label>Hat / hair</label><div class="seg" id="cast-hats"></div></div>
+            <div class="cast-group"><label>Outfit colour</label><div class="swatches" id="cast-outfits"></div></div>
+            <div class="cast-group"><label>Face</label><div class="seg" id="cast-face"></div></div>
+            <div class="cast-group"><label>Sidekick</label><div class="seg" id="cast-sidekicks"></div></div>
+            <div class="cast-group"><label>Mood</label><div class="seg" id="cast-moods"></div></div>
+            <div class="cast-group"><label>Place</label><div class="seg" id="cast-places"></div></div>
+            <div class="cast-group"><label>Key-object size <span class="range-val" id="cast-keysize-val">1.0×</span></label><input type="range" id="cast-keysize" min="0.7" max="1.6" step="0.1" value="1.0" /><p class="hint">How big the key object (the X, the cooker, the firefly…) appears in the scene.</p></div>
+          </div>
+          <p class="kit-note" id="cartoon-kit-note" style="margin-top:14px"></p>
+        </section>
+
+        <!-- CARTOON LOOK -->
+        <section class="panel" id="cartoon-look">
+          <div class="panel-head">
+            <div class="stepnum">▦</div>
+            <div><h2>Cartoon look</h2><p>Pick one of the 124 library styles as the cartoon's look. Its prompt goes into your pack word for word — never rewritten.</p></div>
+          </div>
+          <div class="lib-controls" style="grid-template-columns:2fr 1fr">
+            <input type="search" id="look-search" placeholder="Search looks — try &quot;clay&quot;, &quot;pixel&quot;, &quot;cartoon&quot;…" aria-label="Search cartoon looks" />
+            <select id="look-pack" aria-label="Filter looks by pack or source"></select>
+          </div>
+          <p class="lib-count" id="look-count" role="status"></p>
+          <div class="look-grid" id="look-grid"></div>
+        </section>
+
+        <!-- PER-BEAT MOTION -->
+        <section class="panel" id="cartoon-motion">
+          <div class="panel-head">
+            <div class="stepnum">↝</div>
+            <div><h2>Motion, beat by beat</h2><p>One suggested motion prompt per beat, plus a runner-up — both from the prompt library, used verbatim with only the topic, words, colours and numbers swapped.</p></div>
+          </div>
+          <div id="cartoon-motion-list"></div>
+        </section>
+
+        <!-- 9:16 PREVIEW -->
+        <section class="panel" id="cartoon-preview-panel">
+          <div class="panel-head">
+            <div class="stepnum">▶</div>
+            <div><h2>9:16 preview</h2><p>Watch the story play as a flat 2D sketch with captions, two words at a time. Silent — sound is added after the real render.</p></div>
+          </div>
+          <p class="standin">Flat 2D preview — a stand-in for the kit's render, not the finished video. The real MP4 is rendered by the Claude Code cartoon kit on your computer.</p>
+          <div class="preview-wrap">
+            <div class="preview-col"><canvas id="cartoon-canvas" width="720" height="1280" aria-label="Flat 2D stand-in preview of the cartoon short"></canvas></div>
+            <div class="preview-controls">
+              <div class="row">
+                <button class="btn" id="preview-play" type="button">Play</button>
+                <button class="btn secondary" id="preview-restart" type="button">Restart</button>
+              </div>
+              <div class="row" style="margin-top:12px">
+                <label for="preview-scrub" style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Scrub — <span id="preview-time">0.0s / 19s</span></label>
+                <input type="range" id="preview-scrub" min="0" max="19" step="0.1" value="0" />
+              </div>
+              <div class="row" id="preview-jumps"></div>
+              <p class="kit-note" id="preview-beat-label" style="margin-top:12px">Opening · 0–3s</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- BUILD TOOL -->
+        <section class="panel" id="cartoon-build">
+          <div class="panel-head">
+            <div class="stepnum">⬢</div>
+            <div><h2>Build it — the cartoon kit</h2><p>The pack hands your story, look and motion to the kit, which renders the real MP4 on your computer. This studio never renders the video itself.</p></div>
+          </div>
+          <div id="cartoon-buildtools"></div>
+        </section>
+
+      </div>
 
       <!-- STEP 3 : TEMPLATE -->
       <section class="panel" id="step-template">
@@ -498,6 +679,11 @@ Claude made it.</textarea></div>
             <b>Lovable</b><small>Full website builds. The prompt is split into one prompt per section, pasted in order.</small>
             <span class="fitline" data-fitline></span>
           </button>
+          <button class="tool" data-tool="cartoonkit" aria-pressed="false">
+            <span class="mark" style="background:#FF3300">★</span>
+            <b>Claude Code cartoon kit</b><small>Cartoon Shorts in code — runs <b>/cartoon-shorts &lt;question&gt;</b> and renders the MP4 on your computer.</small>
+            <span class="fitline" data-fitline></span>
+          </button>
         </div>
       </section>
 
@@ -520,6 +706,8 @@ Claude made it.</textarea></div>
         <div class="out-actions">
           <button class="btn" id="copy-pack" type="button">Copy full pack</button>
           <button class="btn secondary" id="download-pack" type="button">Download pack (.md)</button>
+          <button class="btn secondary" id="download-story" type="button" hidden>Download STORY.md</button>
+          <button class="btn secondary" id="download-film" type="button" hidden>Download film.js starter</button>
           <button class="btn secondary" id="regen-pack" type="button">Rebuild pack</button>
         </div>
         <div class="feedback" id="feedback" hidden></div>
@@ -578,6 +766,9 @@ Claude made it.</textarea></div>
 <div class="toast" id="toast">Copied ✓</div>
 
 <script src="assets/library-data.js"></script>
+<script src="assets/cartoon-data.js"></script>
+<script src="assets/cartoon-looks.js"></script>
+<script src="assets/cartoon-sources.js"></script>
 <script>
 (function(){
   "use strict";
@@ -719,7 +910,13 @@ Claude made it.</textarea></div>
     { id:"social-post", output:"creative", name:"Social Post 1:1", formats:["1:1 square"], motion:false,
       desc:"A square post graphic — quote, stat or announcement — designed to be saved and shared, not scrolled past.",
       structure:"Layout: one statement set large in the centre third → one supporting line → brand mark and handle in the footer band. Designed at arm's length: if it can't be read in one second, it fails.",
-      assets:[] }
+      assets:[] },
+    /* Cartoon Short */
+    { id:"cartoon-short", output:"cartoon", name:"Cartoon Short — 5-beat 19s", formats:["9:16 vertical"],
+      desc:"One question, one curious guard, one answer — a 5-beat, 19-second cartoon (35–60 words) with a flat 2D preview and a pack for the Claude Code cartoon kit.",
+      structure:"Timing for a 19-second film (570 frames at 30fps). Five beats, fixed order: 0–3s Opening · 3–8s Build · 8–11s Reaction · 11–16s Answer · 16–19s End. The story text in the cartoon flow is used word for word.",
+      sections:[{ name:"Cartoon Short — 5-beat 19s", spec:"Five beats in fixed order: Opening 0–3s, Build 3–8s, Reaction 8–11s, Answer 11–16s, End 16–19s. 9:16 vertical, 720×1280, 30fps. Story text word for word from the cartoon flow." }],
+      assets:[{ what:"the cartoon pack's STORY.md and film.js starter", why:"the kit builds the film from them." }] }
   ];
 
   /* Sample brief per output. On an output switch, any field still holding a sample is swapped for the
@@ -742,7 +939,13 @@ Claude made it.</textarea></div>
       idea:"One claim, shown not told: a single brand kit turns into prompts for the site, the reel and the ad.",
       words:"One brand kit. Every format.",
       data:"12 templates · 3 build tools · no API key needed",
-      cta:"Make your first prompt pack" }
+      cta:"Make your first prompt pack" },
+    cartoon: {
+      topic:"Why do many Indian trains have a big X on the last coach?",
+      idea:"Bholu the curious guard spots the big X on the last coach and asks what it means.",
+      words:"X means all aboard, all safe!",
+      data:"5 beats · 19 seconds · 35–60 words · 9:16 vertical",
+      cta:"Follow @nirmaanco for one AI tool every day" }
   };
   var BRIEF_FIELDS = { topic:"brief-topic", idea:"brief-idea", words:"brief-words", data:"brief-data", cta:"brief-cta" };
 
@@ -786,11 +989,11 @@ Claude made it.</textarea></div>
   ];
   var FIT_LABEL = { website:"Website UI", video:"Video", motionad:"Motion Ad", static:"static creatives" };
 
-  var OUTPUT_LABEL = { website:"Website UI", video:"Video", creative:"Creative" };
-  var OUTPUT_NOUN = { website:"website", video:"video", creative:"creative" };
-  var TOOL_LABEL = { claudedesign:"Claude Design", hyperframes:"Claude Code + HyperFrames", lovable:"Lovable" };
-  var TOOL_FIT = { claudedesign:["website","creative"], hyperframes:["video"], lovable:["website"] };
-  var TOOL_DEFAULT = { website:"claudedesign", video:"hyperframes", creative:"claudedesign" };
+  var OUTPUT_LABEL = { website:"Website UI", video:"Video", creative:"Creative", cartoon:"Cartoon Short" };
+  var OUTPUT_NOUN = { website:"website", video:"video", creative:"creative", cartoon:"cartoon short" };
+  var TOOL_LABEL = { claudedesign:"Claude Design", hyperframes:"Claude Code + HyperFrames", lovable:"Lovable", cartoonkit:"Claude Code cartoon kit" };
+  var TOOL_FIT = { claudedesign:["website","creative"], hyperframes:["video"], lovable:["website"], cartoonkit:["cartoon"] };
+  var TOOL_DEFAULT = { website:"claudedesign", video:"hyperframes", creative:"claudedesign", cartoon:"cartoonkit" };
 
   /* ================= STATE ================= */
   var state = {
@@ -1230,7 +1433,7 @@ Claude made it.</textarea></div>
     var dropped = pruneBlocks();
     var kept = swapSampleBrief(prev, out);
     state.tool = TOOL_DEFAULT[out];
-    renderTemplates(); renderBlocks(); renderLibrary(); renderFormats(); renderTools(); syncSummary();
+    renderTemplates(); renderBlocks(); renderLibrary(); renderFormats(); renderTools(); syncSummary(); syncCartoonMode();
     var msgs = [];
     if (dropped.length) msgs.push("Dropped " + dropped.join(", ") + " — doesn't fit " + OUTPUT_LABEL[out]);
     if (kept.length) msgs.push("kept your own brief text — check it fits " + OUTPUT_LABEL[out]);
@@ -1261,7 +1464,9 @@ Claude made it.</textarea></div>
   function renderTemplates(){
     var grid = $("#template-grid"); grid.innerHTML = "";
     var list = TEMPLATES.filter(function(t){ return t.output===state.output; });
-    $("#tpl-sub").textContent = "Four " + OUTPUT_NOUN[state.output] + " templates. A card shows a demo only when it is a real output of that template's exact pack. A template's structure" + (state.output==="video" ? " and beat order never change, whatever blocks you add; timing scales to the duration you pick." : " never changes, whatever blocks you add.");
+    $("#tpl-sub").textContent = state.output==="cartoon"
+      ? "One cartoon template — the 5-beat, 19-second Cartoon Short. The story comes from the cartoon flow above, not from the brief."
+      : "Four " + OUTPUT_NOUN[state.output] + " templates. A card shows a demo only when it is a real output of that template's exact pack. A template's structure" + (state.output==="video" ? " and beat order never change, whatever blocks you add; timing scales to the duration you pick." : " never changes, whatever blocks you add.");
     list.forEach(function(t){
       var b = document.createElement("button");
       b.className = "tcard"; b.dataset.id = t.id;
@@ -1296,6 +1501,17 @@ Claude made it.</textarea></div>
   }
   function renderBlocks(){
     var wrap = $("#blocks-wrap"); wrap.innerHTML = "";
+    if (state.output === "cartoon"){
+      var note = document.createElement("div");
+      note.className = "loading-note";
+      note.textContent = "For a Cartoon Short, the building blocks live in the cartoon flow above: pick a Cartoon look (one of the 124 library styles) and a motion prompt per beat. The style library below is hidden here because the look picker replaces it.";
+      wrap.appendChild(note);
+      var d = $("#done-blocks");
+      var lk = cartoonLookObj();
+      if (lk){ d.textContent = "Look: " + lk.name; d.classList.add("show"); }
+      else { d.textContent = "Pick a look in the cartoon flow"; d.classList.add("show"); }
+      return;
+    }
     var allowed = motionAllowed();
 
     function group(title, key, items, mode, swatchFn){
@@ -1343,6 +1559,13 @@ Claude made it.</textarea></div>
     updateBlocksDone();
   }
   function updateBlocksDone(){
+    var d = $("#done-blocks");
+    if (state.output === "cartoon"){
+      var lk = cartoonLookObj();
+      if (lk){ d.textContent = "Look: " + lk.name; d.classList.add("show"); }
+      else { d.textContent = "Pick a look in the cartoon flow"; d.classList.add("show"); }
+      return;
+    }
     var parts = [];
     if (styleObj()) parts.push(styleObj().name);
     if (animObj()) parts.push(animObj().name);
@@ -1426,6 +1649,16 @@ Claude made it.</textarea></div>
     $("#sum-format").textContent = state.format + (state.output==="video" ? " · " + $("#brief-duration").value : "");
     $("#sum-lang").textContent = state.lang;
     $("#sum-tool").textContent = TOOL_LABEL[state.tool];
+    if (state.output === "cartoon"){
+      var lk = cartoonLookObj();
+      $("#sum-format").textContent = "9:16 · 19 seconds";
+      setRow("sum-style", lk ? lk.name : "");
+      setRow("sum-anim", "");
+      var motionPicks = Object.keys(cartoon.motion).filter(function(b){ return cartoon.motion[b]; }).length;
+      setRow("sum-motion", motionPicks ? motionPicks + " beats" : "");
+      setRow("sum-3d", "");
+      setRow("sum-lib", lk ? lk.name : "");
+    }
     updateBlocksDone();
   }
 
@@ -1724,6 +1957,7 @@ Claude made it.</textarea></div>
 
   var lastPack = null;
   function renderPack(){
+    if (state.output === "cartoon"){ renderCartoonPack(); return; }
     var p = buildPack(); lastPack = p;
     var cl = $("#pack-checklist"); cl.innerHTML = "";
     p.checklist.forEach(function(c){ var li = document.createElement("li"); li.textContent = c; cl.appendChild(li); });
@@ -1760,10 +1994,22 @@ Claude made it.</textarea></div>
   });
   $("#regen-pack").addEventListener("click", function(){ renderPack(); toast("Pack rebuilt ✓"); });
   $("#copy-pack").addEventListener("click", function(){
+    if (state.output === "cartoon"){
+      if (!lastCartoonPack) renderCartoonPack();
+      cartoonCopy(lastCartoonPack.markdown, "Full cartoon pack copied ✓");
+      return;
+    }
     if (!lastPack) renderPack();
     copyText(packMarkdown(lastPack), "Full pack copied ✓", "pack");
   });
   $("#download-pack").addEventListener("click", function(){
+    if (state.output === "cartoon"){
+      if (!lastCartoonPack) renderCartoonPack();
+      downloadText("nirmaanco-cartoon-pack-" + (cartoon.topicId || "custom") + ".md", lastCartoonPack.markdown, "text/markdown");
+      track("cartoon_pack", { kind:"pack", topic: cartoon.topicId || "custom", look: cartoon.lookId || null });
+      toast("Cartoon pack downloaded ✓");
+      return;
+    }
     if (!lastPack) renderPack();
     var blob = new Blob([packMarkdown(lastPack)], { type:"text/markdown" });
     var a = document.createElement("a");
@@ -1892,9 +2138,881 @@ Claude made it.</textarea></div>
     clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
   }
 
+  /* ================= CARTOON SHORTS =================
+     Defensive by design: assets/cartoon-data.js, cartoon-looks.js and
+     cartoon-sources.js may arrive at different times (parallel workers).
+     Every consumer checks `typeof` first; a missing file means a plain
+     "loading" state, never a crash. The studio still never renders the
+     MP4 — the 9:16 canvas below is a labelled stand-in. */
+  var FALLBACK_QUESTIONS = [
+    "Why do many Indian trains have a big X on the last coach?",
+    "How does a pressure cooker know when to whistle?",
+    "How does a train change tracks?",
+    "Why do onions make you cry?",
+    "How does popcorn pop?",
+    "How do fireflies glow?",
+    "How do noise-cancelling headphones work?"
+  ];
+  function cartoonTopics(){ return (typeof window.CARTOON_TOPICS !== "undefined" && window.CARTOON_TOPICS) ? window.CARTOON_TOPICS : []; }
+  function cartoonLooks(){ return (typeof window.CARTOON_LOOKS !== "undefined" && window.CARTOON_LOOKS) ? window.CARTOON_LOOKS : []; }
+  function cartoonMotionData(){ return (typeof window.CARTOON_MOTION !== "undefined" && window.CARTOON_MOTION) ? window.CARTOON_MOTION : null; }
+  function cartoonSources(){ return (typeof window.CARTOON_SOURCES !== "undefined" && window.CARTOON_SOURCES) ? window.CARTOON_SOURCES : null; }
+  function cartoonCharDef(){ return (typeof window.CARTOON_CHARACTER !== "undefined" && window.CARTOON_CHARACTER) ? window.CARTOON_CHARACTER : null; }
+  function cartoonMoods(){ return (typeof window.CARTOON_MOODS !== "undefined" && window.CARTOON_MOODS) ? window.CARTOON_MOODS : [{ id:"day", label:"Day", sky:"#BFE3F2", sky2:"#EAF7FF", ground:"#7CB342", sun:"#FFB020" }]; }
+  function cartoonPlaces(){ return (typeof window.CARTOON_PLACES !== "undefined" && window.CARTOON_PLACES) ? window.CARTOON_PLACES : [{ id:"platform", label:"Railway platform" }, { id:"street", label:"Town street" }, { id:"garden", label:"Garden & hills" }, { id:"kitchen", label:"Kitchen corner" }]; }
+  function cartoonSidekicks(){ return (typeof window.CARTOON_SIDEKICKS !== "undefined" && window.CARTOON_SIDEKICKS) ? window.CARTOON_SIDEKICKS : [{ id:"billu", name:"Billu the cat" }, { id:"moti", name:"Moti the dog" }, { id:"chunnu", name:"Chunnu the chick" }, { id:"none", name:"No sidekick" }]; }
+  function normQ(s){ return String(s || "").toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim(); }
+  function findTopicByQuestion(q){
+    var nq = normQ(q), topics = cartoonTopics(), i;
+    for (i = 0; i < topics.length; i++) if (normQ(topics[i].question) === nq) return topics[i];
+    return null;
+  }
+  function findTopicById(id){
+    var topics = cartoonTopics(), i;
+    for (i = 0; i < topics.length; i++) if (topics[i].id === id) return topics[i];
+    return null;
+  }
+  function genericTopic(q){
+    return {
+      id:null, question:q, answer:null, facts:[],
+      keyObject:"Your key object", place:cartoon.char ? cartoon.char.place : "platform",
+      beats:[
+        { id:"opening",  from:0,  to:3,  label:"Opening",  hint:"Start with the question in the scene.", camera:"Wide shot — Bholu small in the scene.", text:"Bholu looks closer. Something curious is happening here." },
+        { id:"build",    from:3,  to:8,  label:"Build",    hint:"Ask the question out loud.", camera:"Medium shot — Bholu turns to ask.", text:"Why does it work like that? Bholu asks the question out loud." },
+        { id:"reaction", from:8,  to:11, label:"Reaction", hint:"A quick, funny beat.", camera:"Close-up — Bholu's face.", text:"His friend smiles. Good question!" },
+        { id:"answer",   from:11, to:16, label:"Answer",   hint:"The one fact to remember.", camera:"Medium shot — key object large in frame.", text:"Here is the answer, in one plain line — check it before you post." },
+        { id:"end",      from:16, to:19, label:"End",      hint:"End on a smile.", camera:"Wide shot — Bholu waves.", text:"Bholu grins. Now you know!" }
+      ]
+    };
+  }
+  var cartoon = {
+    topicId:"train-x",
+    question:FALLBACK_QUESTIONS[0],
+    topic:null,
+    beats:[],
+    keyObject:"Big yellow X on the last coach",
+    lookId:null,
+    motion:{},
+    char:{ skin:"#C68642", hat:"turban-orange", outfit:"#FFF3D6", glasses:false, moustache:true, beard:false, sidekick:"billu", mood:"day", place:"platform", keySize:1.0 },
+    outfitTouched:false
+  };
+  var lookSearch = "", lookPack = "";
+  var previewT = 0, previewPlaying = false, previewRaf = null, previewLastTs = 0;
+  var lastCartoonPack = null;
+
+  function cartoonWordCount(){
+    var n = 0;
+    cartoon.beats.forEach(function(b){ n += b.text.split(/\s+/).filter(function(w){ return w; }).length; });
+    return n;
+  }
+  function updateWordMeter(){
+    var el = $("#cartoon-wordmeter"); if (!el) return;
+    var n = cartoonWordCount();
+    var ok = n >= 35 && n <= 60;
+    el.textContent = n + " words total · target 35–60 for ~18s spoken · " + (ok ? "on target ✓" : (n < 35 ? "too short — add a line or two" : "too long — trim a few words"));
+    el.className = "wordmeter " + (ok ? "ok" : "warn");
+  }
+  function cartoonSourceEntry(){
+    var s = cartoonSources();
+    if (!s || !s.topics || !cartoon.topicId) return null;
+    return s.topics[cartoon.topicId] || null;
+  }
+  function cartoonSourceUrl(){
+    var e = cartoonSourceEntry();
+    if (e && e.url && e.status === "verified") return e.url;
+    return null;
+  }
+  function renderFactBox(){
+    var box = $("#cartoon-factbox"); if (!box) return;
+    var t = cartoon.topic;
+    if (t && t.answer){
+      var html = "<b>Answer:</b> " + esc(t.answer) + "<ul>";
+      (t.facts || []).forEach(function(f){ html += "<li>" + esc(f) + "</li>"; });
+      html += "</ul>";
+      var url = cartoonSourceUrl();
+      if (url) html += "<div style=\"margin-top:8px\">Source: <a href=\"" + esc(url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(url) + "</a></div>";
+      else html += "<div style=\"margin-top:8px\" class=\"unverified\">Source: not verified — check before posting.</div>";
+      box.innerHTML = html;
+    } else {
+      box.innerHTML = "<b class=\"unverified\">Not checked yet — search for the original source.</b><br>" +
+        "This question isn't one of the 7 checked topics yet. Find the original source, check the answer, then edit the story below — the generic beats are a starting point, not a verified script.";
+    }
+  }
+  function renderBeats(){
+    var wrap = $("#cartoon-beats"); if (!wrap) return;
+    wrap.innerHTML = "";
+    cartoon.beats.forEach(function(b, i){
+      var d = document.createElement("div"); d.className = "beat";
+      d.innerHTML = '<div class="beat-head"><b>' + esc(b.label) + '</b><span class="beat-time">' + b.from + '–' + b.to + 's</span><span class="beat-cam">' + esc(b.camera || "") + '</span></div>' +
+        '<p class="hint">' + esc(b.hint || "") + '</p>';
+      var ta = document.createElement("textarea");
+      ta.value = b.text;
+      ta.setAttribute("aria-label", b.label + " beat, " + b.from + " to " + b.to + " seconds");
+      ta.addEventListener("input", function(){
+        cartoon.beats[i].text = ta.value;
+        updateWordMeter();
+        drawPreview(previewT);
+      });
+      d.appendChild(ta);
+      wrap.appendChild(d);
+    });
+    updateWordMeter();
+  }
+  function loadCartoonTopic(topic){
+    cartoon.topic = topic;
+    cartoon.topicId = topic.id || null;
+    cartoon.question = topic.question;
+    cartoon.keyObject = topic.keyObject || "Your key object";
+    cartoon.beats = JSON.parse(JSON.stringify(topic.beats || genericTopic(topic.question).beats));
+    var places = cartoonPlaces(), okPlace = false;
+    places.forEach(function(p){ if (p.id === topic.place) okPlace = true; });
+    if (okPlace) cartoon.char.place = topic.place;
+    var hq = $("#cartoon-q-hero"); if (hq) hq.value = topic.question;
+    var fq = $("#cartoon-q"); if (fq) fq.value = topic.question;
+    renderFactBox(); renderBeats(); renderBuildTools(); renderCast(); drawPreview(previewT);
+  }
+  function applyQuestion(q){
+    q = String(q || "").trim();
+    if (!q) return;
+    var topic = findTopicByQuestion(q);
+    loadCartoonTopic(topic || genericTopic(q));
+  }
+  function renderCartoonChips(){
+    var qs = cartoonTopics().length ? cartoonTopics().map(function(t){ return t.question; }) : FALLBACK_QUESTIONS;
+    ["cartoon-chips", "cartoon-chips-flow"].forEach(function(id){
+      var wrap = document.getElementById(id); if (!wrap) return;
+      wrap.querySelectorAll("button").forEach(function(b){ b.remove(); });
+      qs.forEach(function(q){
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = q;
+        b.addEventListener("click", function(){
+          track("cartoon_start", { topic: (findTopicByQuestion(q) || {}).id || "custom", via:"chip" });
+          switchToCartoon();
+          applyQuestion(q);
+          document.getElementById("cartoon-flow").scrollIntoView({ behavior:"smooth", block:"start" });
+        });
+        wrap.appendChild(b);
+      });
+    });
+  }
+  function switchToCartoon(){
+    $$(".outcard").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.output === "cartoon" ? "true" : "false"); });
+    setOutput("cartoon");
+  }
+  function cartoonOutfitOptions(){
+    var def = cartoonCharDef();
+    var list = def ? def.outfits.slice() : [{ id:"outfit-cream", label:"Cream kurta", hex:"#FFF3D6" }];
+    if (state.kitSaved){
+      var k = kit();
+      var has = function(hex){ return list.some(function(o){ return o.hex.toUpperCase() === hex.toUpperCase(); }); };
+      if (k.primary && !has(k.primary)) list.unshift({ id:"outfit-brand-primary", label:"Brand primary", hex:k.primary });
+      if (k.accent && !has(k.accent)) list.unshift({ id:"outfit-brand-accent", label:"Brand accent", hex:k.accent });
+    }
+    return list;
+  }
+  function renderCast(){
+    var def = cartoonCharDef();
+    /* Brand-kit default: outfit follows the saved kit's primary colour until the user picks one. */
+    if (!cartoon.outfitTouched && state.kitSaved){
+      var kp = kit().primary;
+      if (kp) cartoon.char.outfit = kp;
+    }
+    var note = $("#cartoon-kit-note");
+    if (note) note.textContent = state.kitSaved
+      ? "Brand kit: " + (kit().name || "Unnamed brand") + " — outfit and scene colours default to your kit (" + kit().primary + " / " + kit().accent + "). Voice and fonts from the kit go into the exported pack."
+      : "No brand kit saved yet — Bholu uses his defaults (orange turban, cream kurta). Save a kit in step 1 and your colours become the defaults here.";
+    function segBtns(wrapId, items, current, onPick){
+      var wrap = document.getElementById(wrapId); if (!wrap) return;
+      wrap.innerHTML = "";
+      items.forEach(function(it){
+        var b = document.createElement("button");
+        b.type = "button"; b.dataset.val = it.id; b.textContent = it.label || it.name;
+        b.setAttribute("aria-pressed", current === it.id ? "true" : "false");
+        b.addEventListener("click", function(){ onPick(it); renderCast(); drawPreview(previewT); });
+        wrap.appendChild(b);
+      });
+    }
+    function swatchBtns(wrapId, items, currentHex, onPick){
+      var wrap = document.getElementById(wrapId); if (!wrap) return;
+      wrap.innerHTML = "";
+      items.forEach(function(it){
+        var b = document.createElement("button");
+        b.type = "button"; b.title = it.label; b.setAttribute("aria-label", it.label);
+        b.style.background = it.hex;
+        b.setAttribute("aria-pressed", currentHex.toUpperCase() === it.hex.toUpperCase() ? "true" : "false");
+        b.addEventListener("click", function(){ onPick(it); renderCast(); drawPreview(previewT); });
+        wrap.appendChild(b);
+      });
+    }
+    var skins = def ? def.skins : [{ id:"skin-3", label:"Warm", hex:"#C68642" }];
+    swatchBtns("cast-skins", skins, cartoon.char.skin, function(it){ cartoon.char.skin = it.hex; });
+    var hats = def ? def.hats : [{ id:"turban-orange", label:"Orange turban", hex:"#FF7A00" }];
+    segBtns("cast-hats", hats, cartoon.char.hat, function(it){ cartoon.char.hat = it.id; });
+    swatchBtns("cast-outfits", cartoonOutfitOptions(), cartoon.char.outfit, function(it){ cartoon.char.outfit = it.hex; cartoon.outfitTouched = true; });
+    /* Face toggles */
+    var face = document.getElementById("cast-face");
+    if (face){
+      face.innerHTML = "";
+      [["glasses", "Glasses"], ["moustache", "Moustache"], ["beard", "Beard"]].forEach(function(pair){
+        var key = pair[0];
+        var b = document.createElement("button");
+        b.type = "button"; b.dataset.val = key; b.textContent = pair[1];
+        b.setAttribute("aria-pressed", cartoon.char[key] ? "true" : "false");
+        b.addEventListener("click", function(){ cartoon.char[key] = !cartoon.char[key]; renderCast(); drawPreview(previewT); });
+        face.appendChild(b);
+      });
+    }
+    segBtns("cast-sidekicks", cartoonSidekicks().map(function(s){ return { id:s.id, label:s.name }; }), cartoon.char.sidekick, function(it){ cartoon.char.sidekick = it.id; });
+    segBtns("cast-moods", cartoonMoods(), cartoon.char.mood, function(it){ cartoon.char.mood = it.id; });
+    segBtns("cast-places", cartoonPlaces(), cartoon.char.place, function(it){ cartoon.char.place = it.id; });
+    var ks = $("#cast-keysize");
+    if (ks){
+      ks.value = String(cartoon.char.keySize);
+      $("#cast-keysize-val").textContent = Number(cartoon.char.keySize).toFixed(1) + "×";
+    }
+  }
+  function cartoonLookObj(){
+    var looks = cartoonLooks(), i;
+    for (i = 0; i < looks.length; i++) if (looks[i].styleId === cartoon.lookId) return looks[i];
+    return null;
+  }
+  function renderLooks(){
+    var grid = $("#look-grid"), count = $("#look-count");
+    var looks = cartoonLooks();
+    if (!looks.length){
+      if (count) count.textContent = "Cartoon looks loading — the style file (assets/cartoon-looks.js) isn't here yet. The flow still works; pick a look once it loads.";
+      if (grid) grid.innerHTML = '<p class="loading-note">Looks are loading. You can keep writing the story — the look picker appears here as soon as the 124 styles arrive.</p>';
+      return;
+    }
+    var packSel = $("#look-pack");
+    if (packSel && !packSel.options.length){
+      var seen = {}, order = [];
+      looks.forEach(function(e){ if (!seen[e.pack]){ seen[e.pack] = e.packLabel; order.push(e.pack); } });
+      packSel.innerHTML = '<option value="">All packs / sources</option>' + order.map(function(p){ return '<option value="' + esc(p) + '">' + esc(seen[p]) + '</option>'; }).join("");
+    }
+    var shown = 0, html = "";
+    looks.forEach(function(e){
+      if (lookPack && e.pack !== lookPack) return;
+      if (lookSearch){
+        var hay = (e.name + " " + (e.prompt || "") + " " + e.packLabel).toLowerCase();
+        if (hay.indexOf(lookSearch) === -1) return;
+      }
+      shown++;
+      var picked = cartoon.lookId === e.styleId;
+      html += '<button type="button" class="lookcard" data-lookid="' + esc(e.styleId) + '" aria-pressed="' + (picked ? "true" : "false") + '">';
+      if (e.img) html += '<img loading="lazy" alt="Illustration of the ' + esc(e.name) + ' look" src="' + esc(e.img) + '">';
+      html += '<div class="lib-body"><b>' + esc(e.name) + '</b><small>' + esc((e.prompt || "").slice(0, 180)) + (e.prompt && e.prompt.length > 180 ? "…" : "") + '</small>' +
+        '<div class="card-meta"><span class="tag">' + esc(e.packLabel) + '</span><span class="lib-picked">Pick</span></div></div></button>';
+    });
+    if (grid) grid.innerHTML = html || '<p class="lib-count">No looks match those filters — clear the search or widen the pack filter.</p>';
+    if (count){
+      var lk = cartoonLookObj();
+      count.innerHTML = "Showing <b>" + shown + "</b> of " + looks.length + " looks · " + (lk ? "Picked: <b>" + esc(lk.name) + "</b> — its prompt goes into the pack word for word." : "None picked yet — pick one.");
+    }
+  }
+  function renderMotionPickers(){
+    var wrap = $("#cartoon-motion-list"); if (!wrap) return;
+    var md = cartoonMotionData();
+    if (!md){
+      wrap.innerHTML = '<p class="loading-note">Motion prompts loading — they live in assets/cartoon-looks.js, which isn\'t here yet. The story, cast and preview still work; motion picks appear here once it loads.</p>';
+      return;
+    }
+    wrap.innerHTML = "";
+    cartoon.beats.forEach(function(b){
+      var d = document.createElement("div"); d.className = "motion-beat";
+      var entry = md[b.id] || {};
+      var h = document.createElement("b"); h.textContent = b.label + " · " + b.from + "–" + b.to + "s";
+      d.appendChild(h);
+      if (!cartoon.motion[b.id]) cartoon.motion[b.id] = entry.pick ? "pick" : null;
+      [["pick", "Suggested"], ["alt", "Runner-up"]].forEach(function(pair){
+        var key = pair[0], opt = entry[key];
+        if (!opt) return;
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "motion-opt";
+        btn.setAttribute("aria-pressed", cartoon.motion[b.id] === key ? "true" : "false");
+        btn.innerHTML = "<b>" + pair[1] + "</b> — " + esc(opt.prompt) + "<small>Source: " + esc(opt.source || "prompt library") + "</small>";
+        btn.addEventListener("click", function(){
+          cartoon.motion[b.id] = key;
+          renderMotionPickers();
+        });
+        d.appendChild(btn);
+      });
+      if (!entry.pick && !entry.alt) d.innerHTML += '<p class="loading-note">No motion prompt for this beat yet.</p>';
+      wrap.appendChild(d);
+    });
+  }
+  function defaultBuildTools(){
+    return [{
+      name:"Claude Code cartoon kit",
+      command:"/cartoon-shorts <question>",
+      needs:"Claude Code + Node.js 20+ + Google Chrome + ffmpeg",
+      links:[["Claude Code docs", "https://code.claude.com/docs"], ["Node.js", "https://nodejs.org"], ["ffmpeg", "https://ffmpeg.org"]],
+      note:"The default render path: paste the pack into Claude Code, run /cartoon-shorts with your question, and the kit renders the MP4 on your computer."
+    }];
+  }
+  function renderBuildTools(){
+    var wrap = $("#cartoon-buildtools"); if (!wrap) return;
+    var s = cartoonSources();
+    var tools = (s && s.buildTools && s.buildTools.length) ? s.buildTools : defaultBuildTools();
+    var html = "";
+    tools.forEach(function(t){
+      html += '<div class="fixitem" style="margin-top:9px"><b>' + esc(t.name) + '</b>';
+      if (t.command) html += '<p>Run: ' + esc(t.command) + '</p>';
+      if (t.setup) html += '<p>Setup: ' + esc(t.setup) + '</p>';
+      if (t.needs) html += '<p>Needs: ' + esc(t.needs) + '</p>';
+      if (t.url) html += '<p><a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.url) + '</a></p>';
+      if (t.links) html += '<p>' + t.links.map(function(l){ return '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + '</a>'; }).join(" · ") + '</p>';
+      if (t.note) html += '<p>' + esc(t.note) + '</p>';
+      html += '</div>';
+    });
+    html += '<p class="kit-note" style="margin-top:12px">The kit renders the MP4 on your computer — this studio only writes the pack. No page here claims otherwise.</p>';
+    wrap.innerHTML = html;
+  }
+  /* ---------- 9:16 flat 2D stand-in preview ---------- */
+  function beatAt(t){
+    var b = cartoon.beats[cartoon.beats.length - 1];
+    cartoon.beats.forEach(function(x){ if (t >= x.from && t < x.to) b = x; });
+    if (t >= 19) b = cartoon.beats[cartoon.beats.length - 1];
+    return b;
+  }
+  function moodObj(){
+    var ms = cartoonMoods(), i;
+    for (i = 0; i < ms.length; i++) if (ms[i].id === cartoon.char.mood) return ms[i];
+    return ms[0];
+  }
+  function hatHex(){
+    var def = cartoonCharDef(), i;
+    if (def) for (i = 0; i < def.hats.length; i++) if (def.hats[i].id === cartoon.char.hat) return def.hats[i].hex;
+    return "#FF7A00";
+  }
+  function drawKeyObject(ctx, cx, cy, s, t, beat){
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(s, s);
+    var pulse = beat.id === "answer" ? 1 + 0.08 * Math.sin(t * 4) : 1;
+    ctx.scale(pulse, pulse);
+    ctx.lineWidth = 10; ctx.lineCap = "round";
+    var id = cartoon.topicId;
+    if (id === "train-x"){
+      ctx.strokeStyle = "#FFB020";
+      ctx.beginPath(); ctx.moveTo(-46, -46); ctx.lineTo(46, 46); ctx.moveTo(46, -46); ctx.lineTo(-46, 46); ctx.stroke();
+    } else if (id === "pressure-cooker"){
+      ctx.fillStyle = "#9AA0A6"; ctx.fillRect(-52, -18, 104, 62);
+      ctx.fillStyle = "#6B7280"; ctx.fillRect(-58, -28, 116, 14);
+      ctx.fillStyle = "#FF3300"; ctx.beginPath(); ctx.arc(0, -38, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#FFFFFF"; ctx.font = "bold 20px Archivo, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("psst!", 0, 62);
+    } else if (id === "track-switch"){
+      ctx.strokeStyle = "#374151";
+      ctx.beginPath(); ctx.moveTo(-70, 40); ctx.lineTo(70, 40); ctx.moveTo(-70, 40); ctx.quadraticCurveTo(0, 20, 70, -40); ctx.stroke();
+      ctx.fillStyle = "#FF3300"; ctx.beginPath(); ctx.arc(30, -8, 12, 0, Math.PI * 2); ctx.fill();
+    } else if (id === "onions"){
+      ctx.fillStyle = "#E8B4D9"; ctx.beginPath(); ctx.arc(0, 0, 46, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#C08497"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(0, 0, 30, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "#7CB342"; ctx.fillRect(-6, -62, 12, 22);
+      ctx.fillStyle = "#7FD4FF";
+      ctx.beginPath(); ctx.arc(-58, 18, 8, 0, Math.PI * 2); ctx.arc(58, 26, 7, 0, Math.PI * 2); ctx.fill();
+    } else if (id === "popcorn"){
+      ctx.fillStyle = "#FF3300"; ctx.beginPath(); ctx.moveTo(-52, -6); ctx.lineTo(52, -6); ctx.lineTo(34, 52); ctx.lineTo(-34, 52); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#FFF3D6";
+      [[-28, -22], [0, -34], [28, -22], [-12, -14], [14, -14]].forEach(function(p){ ctx.beginPath(); ctx.arc(p[0], p[1], 15, 0, Math.PI * 2); ctx.fill(); });
+    } else if (id === "fireflies"){
+      ctx.fillStyle = "#FFF176";
+      ctx.shadowColor = "#FFEB3B"; ctx.shadowBlur = 34;
+      ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = "#FFF176"; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.ellipse(-34, -14, 20, 10, -0.5, 0, Math.PI * 2); ctx.ellipse(34, -14, 20, 10, 0.5, 0, Math.PI * 2); ctx.stroke();
+    } else if (id === "noise-cancelling"){
+      ctx.strokeStyle = "#111111"; ctx.lineWidth = 12;
+      ctx.beginPath(); ctx.arc(0, 6, 52, Math.PI, 0); ctx.stroke();
+      ctx.fillStyle = "#FF3300";
+      ctx.fillRect(-66, -6, 26, 52); ctx.fillRect(40, -6, 26, 52);
+    } else {
+      ctx.fillStyle = "#FFB020"; ctx.beginPath(); ctx.arc(0, 0, 46, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#111111"; ctx.font = "bold 52px Archivo, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("?", 0, 2);
+    }
+    ctx.restore();
+  }
+  function drawPreview(t){
+    var cv = document.getElementById("cartoon-canvas");
+    if (!cv) return;
+    var ctx = cv.getContext("2d");
+    var W = 720, H = 1280;
+    var mood = moodObj();
+    var beat = beatAt(t);
+    /* sky */
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, mood.sky); g.addColorStop(0.62, mood.sky2); g.addColorStop(0.62, mood.ground); g.addColorStop(1, mood.ground);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    /* sun / moon + stars */
+    ctx.fillStyle = mood.sun;
+    ctx.beginPath(); ctx.arc(590, 130, 52, 0, Math.PI * 2); ctx.fill();
+    if (cartoon.char.mood === "night"){
+      ctx.fillStyle = "#FFFFFF";
+      [[120, 120], [260, 80], [420, 200], [90, 260], [520, 260]].forEach(function(p){ ctx.beginPath(); ctx.arc(p[0], p[1], 5, 0, Math.PI * 2); ctx.fill(); });
+    }
+    /* place */
+    ctx.save();
+    if (cartoon.char.place === "platform"){
+      ctx.fillStyle = "#9E9E9E"; ctx.fillRect(0, 880, W, 60);
+      ctx.fillStyle = "#FFB020"; ctx.fillRect(0, 880, W, 10);
+      ctx.strokeStyle = "#5D4037"; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.moveTo(0, 1000); ctx.lineTo(W, 1000); ctx.moveTo(0, 1060); ctx.lineTo(W, 1060); ctx.stroke();
+      ctx.strokeStyle = "#8D6E63"; ctx.lineWidth = 6;
+      for (var sx = 20; sx < W; sx += 64){ ctx.beginPath(); ctx.moveTo(sx, 992); ctx.lineTo(sx, 1068); ctx.stroke(); }
+      /* train with the X on the last coach */
+      ctx.fillStyle = "#1565C0"; ctx.fillRect(60, 700, 600, 130);
+      ctx.fillStyle = "#FFFFFF";
+      for (var wx = 90; wx < 620; wx += 90) ctx.fillRect(wx, 730, 58, 44);
+      ctx.fillStyle = "#FFB020"; ctx.font = "bold 84px Archivo, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("X", 630, 765);
+    } else if (cartoon.char.place === "street"){
+      ctx.fillStyle = "#B0BEC5";
+      [[40, 560, 150, 320], [230, 500, 170, 380], [440, 580, 150, 300]].forEach(function(r){ ctx.fillRect(r[0], r[1], r[2], r[3]); });
+      ctx.fillStyle = "#FFE082";
+      for (var by = 590; by < 800; by += 70) for (var bx = 70; bx < 600; bx += 80) ctx.fillRect(bx, by, 34, 30);
+      ctx.fillStyle = "#616161"; ctx.fillRect(0, 880, W, 400);
+      ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 1060, W, 12);
+    } else if (cartoon.char.place === "garden"){
+      ctx.fillStyle = "#558B2F";
+      ctx.beginPath(); ctx.ellipse(180, 880, 260, 120, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(560, 880, 280, 130, 0, 0, Math.PI * 2); ctx.fill();
+      [[150, 700], [330, 640], [540, 690]].forEach(function(p){
+        ctx.fillStyle = "#6D4C41"; ctx.fillRect(p[0] - 12, p[1], 24, 130);
+        ctx.fillStyle = "#2E7D32"; ctx.beginPath(); ctx.arc(p[0], p[1] - 30, 72, 0, Math.PI * 2); ctx.fill();
+      });
+    } else { /* kitchen */
+      ctx.fillStyle = "#EFEBE9"; ctx.fillRect(0, 0, W, 880);
+      ctx.fillStyle = "#8D6E63"; ctx.fillRect(60, 300, 600, 18); ctx.fillRect(60, 470, 600, 18);
+      ctx.fillStyle = "#FF8A65"; ctx.fillRect(120, 210, 60, 90); ctx.fillRect(300, 380, 60, 90); ctx.fillRect(480, 210, 60, 90);
+      ctx.fillStyle = "#5D4037"; ctx.fillRect(0, 880, W, 60);
+      ctx.fillStyle = "#37474F"; ctx.fillRect(90, 700, 220, 180);
+      ctx.fillStyle = "#FF3300"; ctx.beginPath(); ctx.arc(200, 700, 16, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+    var bob = Math.sin(t * 2.2) * 5;
+    var bx = 250, by = 1010 + bob;
+    /* Bholu */
+    ctx.save();
+    ctx.fillStyle = "rgba(0,0,0,.18)";
+    ctx.beginPath(); ctx.ellipse(bx, 1150, 110, 18, 0, 0, Math.PI * 2); ctx.fill();
+    /* body — kurta */
+    ctx.fillStyle = cartoon.char.outfit;
+    ctx.beginPath();
+    ctx.moveTo(bx - 78, 1150); ctx.lineTo(bx - 62, 968); ctx.quadraticCurveTo(bx, 940, bx + 62, 968); ctx.lineTo(bx + 78, 1150); ctx.closePath(); ctx.fill();
+    /* arms */
+    ctx.strokeStyle = cartoon.char.skin; ctx.lineWidth = 22; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(bx - 58, 1000); ctx.lineTo(bx - 108, 1080); ctx.stroke();
+    if (beat.id === "end"){
+      ctx.beginPath(); ctx.moveTo(bx + 58, 1000); ctx.lineTo(bx + 118, 900); ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.moveTo(bx + 58, 1000); ctx.lineTo(bx + 104, 1080); ctx.stroke();
+    }
+    /* head */
+    ctx.fillStyle = cartoon.char.skin;
+    ctx.beginPath(); ctx.arc(bx, 880, 74, 0, Math.PI * 2); ctx.fill();
+    /* hat / hair */
+    var hh = hatHex();
+    if (cartoon.char.hat.indexOf("turban") === 0){
+      ctx.fillStyle = hh;
+      ctx.beginPath(); ctx.arc(bx, 862, 78, Math.PI, 0); ctx.fill();
+      ctx.beginPath(); ctx.arc(bx + 62, 812, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(bx - 78, 842, 156, 22);
+    } else if (cartoon.char.hat === "cap"){
+      ctx.fillStyle = hh;
+      ctx.beginPath(); ctx.arc(bx, 856, 76, Math.PI, 0); ctx.fill();
+      ctx.fillRect(bx - 78, 836, 156, 18);
+      ctx.fillRect(bx - 92, 850, 184, 14);
+    } else {
+      ctx.fillStyle = hh;
+      [[-52, -40], [-26, -62], [0, -68], [26, -62], [52, -40]].forEach(function(p){
+        ctx.beginPath(); ctx.moveTo(bx + p[0] - 16, 830); ctx.lineTo(bx + p[0], 830 + p[1]); ctx.lineTo(bx + p[0] + 16, 830); ctx.closePath(); ctx.fill();
+      });
+    }
+    /* face */
+    ctx.fillStyle = "#111111";
+    ctx.beginPath(); ctx.arc(bx - 26, 884, 7, 0, Math.PI * 2); ctx.arc(bx + 26, 884, 7, 0, Math.PI * 2); ctx.fill();
+    if (cartoon.char.moustache){
+      ctx.fillStyle = "#111111";
+      ctx.beginPath(); ctx.ellipse(bx - 26, 922, 26, 9, -0.25, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(bx + 26, 922, 26, 9, 0.25, 0, Math.PI * 2); ctx.fill();
+    }
+    if (cartoon.char.beard){
+      ctx.fillStyle = "rgba(17,17,17,.85)";
+      ctx.beginPath(); ctx.arc(bx, 918, 46, 0.15 * Math.PI, 0.85 * Math.PI); ctx.fill();
+    }
+    if (cartoon.char.glasses){
+      ctx.strokeStyle = "#111111"; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(bx - 28, 884, 22, 0, Math.PI * 2); ctx.arc(bx + 28, 884, 22, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(bx - 6, 884); ctx.lineTo(bx + 6, 884); ctx.stroke();
+    }
+    if (beat.id === "reaction"){
+      ctx.fillStyle = "#FF3300"; ctx.font = "bold 72px Archivo, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("!", bx + 110, 800);
+    }
+    ctx.restore();
+    /* sidekick */
+    if (cartoon.char.sidekick !== "none"){
+      ctx.save();
+      var skx = 520, sky = 1120;
+      if (cartoon.char.sidekick === "billu"){
+        ctx.fillStyle = "#FF8C42";
+        ctx.beginPath(); ctx.ellipse(skx, sky, 46, 34, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(skx + 34, sky - 26, 26, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(skx + 16, sky - 44); ctx.lineTo(skx + 24, sky - 66); ctx.lineTo(skx + 34, sky - 44); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(skx + 36, sky - 46); ctx.lineTo(skx + 46, sky - 66); ctx.lineTo(skx + 54, sky - 44); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "#FF8C42"; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(skx - 44, sky + 6); ctx.quadraticCurveTo(skx - 78, sky - 30, skx - 56, sky - 52); ctx.stroke();
+      } else if (cartoon.char.sidekick === "moti"){
+        ctx.fillStyle = "#8D5524";
+        ctx.beginPath(); ctx.ellipse(skx, sky, 52, 34, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(skx + 44, sky - 28, 28, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(skx + 62, sky - 18, 14, 10, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#8D5524"; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(skx - 50, sky); ctx.quadraticCurveTo(skx - 84, sky - 10, skx - 78, sky - 40); ctx.stroke();
+      } else {
+        ctx.fillStyle = "#FFD54F";
+        ctx.beginPath(); ctx.arc(skx, sky - 10, 30, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#FF8A65"; ctx.beginPath(); ctx.moveTo(skx + 26, sky - 14); ctx.lineTo(skx + 44, sky - 8); ctx.lineTo(skx + 26, sky - 2); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#111111"; ctx.beginPath(); ctx.arc(skx + 10, sky - 18, 4, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+    /* key object */
+    drawKeyObject(ctx, 520, 700, cartoon.char.keySize, t, beat);
+    /* caption — two words at a time */
+    var words = beat.text.split(/\s+/).filter(function(w){ return w; });
+    var chunks = [];
+    for (var ci = 0; ci < words.length; ci += 2) chunks.push(words.slice(ci, ci + 2).join(" "));
+    var prog = beat.to > beat.from ? (t - beat.from) / (beat.to - beat.from) : 0;
+    prog = Math.max(0, Math.min(0.999, prog));
+    var cap = chunks.length ? chunks[Math.floor(prog * chunks.length)] : "";
+    ctx.fillStyle = "rgba(17,17,17,.88)";
+    roundRect(ctx, 40, 1150 - 0, 640, 96, 18); ctx.fill();
+    ctx.fillStyle = "#FFFFFF"; ctx.font = "bold 40px Archivo, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(cap, 360, 1198);
+    ctx.fillStyle = "#FFB020"; ctx.font = "800 22px Manrope, sans-serif";
+    ctx.fillText(beat.label.toUpperCase() + " · " + beat.from + "–" + beat.to + "s", 360, 1130);
+    /* time + label */
+    var tl = $("#preview-time"); if (tl) tl.textContent = t.toFixed(1) + "s / 19s";
+    var bl = $("#preview-beat-label"); if (bl) bl.textContent = beat.label + " · " + beat.from + "–" + beat.to + "s — " + beat.text;
+  }
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function previewTick(ts){
+    if (!previewPlaying){ previewRaf = null; return; }
+    if (!previewLastTs) previewLastTs = ts;
+    previewT += (ts - previewLastTs) / 1000;
+    previewLastTs = ts;
+    if (previewT >= 19){ previewT = 19; previewPlaying = false; setPlayLabel(); }
+    drawPreview(previewT);
+    var sc = $("#preview-scrub");
+    if (sc && document.activeElement !== sc) sc.value = String(previewT);
+    if (previewPlaying) previewRaf = requestAnimationFrame(previewTick);
+    else previewRaf = null;
+  }
+  function setPlayLabel(){
+    var b = $("#preview-play"); if (b) b.textContent = previewPlaying ? "Pause" : (previewT >= 19 ? "Replay" : "Play");
+  }
+  function previewPlayPause(){
+    if (previewPlaying){ previewPlaying = false; }
+    else {
+      if (previewT >= 19) previewT = 0;
+      previewPlaying = true; previewLastTs = 0;
+      if (!previewRaf) previewRaf = requestAnimationFrame(previewTick);
+    }
+    setPlayLabel();
+  }
+  /* ---------- cartoon pack / exports ---------- */
+  function cartoonCharSpec(){
+    var def = cartoonCharDef();
+    var hatLabel = cartoon.char.hat;
+    if (def) def.hats.forEach(function(h){ if (h.id === cartoon.char.hat) hatLabel = h.label; });
+    var sk = cartoonSidekicks(), skName = cartoon.char.sidekick;
+    sk.forEach(function(s){ if (s.id === cartoon.char.sidekick) skName = s.name; });
+    var md = moodObj(), pl = cartoonPlaces(), plName = cartoon.char.place;
+    pl.forEach(function(p){ if (p.id === cartoon.char.place) plName = p.label; });
+    var lines = [
+      "CHARACTER — " + (def ? def.name : "Bholu") + ", " + (def ? def.role : "the curious guard"),
+      "Skin tone: " + cartoon.char.skin + " · Hat/hair: " + hatLabel + " · Outfit: " + cartoon.char.outfit,
+      "Face: glasses " + (cartoon.char.glasses ? "on" : "off") + " · moustache " + (cartoon.char.moustache ? "on" : "off") + " · beard " + (cartoon.char.beard ? "on" : "off"),
+      "Sidekick: " + skName,
+      "STAGE — Mood: " + md.label + " · Place: " + plName,
+      "Key object: " + cartoon.keyObject + " (size " + Number(cartoon.char.keySize).toFixed(1) + "×)",
+      "Format: 9:16 vertical · 720×1280 · 30fps · 19 seconds · 570 frames"
+    ];
+    return lines.join("\n");
+  }
+  function cartoonStoryLines(){
+    var lines = ["STORY — 5 beats, 19 seconds (" + cartoonWordCount() + " words — target 35–60)", "Question: " + cartoon.question];
+    cartoon.beats.forEach(function(b){ lines.push(b.label + " " + b.from + "–" + b.to + "s — " + b.text); });
+    lines.push("Use this story word for word. Do not rewrite, shorten or paraphrase any beat.");
+    return lines.join("\n");
+  }
+  function cartoonMotionLines(){
+    var md = cartoonMotionData();
+    var lines = ["MOTION — per-beat prompts (verbatim from the prompt library; swap only the topic, on-screen words, colours and numbers)"];
+    if (!md){ lines.push("Motion prompts not loaded yet (assets/cartoon-looks.js missing) — add one motion prompt per beat before building."); return lines.join("\n"); }
+    cartoon.beats.forEach(function(b){
+      var entry = md[b.id] || {};
+      var key = cartoon.motion[b.id] || "pick";
+      var opt = entry[key] || entry.pick || entry.alt;
+      if (opt) lines.push(b.label + " " + b.from + "–" + b.to + "s (" + (key === "alt" ? "runner-up" : "suggested") + ", source: " + (opt.source || "prompt library") + "):", opt.prompt);
+      else lines.push(b.label + " — no motion prompt picked.");
+    });
+    return lines.join("\n");
+  }
+  function cartoonLookLines(){
+    var lk = cartoonLookObj();
+    if (!lk) return "CARTOON LOOK — none picked yet. Pick one of the 124 library styles in the cartoon flow; its prompt goes here word for word.";
+    return "CARTOON LOOK — " + lk.name + " (" + lk.packLabel + ")\nPrompt (verbatim — do not rewrite):\n" + lk.prompt;
+  }
+  function cartoonChecklistItems(){
+    var url = cartoonSourceUrl();
+    var items = [];
+    items.push(url ? "Source checked: " + url : "Source NOT verified yet — find the original source for this question and check the answer before posting.");
+    items.push("Brand kit: " + (kit().name || "no brand kit saved") + " — colours and voice are in the pack.");
+    items.push("Run /cartoon-shorts \"" + cartoon.question + "\" in Claude Code with this pack pasted.");
+    items.push("Watch the rendered MP4 once through: captions, timing and the key object all read clearly.");
+    items.push("Add sound after the render — music or voiceover in your editing app.");
+    items.push("Mark the short as AI-made where you post it.");
+    return items;
+  }
+  function buildCartoonPack(){
+    var k = kit();
+    var url = cartoonSourceUrl();
+    var main = [
+      "NIRMAANCO MOTION STUDIO — CARTOON SHORT PACK (for the Claude Code cartoon kit)",
+      "",
+      brandBlock(),
+      "",
+      cartoonStoryLines(),
+      "",
+      cartoonLookLines(),
+      "",
+      cartoonMotionLines(),
+      "",
+      cartoonCharSpec(),
+      "",
+      "BUILD — Claude Code cartoon kit:",
+      "1. In Claude Code, run: /cartoon-shorts \"" + cartoon.question + "\"",
+      "2. Paste this pack when the kit asks for the story, look and motion. Needs: Claude Code + Node.js 20+ + Google Chrome + ffmpeg.",
+      "3. The kit renders the MP4 on your computer (720×1280, 30fps, 19 seconds). This studio renders nothing — the flat 2D preview on the page is a stand-in only.",
+      "4. Add sound after the render, in your editing app. The kit's render is silent by design.",
+      "",
+      "BEFORE YOU POST — check every box:",
+      "☐ Verify the fact: " + (url ? "source " + url : "no verified source yet — find the original source and check the answer before posting."),
+      "☐ The characters are yours — Bholu and the sidekicks are original; don't use anyone else's character.",
+      "☐ Don't mass-produce: one short, checked and finished, beats ten rushed ones.",
+      "☐ Add sound after the render.",
+      "☐ Use the AI label: mark the short as AI-made where you post it.",
+      "",
+      "SOURCE — " + (url ? url : "not verified — check before posting"),
+      "",
+      "Credits — Cartoon Short · " + (cartoon.topicId || "custom question") + " · " + (cartoonLookObj() ? cartoonLookObj().name : "no look picked") + " · Built for: Claude Code cartoon kit · Assembled by Nirmaanco Motion Studio (code-assembled prompt pack — no AI was called to write this prompt)."
+    ].join("\n");
+    var fixes = [
+      { key:"fact", title:"A fact in the story is wrong", text:"\"The fact in the Answer beat is wrong. The correct fact is: [CORRECT FACT + SOURCE]. Rebuild only the Answer beat and the fact box; keep the other four beats exactly as they are.\"" },
+      { key:"motion", title:"Motion feels too slow", text:"\"The motion feels too slow. Keep every beat at its exact time (0–3s, 3–8s, 8–11s, 11–16s, 16–19s) — do not add, drop, reorder or retime any beat. Inside each beat, make entrances up to 30% faster so the frame holds longer. Do not add new effects.\"" },
+      { key:"brand", title:"Colours drifted off-brand", text:"\"You drifted from the brand kit. Reset all colours to primary " + k.primary + ", accent " + k.accent + ", background " + k.bg + ", text " + k.text + ", and all type to " + k.fontHead + " / " + k.fontBody + ". The brand kit overrides the cartoon look — reapply it exactly.\"" }
+    ];
+    return {
+      checklist: cartoonChecklistItems(),
+      prompts: [{ title:"Main prompt — paste into Claude Code (cartoon kit)", text:main }],
+      fixes: fixes,
+      credits: "Credits — Cartoon Short · " + (cartoon.topicId || "custom question") + " · " + (cartoonLookObj() ? cartoonLookObj().name : "no look picked") + " · Built for: Claude Code cartoon kit · Assembled by Nirmaanco Motion Studio (code-assembled prompt pack — no AI was called to write this prompt).",
+      markdown: main
+    };
+  }
+  function storyMdText(){
+    var url = cartoonSourceUrl();
+    var lines = ["# STORY.md — " + cartoon.question, ""];
+    lines.push("## Answer");
+    lines.push(cartoon.topic && cartoon.topic.answer ? cartoon.topic.answer : "Not checked yet — search for the original source.");
+    lines.push("");
+    lines.push("## Facts");
+    if (cartoon.topic && cartoon.topic.facts && cartoon.topic.facts.length){
+      cartoon.topic.facts.forEach(function(f){ lines.push("- " + f); });
+    } else lines.push("- not verified — check before posting");
+    lines.push("");
+    lines.push("## Source");
+    lines.push(url ? url : "not verified — check before posting");
+    lines.push("");
+    lines.push("## Story — 5 beats, 19 seconds (" + cartoonWordCount() + " words)");
+    cartoon.beats.forEach(function(b){ lines.push("- **" + b.label + " " + b.from + "–" + b.to + "s:** " + b.text + " _(camera: " + (b.camera || "") + ")_"); });
+    lines.push("");
+    lines.push("## Character & stage");
+    lines.push(cartoonCharSpec().split("\n").map(function(l){ return "- " + l; }).join("\n"));
+    lines.push("");
+    lines.push("## Cartoon look");
+    lines.push(cartoonLookLines());
+    lines.push("");
+    lines.push("## Motion per beat");
+    lines.push(cartoonMotionLines());
+    lines.push("");
+    lines.push("## Before you post");
+    lines.push("- [ ] Verify the fact against the source above.");
+    lines.push("- [ ] Characters are original — Bholu and the sidekicks are yours.");
+    lines.push("- [ ] Don't mass-produce: one checked short beats ten rushed ones.");
+    lines.push("- [ ] Add sound after the render.");
+    lines.push("- [ ] Use the AI label where you post it.");
+    return lines.join("\n");
+  }
+  function filmJsText(){
+    var story = {
+      question: cartoon.question,
+      topicId: cartoon.topicId,
+      beats: cartoon.beats.map(function(b){ return { id:b.id, from:b.from, to:b.to, text:b.text }; }),
+      character: { name:"Bholu", skin:cartoon.char.skin, hat:cartoon.char.hat, outfit:cartoon.char.outfit, glasses:cartoon.char.glasses, moustache:cartoon.char.moustache, beard:cartoon.char.beard, sidekick:cartoon.char.sidekick },
+      stage: { mood:cartoon.char.mood, place:cartoon.char.place, keyObject:cartoon.keyObject, keySize:cartoon.char.keySize },
+      look: cartoonLookObj() ? cartoonLookObj().name : null,
+      format: { width:720, height:1280, fps:30, seconds:19 }
+    };
+    return "// film.js — STARTER for the Claude Code cartoon kit (/cartoon-shorts).\n" +
+      "// This file alone renders nothing: hand it to the kit with the prompt pack,\n" +
+      "// and the kit builds the real MP4 on your computer (Node 20+, Chrome, ffmpeg).\n" +
+      "// Story text below is word for word from the Motion Studio cartoon flow.\n" +
+      "export const STORY = " + JSON.stringify(story, null, 2) + ";\n";
+  }
+  function downloadText(filename, text, mime){
+    var blob = new Blob([text], { type: mime || "text/plain" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  }
+  function cartoonCopy(text, msg){
+    function done(){
+      toast(msg);
+      track("cartoon_pack", { kind:"pack", topic: cartoon.topicId || "custom", look: cartoon.lookId || null });
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, function(){ fallback(); }); }
+    else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+      ta.select(); try { document.execCommand("copy"); done(); } catch(e){ toast("Select the text and copy manually"); }
+      document.body.removeChild(ta);
+    }
+  }
+  function renderCartoonPack(){
+    var p = buildCartoonPack(); lastCartoonPack = p;
+    var cl = $("#pack-checklist"); cl.innerHTML = "";
+    p.checklist.forEach(function(c){ var li = document.createElement("li"); li.textContent = c; cl.appendChild(li); });
+    var pw = $("#pack-prompts"); pw.innerHTML = "";
+    p.prompts.forEach(function(pr){
+      var sec = document.createElement("div"); sec.className = "pack-sec";
+      var h = document.createElement("h3"); h.textContent = pr.title;
+      var pre = document.createElement("pre"); pre.textContent = pr.text;
+      var btn = document.createElement("button"); btn.className = "btn secondary"; btn.type = "button"; btn.textContent = "Copy this prompt";
+      btn.style.marginTop = "10px";
+      btn.addEventListener("click", function(){ cartoonCopy(pr.text, "Cartoon prompt copied ✓ — paste it into Claude Code"); });
+      sec.appendChild(h); sec.appendChild(pre); sec.appendChild(btn);
+      pw.appendChild(sec);
+    });
+    var fx = $("#pack-fixes"); fx.innerHTML = "";
+    p.fixes.forEach(function(f){
+      var d = document.createElement("div"); d.className = "fixitem"; d.dataset.key = f.key;
+      var b = document.createElement("b"); b.textContent = f.title;
+      var para = document.createElement("p"); para.textContent = f.text;
+      var btn = document.createElement("button"); btn.className = "btn secondary"; btn.type = "button"; btn.textContent = "Copy fix prompt";
+      btn.addEventListener("click", function(){ cartoonCopy(f.text, "Fix prompt copied ✓"); });
+      d.appendChild(b); d.appendChild(para); d.appendChild(btn);
+      fx.appendChild(d);
+    });
+    $("#pack-credits").textContent = p.credits;
+    $("#output-panel").classList.add("show");
+    $("#download-story").hidden = false;
+    $("#download-film").hidden = false;
+  }
+  function syncCartoonMode(){
+    var isCartoon = state.output === "cartoon";
+    var flow = $("#cartoon-flow"); if (flow) flow.hidden = !isCartoon;
+    var brief = $("#step-brief"); if (brief) brief.style.display = isCartoon ? "none" : "";
+    var blocks = $("#step-blocks"); if (blocks) blocks.classList.toggle("cartoon-mode", isCartoon);
+    if (!isCartoon){ $("#download-story").hidden = true; $("#download-film").hidden = true; }
+    else { renderCast(); renderLooks(); renderMotionPickers(); renderBuildTools(); drawPreview(previewT); }
+  }
+  function initCartoon(){
+    renderCartoonChips();
+    var first = findTopicById("train-x") || (cartoonTopics()[0] || null);
+    loadCartoonTopic(first || genericTopic(FALLBACK_QUESTIONS[0]));
+    renderCast(); renderLooks(); renderMotionPickers(); renderBuildTools();
+    /* preview jumps */
+    var jumps = $("#preview-jumps");
+    if (jumps){
+      jumps.innerHTML = "";
+      cartoon.beats.forEach(function(b){
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "btn secondary"; btn.textContent = b.label + " " + b.from + "–" + b.to + "s";
+        btn.addEventListener("click", function(){
+          previewT = b.from; previewPlaying = false; setPlayLabel(); drawPreview(previewT);
+          var sc = $("#preview-scrub"); if (sc) sc.value = String(previewT);
+        });
+        jumps.appendChild(btn);
+      });
+    }
+    var play = $("#preview-play");
+    if (play) play.addEventListener("click", previewPlayPause);
+    var restart = $("#preview-restart");
+    if (restart) restart.addEventListener("click", function(){ previewT = 0; previewPlaying = true; previewLastTs = 0; setPlayLabel(); if (!previewRaf) previewRaf = requestAnimationFrame(previewTick); });
+    var scrub = $("#preview-scrub");
+    if (scrub) scrub.addEventListener("input", function(){ previewT = parseFloat(scrub.value) || 0; previewPlaying = false; setPlayLabel(); drawPreview(previewT); });
+    var ks = $("#cast-keysize");
+    if (ks) ks.addEventListener("input", function(){
+      cartoon.char.keySize = parseFloat(ks.value) || 1.0;
+      $("#cast-keysize-val").textContent = Number(cartoon.char.keySize).toFixed(1) + "×";
+      drawPreview(previewT);
+    });
+    var make = $("#cartoon-make");
+    if (make) make.addEventListener("click", function(){
+      var q = $("#cartoon-q-hero").value;
+      track("cartoon_start", { topic: (findTopicByQuestion(q) || {}).id || "custom", via:"hero" });
+      switchToCartoon();
+      applyQuestion(q);
+      document.getElementById("cartoon-flow").scrollIntoView({ behavior:"smooth", block:"start" });
+    });
+    var fq = $("#cartoon-q");
+    if (fq) fq.addEventListener("change", function(){ applyQuestion(fq.value); });
+    var ls = $("#look-search");
+    if (ls) ls.addEventListener("input", function(){ lookSearch = ls.value.trim().toLowerCase(); renderLooks(); });
+    var lp = $("#look-pack");
+    if (lp) lp.addEventListener("change", function(){ lookPack = lp.value; renderLooks(); });
+    var lg = $("#look-grid");
+    if (lg) lg.addEventListener("click", function(ev){
+      var card = ev.target.closest ? ev.target.closest("[data-lookid]") : null;
+      if (!card) return;
+      cartoon.lookId = card.getAttribute("data-lookid");
+      renderLooks(); syncSummary();
+      toast("Look picked ✓ — its prompt goes into the pack word for word");
+    });
+    var ds = $("#download-story");
+    if (ds) ds.addEventListener("click", function(){
+      if (!lastCartoonPack) renderCartoonPack();
+      downloadText("STORY.md", storyMdText(), "text/markdown");
+      track("cartoon_pack", { kind:"story", topic: cartoon.topicId || "custom" });
+      toast("STORY.md downloaded ✓");
+    });
+    var df = $("#download-film");
+    if (df) df.addEventListener("click", function(){
+      if (!lastCartoonPack) renderCartoonPack();
+      downloadText("film.js", filmJsText(), "text/javascript");
+      track("cartoon_pack", { kind:"film", topic: cartoon.topicId || "custom" });
+      toast("film.js starter downloaded ✓");
+    });
+    drawPreview(0);
+    setPlayLabel();
+  }
+
   /* ================= INIT ================= */
-  renderTemplates(); renderBlocks(); renderLibrary(); renderFormats(); renderTools(); syncSummary();
+  initCartoon();
+  renderTemplates(); renderBlocks(); renderLibrary(); renderFormats(); renderTools(); syncSummary(); syncCartoonMode();
   var returning = restoreKit();
+  renderCast();
   syncSummary();
   track("visit", { visit: meta.visits, days_since_first_visit: daysSince(meta.firstSeen), has_saved_kit: returning });
   var pendingFb = load(STORE.pending);
